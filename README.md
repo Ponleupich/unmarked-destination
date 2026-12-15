@@ -12,3 +12,10 @@ An English travel guide to Cambodia for foreign visitors, built around an intera
 ## Hosting
 
 Static files only, with no build step. Hosted on Cloudflare Pages from the `main` branch.
+
+## Pages
+
+- `index.html`: map and guide
+- `about.html`, `contact.html`, `privacy.html`, `terms.html`: information pages, styled by `site.css`
+- `404.html`: shown by Cloudflare Pages for missing pages
+- `sitemap.xml`, `robots.txt`: for search engines. They use https://unmarkeddestination.com; change it if the domain is different.
