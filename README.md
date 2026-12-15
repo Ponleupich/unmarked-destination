@@ -5,9 +5,9 @@ An English travel guide to Cambodia for foreign visitors, built around an intera
 ## Files
 
 - `index.html`: the website
-- `places.js`: every place on the map (name, category, province, location, time needed, description) and which places count as popular
+- `data/places.js`: every place on the map (name, category, province, location, time needed, description) and which places count as popular
 - `config.js`: Google Maps API key and Map ID
-- `geo.js`: the drawn backup map, shown when Google Maps can't load (map data from Natural Earth)
+- `data/geo.js`: the drawn backup map, shown when Google Maps can't load (map data from Natural Earth)
 
 ## Hosting
 
