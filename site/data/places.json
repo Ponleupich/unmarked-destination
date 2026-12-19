@@ -5,7 +5,7 @@
   "category": "temple",
   "province": "Siem Reap",
   "lat": 13.4125,
-  "lon": 103.867,
+  "lon": 103.86667,
   "popular": true,
   "styles": [
    "culture",
@@ -23,19 +23,27 @@
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "unesco",
+   "sunrise",
+   "angkor-pass"
+  ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Angkor_Wat",
+   "https://www.latlong.net/place/angkor-wat-cambodia-33902.html",
+   "https://helloangkor.com/angkor-ticket-prices/"
+  ]
  },
  {
   "id": "bayon",
   "name": "Bayon, Angkor Thom",
   "category": "temple",
   "province": "Siem Reap",
-  "lat": 13.4412,
-  "lon": 103.859,
+  "lat": 13.44111,
+  "lon": 103.85861,
   "popular": true,
   "styles": [
    "culture",
@@ -53,11 +61,17 @@
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "unesco",
+   "angkor-pass"
+  ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bayon",
+   "https://seaarts.sac.or.th/artwork/558?lang=en"
+  ]
  },
  {
   "id": "ta-prohm",
@@ -65,7 +79,7 @@
   "category": "temple",
   "province": "Siem Reap",
   "lat": 13.435,
-  "lon": 103.889,
+  "lon": 103.88917,
   "popular": true,
   "styles": [
    "culture",
@@ -83,19 +97,25 @@
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "unesco",
+   "angkor-pass"
+  ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ta_Prohm",
+   "https://www.latlong.net/place/ta-prohm-siem-riap-cambodia-27263.html"
+  ]
  },
  {
   "id": "banteay-srei",
   "name": "Banteay Srei",
   "category": "temple",
   "province": "Siem Reap",
-  "lat": 13.599,
-  "lon": 103.963,
+  "lat": 13.59889,
+  "lon": 103.96278,
   "popular": true,
   "styles": [
    "culture",
@@ -108,24 +128,31 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Banteay_Srei",
+   "https://www.sacred-destinations.com/cambodia/angkor-banteay-srei",
+   "https://www.aaa.com/tripcanvas/attraction/banteay-srei-VA13751"
+  ]
  },
  {
   "id": "beng-mealea",
   "name": "Beng Mealea",
   "category": "temple",
   "province": "Siem Reap",
-  "lat": 13.477,
-  "lon": 104.238,
+  "lat": 13.47639,
+  "lon": 104.23833,
   "popular": false,
   "styles": [
    "culture",
@@ -136,26 +163,33 @@
   "visitHours": 4,
   "description": "A huge collapsed temple swallowed by forest, crossed on wooden walkways. Feels like discovering Angkor for the first time.",
   "bestMonths": [],
-  "seasonNote": "",
+  "seasonNote": "One source says the access road can flood in the rainy season (about May–October).",
   "access": {
    "surface": "",
-   "vehicles": []
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Beng_Mealea",
+   "https://www.lonelyplanet.com/points-of-interest/beng-mealea/500536",
+   "https://www.sacred-destinations.com/cambodia/angkor-beng-melea"
+  ]
  },
  {
   "id": "koh-ker",
   "name": "Koh Ker",
   "category": "temple",
   "province": "Preah Vihear",
-  "lat": 13.784,
-  "lon": 104.537,
+  "lat": 13.78278,
+  "lon": 104.53722,
   "popular": false,
   "styles": [
    "culture",
@@ -168,24 +202,33 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "unesco"
+  ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Koh_Ker",
+   "https://helloangkor.com/attractions/koh-ker-temple-group",
+   "https://seaarts.sac.or.th/artwork/540?lang=en"
+  ]
  },
  {
   "id": "preah-vihear",
   "name": "Preah Vihear Temple",
   "category": "temple",
   "province": "Preah Vihear",
-  "lat": 14.391,
-  "lon": 104.68,
+  "lat": 14.39056,
+  "lon": 104.68028,
   "popular": false,
   "styles": [
    "culture",
@@ -203,26 +246,32 @@
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "unesco",
+   "border-area"
+  ],
+  "advisory": {
+   "text": "Closed to visitors after damage in the 2025 border fighting, with no reopening date. It is on the Thai border, inside the 20 km zone where the UK government advises against all but essential travel. Check current travel advice before you plan a visit.",
+   "source": "https://www.gov.uk/foreign-travel-advice/cambodia",
+   "checkedOn": "2026-12-19"
+  },
   "verified": false,
   "addedOn": "2026-12-15",
   "updatedOn": "2026-12-19",
   "sources": [
-   "https://www.gov.uk/foreign-travel-advice/cambodia"
-  ],
-  "advisory": {
-   "text": "Closed to visitors: the UK government advises against all but essential travel within 20 km of the Thai border. Check current travel advice before you plan a visit.",
-   "source": "https://www.gov.uk/foreign-travel-advice/cambodia",
-   "checkedOn": "2026-12-18"
-  }
+   "https://www.gov.uk/foreign-travel-advice/cambodia",
+   "https://en.wikipedia.org/wiki/Preah_Vihear_Temple",
+   "https://cambodianess.com/index.php/article/18-years-after-world-heritage-listing-preah-vihear-faces-its-biggest-restoration-challenge",
+   "https://www.geonames.org/1822719"
+  ]
  },
  {
   "id": "sambor-prei-kuk",
   "name": "Sambor Prei Kuk",
   "category": "temple",
   "province": "Kampong Thom",
-  "lat": 12.871,
-  "lon": 105.043,
+  "lat": 12.87083,
+  "lon": 105.04306,
   "popular": false,
   "styles": [
    "culture",
@@ -235,24 +284,33 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "unesco"
+  ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sambor_Prei_Kuk",
+   "https://www.lonelyplanet.com/pois/499528",
+   "https://www.aseanangkorguide.com/travel-information/how-to-get-to-sambor-prei-kuk-from-siem-reap/"
+  ]
  },
  {
   "id": "banteay-chhmar",
   "name": "Banteay Chhmar",
   "category": "temple",
   "province": "Banteay Meanchey",
-  "lat": 14.073,
-  "lon": 103.098,
+  "lat": 14.07089,
+  "lon": 103.09989,
   "popular": false,
   "styles": [
    "culture",
@@ -270,11 +328,23 @@
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "border-area"
+  ],
+  "advisory": {
+   "text": "About 15–20 km from the Thai land border, inside the zone where the UK government advises against all but essential travel (within 20 km of the border). Check current travel advice before you go.",
+   "source": "https://www.gov.uk/foreign-travel-advice/cambodia",
+   "checkedOn": "2026-12-19"
+  },
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Banteay_Chhmar",
+   "https://www.tourismcambodia.com/travelguides/provinces/banteay-meanchey/what-to-see/57_banteay-chhmar-temple.htm",
+   "https://www.worldheritagesite.org/tentative/id/6456",
+   "https://travel.sygic.com/cs/poi/banteay-chhmar-temple-poi:19979"
+  ]
  },
  {
   "id": "preah-khan-kompong-svay",
@@ -293,26 +363,33 @@
   "visitHours": 7,
   "description": "The largest enclosure built in the Angkor era, deep in the countryside. Only for travellers who like long, empty roads.",
   "bestMonths": [],
-  "seasonNote": "",
+  "seasonNote": "Reachable all year on upgraded roads, easiest in the dry season (about November–April).",
   "access": {
    "surface": "",
-   "vehicles": []
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://whc.unesco.org/en/tentativelists/6462",
+   "https://en.wikipedia.org/wiki/Preah_Khan_Kompong_Svay",
+   "https://www.lonelyplanet.com/pois/1520402"
+  ]
  },
  {
   "id": "wat-banan",
   "name": "Wat Banan",
   "category": "temple",
   "province": "Battambang",
-  "lat": 12.952,
-  "lon": 103.238,
+  "lat": 12.95109,
+  "lon": 103.13978,
   "popular": false,
   "styles": [
    "culture",
@@ -325,24 +402,32 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wat_Banan",
+   "https://www.plizio.com/en/cambodia/kh-02/wat-banan/",
+   "https://www.traveldojo.com/wat-banan",
+   "https://aroundus.com/p/8319772-wat-banan"
+  ]
  },
  {
   "id": "phnom-chisor",
   "name": "Phnom Chisor",
   "category": "temple",
   "province": "Takeo",
-  "lat": 11.209,
-  "lon": 104.813,
+  "lat": 11.18444,
+  "lon": 104.82333,
   "popular": false,
   "styles": [
    "culture",
@@ -353,26 +438,33 @@
   "visitHours": 2.5,
   "description": "An 11th-century hilltop temple reached by a long stairway, with wide views over the rice plains south of Phnom Penh.",
   "bestMonths": [],
-  "seasonNote": "",
+  "seasonNote": "Climb early in the morning or late in the afternoon to avoid the heat.",
   "access": {
    "surface": "",
-   "vehicles": []
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Phnom_Chisor",
+   "https://www.rome2rio.com/s/Phnom-Penh/Phnom-Chisor",
+   "https://www.exotravel.com/blog/?p=1266"
+  ]
  },
  {
   "id": "phnom-da",
   "name": "Phnom Da",
   "category": "temple",
   "province": "Takeo",
-  "lat": 10.972,
-  "lon": 104.801,
+  "lat": 10.995,
+  "lon": 104.97472,
   "popular": false,
   "styles": [
    "culture",
@@ -383,26 +475,33 @@
   "visitHours": 4,
   "description": "A 6th-century sanctuary on a hill reached by boat through flooded fields in the wet season. One of the oldest temples in the country.",
   "bestMonths": [],
-  "seasonNote": "",
+  "seasonNote": "In the wet season the hill is surrounded by water and reached only by boat from Takeo. In the dry season the boat stops short and you walk, or use a rough road.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "boat",
+   "vehicles": [
+    "boat",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Angkor_Borei_and_Phnom_Da",
+   "https://www.lonelyplanet.com/points-of-interest/phnom-da/499876",
+   "https://www.canbypublications.com/angkor-cambodia/angkor-borei.htm"
+  ]
  },
  {
   "id": "oudong",
   "name": "Oudong",
   "category": "temple",
   "province": "Kandal",
-  "lat": 11.816,
-  "lon": 104.743,
+  "lat": 11.8167,
+  "lon": 104.74518,
   "popular": false,
   "styles": [
    "culture",
@@ -413,26 +512,34 @@
   "visitHours": 4,
   "description": "The royal capital before Phnom Penh. Stupas holding the remains of kings line a ridge above the countryside.",
   "bestMonths": [],
-  "seasonNote": "",
+  "seasonNote": "Go early in the morning. Busy with pilgrims during Pchum Ben (September or October).",
   "access": {
    "surface": "",
-   "vehicles": []
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Oudong",
+   "https://whc.unesco.org/en/tentativelists/6459",
+   "https://www.exotravel.com/blog/oudong-cambodia/",
+   "https://atlasobscura.com/places/stupa-of-king-ang-duong"
+  ]
  },
  {
   "id": "choeung-ek",
   "name": "Choeung Ek Genocidal Center",
   "category": "temple",
   "province": "Phnom Penh",
-  "lat": 11.484,
-  "lon": 104.902,
+  "lat": 11.48444,
+  "lon": 104.90194,
   "popular": true,
   "styles": [
    "culture",
@@ -445,24 +552,31 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Choeung_Ek",
+   "https://latitude.to/articles-by-country/kh/cambodia/9089/choeung-ek",
+   "https://www.aaa.com/tripcanvas/attraction/choeung-ek-genocidal-center-choeung-ek-killing-fields-VA12292"
+  ]
  },
  {
   "id": "kampong-phluk",
   "name": "Kampong Phluk",
   "category": "nature",
   "province": "Siem Reap",
-  "lat": 13.214,
-  "lon": 103.963,
+  "lat": 13.20889,
+  "lon": 103.97361,
   "popular": true,
   "styles": [
    "nature",
@@ -471,27 +585,39 @@
   "visit": "Half a day",
   "visitHours": 4,
   "description": "A village on stilts up to 10 metres high at the edge of Tonle Sap lake. Paddle through the flooded mangrove forest in a small boat.",
-  "bestMonths": [],
-  "seasonNote": "",
+  "bestMonths": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   1
+  ],
+  "seasonNote": "High water from August to January is best for boat trips. In December–January the lower water shows the tall stilts.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "boat",
+   "vehicles": [
+    "boat"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kampong_Phluk",
+   "https://cambodianess.com/article/august-to-january-best-time-to-visit-kampong-pluk-floating-village-director"
+  ]
  },
  {
   "id": "prek-toal",
   "name": "Prek Toal Bird Sanctuary",
   "category": "nature",
   "province": "Battambang",
-  "lat": 13.15,
-  "lon": 103.635,
+  "lat": 13.23178,
+  "lon": 103.65828,
   "popular": false,
   "styles": [
    "nature",
@@ -504,28 +630,36 @@
    12,
    1,
    2,
-   3
+   3,
+   4,
+   5
   ],
-  "seasonNote": "",
+  "seasonNote": "Bird numbers peak from December to early March. The boat leaves from Chong Kneas or another pier depending on the water level.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "boat",
+   "vehicles": [
+    "boat"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Prek_Toal",
+   "https://rsis.ramsar.org/ris/2245",
+   "https://www.lonelyplanet.com/cambodia/attractions/prek-toal-bird-sanctuary/a/poi-sig/1481065/355852"
+  ]
  },
  {
   "id": "phnom-kulen",
   "name": "Phnom Kulen",
   "category": "nature",
   "province": "Siem Reap",
-  "lat": 13.565,
-  "lon": 104.108,
+  "lat": 13.56906,
+  "lon": 104.10828,
   "popular": true,
   "styles": [
    "nature",
@@ -535,26 +669,34 @@
   "visitHours": 7,
   "description": "The sacred mountain where the Khmer empire was declared in 802. Riverbed carvings, a reclining Buddha and a waterfall to swim under.",
   "bestMonths": [],
-  "seasonNote": "",
+  "seasonNote": "The waterfall is fullest in the wet season. In the dry season (December–May) the riverbed carvings show better. The mountain road is reported to be one-way at set times: check locally.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Phnom_Kulen_National_Park",
+   "https://whc.unesco.org/en/tentativelists/6460/",
+   "https://www.exotravel.com/blog/guide-to-kulen-mountain-in-cambodia/",
+   "https://overseatraveller.blogspot.com/2014/11/cambodia-travel-siem-reap-phnom-kulen.html"
+  ]
  },
  {
   "id": "kratie-dolphins",
   "name": "Irrawaddy dolphins, Kampi",
   "category": "nature",
   "province": "Kratie",
-  "lat": 12.614,
-  "lon": 106.021,
+  "lat": 12.6058,
+  "lon": 106.0229,
   "popular": true,
   "styles": [
    "nature",
@@ -563,27 +705,41 @@
   "visit": "2 hours",
   "visitHours": 2,
   "description": "One of the last places to see rare freshwater Irrawaddy dolphins. Boats cut their engines and drift; late afternoon is calmest.",
-  "bestMonths": [],
-  "seasonNote": "",
+  "bestMonths": [
+   12,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "seasonNote": "Dolphins are easiest to see from December to April or May, when the river is low. In the rains the water is high and muddy.",
   "access": {
    "surface": "",
-   "vehicles": []
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://www.waymarking.com/waymarks/WM9ZK7_Irrawaddy_DolphinsKratie_Province_Cambodia",
+   "https://cambodianess.com/article/kampi-village-home-to-the-endangered-freshwater-dolphins",
+   "https://dialogue.earth/en/nature/cambodia-strives-to-protect-last-mekong-irrawaddy-dolphins/"
+  ]
  },
  {
   "id": "mekong-trail",
   "name": "Mekong Discovery Trail",
   "category": "nature",
   "province": "Stung Treng",
-  "lat": 13.52,
-  "lon": 105.97,
+  "lat": 13.50806,
+  "lon": 105.9675,
   "popular": false,
   "styles": [
    "nature",
@@ -596,23 +752,31 @@
   "seasonNote": "",
   "access": {
    "surface": "",
-   "vehicles": []
+   "vehicles": [
+    "bicycle",
+    "boat",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://tourismcambodia.com/travelguides/provinces/stung-treng/what-to-see/429_mekong-discovery-trail.htm",
+   "https://www.roughguides.com/cambodia/eastern-cambodia/",
+   "https://en.wikipedia.org/wiki/Stung_Treng_Municipality"
+  ]
  },
  {
   "id": "bokor",
   "name": "Bokor National Park",
   "category": "nature",
   "province": "Kampot",
-  "lat": 10.62,
-  "lon": 104.025,
+  "lat": 10.63041,
+  "lon": 104.01727,
   "popular": true,
   "styles": [
    "nature",
@@ -622,26 +786,33 @@
   "visitHours": 7,
   "description": "A cool plateau above Kampot with a haunted 1920s hill station, Popokvil falls and views to the Gulf of Thailand.",
   "bestMonths": [],
-  "seasonNote": "",
+  "seasonNote": "Cooler on top, often in cloud, with heavy rain in the wet season. Fill up with fuel before the climb.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Preah_Monivong_National_Park",
+   "https://en.wikipedia.org/wiki/Bokor_Hill_Station",
+   "https://movetocambodia.com/kampot/how-to-get-to-bokor-mountain/"
+  ]
  },
  {
   "id": "chi-phat",
   "name": "Chi Phat, Cardamom Mountains",
   "category": "nature",
   "province": "Koh Kong",
-  "lat": 11.416,
-  "lon": 103.55,
+  "lat": 11.3171,
+  "lon": 103.5084,
   "popular": false,
   "styles": [
    "nature",
@@ -651,26 +822,37 @@
   "visitHours": 48,
   "description": "A community ecotourism village used as a base for jungle treks, river trips and mountain biking in one of Asia’s largest rainforests.",
   "bestMonths": [],
-  "seasonNote": "",
+  "seasonNote": "The dirt road from Andoung Teuk is easy when dry but hard after rain. Boats run in daylight only.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "dirt",
+   "vehicles": [
+    "motorbike",
+    "boat"
+   ]
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "base-town",
+   "homestay"
+  ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chi-Phat",
+   "https://chi-phat.org/GettingHere.html",
+   "https://www.tourismcambodia.com/travelguides/provinces/koh-kong/what-to-see/412_chi-phat.htm",
+   "https://www.plizio.com/en/cambodia/kh-09/chi-phat/"
+  ]
  },
  {
   "id": "tatai",
   "name": "Tatai River",
   "category": "nature",
   "province": "Koh Kong",
-  "lat": 11.58,
-  "lon": 103.1,
+  "lat": 11.55,
+  "lon": 103.1167,
   "popular": false,
   "styles": [
    "nature",
@@ -682,16 +864,23 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "boat",
+   "vehicles": [
+    "boat"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Tatai",
+   "https://www.cambodgemag.com/en/post/tatai-bridge-life-suspended-between-jungle-and-mangrove",
+   "https://kohkong.gov.kh/?p=4428",
+   "https://www.plizio.com/en/cambodia/kh-09/tatai-river/"
+  ]
  },
  {
   "id": "peam-krasop",
@@ -711,24 +900,38 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "border-area"
+  ],
+  "advisory": {
+   "text": "The boardwalk is close to Koh Kong town and probably within 20 km of the Thai land border, where the UK government advises against all but essential travel. Check current travel advice before you go.",
+   "source": "https://www.gov.uk/foreign-travel-advice/cambodia",
+   "checkedOn": "2026-12-19"
+  },
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Peam_Krasop_Wildlife_Sanctuary",
+   "https://www.lonelyplanet.com/pois/1381328",
+   "https://cambotours.com/peam-krasop-wildlife-sanctuary.html"
+  ]
  },
  {
   "id": "kirirom",
   "name": "Kirirom National Park",
   "category": "nature",
   "province": "Kampong Speu",
-  "lat": 11.32,
-  "lon": 104.05,
+  "lat": 11.31022,
+  "lon": 104.05103,
   "popular": false,
   "styles": [
    "nature",
@@ -737,27 +940,41 @@
   "visit": "1–2 days",
   "visitHours": 24,
   "description": "Pine forests, waterfalls and cool air two hours from Phnom Penh. A favourite weekend escape for city families.",
-  "bestMonths": [],
-  "seasonNote": "",
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seasonNote": "Best in the dry season (November–April). Trails turn muddy in the rains, when the waterfall is fuller.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kirirom_National_Park",
+   "https://www.phnompenhpost.com/lifestyle/cool-mountain-getaway",
+   "https://www.lonelyplanet.com/points-of-interest/kirirom-national-park/1380416"
+  ]
  },
  {
   "id": "ream",
   "name": "Ream National Park",
   "category": "nature",
   "province": "Preah Sihanouk",
-  "lat": 10.545,
-  "lon": 103.645,
+  "lat": 10.50639,
+  "lon": 103.73444,
   "popular": false,
   "styles": [
    "nature",
@@ -766,27 +983,41 @@
   "visit": "Full day",
   "visitHours": 7,
   "description": "Mangroves, quiet beaches and a boat trip down the Prek Toek Sap river near Sihanoukville.",
-  "bestMonths": [],
-  "seasonNote": "",
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seasonNote": "Best in the dry season (November–April) for boat trips and the sea.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ream,_Cambodia",
+   "https://www.internationalparks.org/cambodia/Ream",
+   "https://www.frommers.com/destinations/sihanoukville/attractions/overview"
+  ]
  },
  {
   "id": "bou-sra",
   "name": "Bou Sra Waterfall",
   "category": "nature",
   "province": "Mondulkiri",
-  "lat": 12.446,
-  "lon": 107.383,
+  "lat": 12.5665,
+  "lon": 107.4189,
   "popular": false,
   "styles": [
    "nature",
@@ -798,24 +1029,31 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bou_Sra_Waterfall",
+   "https://www.lonelyplanet.com/points-of-interest/bou-sraa-waterfall/1380319",
+   "https://www.tourismcambodia.com/travelguides/provinces/mondulkiri/what-to-see/192_bou-sra-.htm"
+  ]
  },
  {
   "id": "elephant-valley",
   "name": "Elephant sanctuaries, Sen Monorom",
   "category": "nature",
   "province": "Mondulkiri",
-  "lat": 12.457,
-  "lon": 107.195,
+  "lat": 12.441,
+  "lon": 107.228,
   "popular": false,
   "styles": [
    "nature",
@@ -828,23 +1066,30 @@
   "seasonNote": "",
   "access": {
    "surface": "",
-   "vehicles": []
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://elephantvalleyproject.org/visit-options/",
+   "https://grassrootsvolunteering.org/businesses/elephant-valley-project/",
+   "https://www.plizio.com/en/cambodia/kh-11/elephant-valley-project/"
+  ]
  },
  {
   "id": "yeak-laom",
   "name": "Yeak Laom crater lake",
   "category": "nature",
   "province": "Ratanakiri",
-  "lat": 13.732,
-  "lon": 107.005,
+  "lat": 13.73,
+  "lon": 107.015,
   "popular": false,
   "styles": [
    "nature",
@@ -857,23 +1102,32 @@
   "seasonNote": "",
   "access": {
    "surface": "",
-   "vehicles": []
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "swimming"
+  ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lake_Yeak_Laom",
+   "https://www.lonelyplanet.com/points-of-interest/boeng-yeak-lom/1380421",
+   "https://www.frommers.com/destinations/ratanakiri/things-to-do/"
+  ]
  },
  {
   "id": "virachey",
   "name": "Virachey National Park",
   "category": "nature",
   "province": "Ratanakiri",
-  "lat": 14.15,
-  "lon": 106.95,
+  "lat": 14.3257,
+  "lon": 106.99819,
   "popular": false,
   "styles": [
    "nature",
@@ -885,24 +1139,30 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "trail",
+   "vehicles": [
+    "foot"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Virachey_National_Park",
+   "https://www.lonelyplanet.com/points-of-interest/virachey-national-park/1380531",
+   "https://www.aseanbiodiversity.org/heritage_park/virachey-national-park/"
+  ]
  },
  {
   "id": "koh-rong",
   "name": "Koh Rong",
   "category": "beach",
   "province": "Preah Sihanouk",
-  "lat": 10.717,
-  "lon": 103.237,
+  "lat": 10.7,
+  "lon": 103.233,
   "popular": true,
   "styles": [
    "beach",
@@ -911,29 +1171,43 @@
   "visit": "2–4 days",
   "visitHours": 48,
   "description": "The country’s second-largest island, with long white beaches, jungle trails and glowing plankton at night.",
-  "bestMonths": [],
-  "seasonNote": "",
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seasonNote": "Calmest seas in the dry season (November–April). Ferry timetables change with the season.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "boat",
+   "vehicles": [
+    "boat"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [
-   "base-town"
+   "base-town",
+   "swimming"
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Koh_Rong",
+   "https://en.wikivoyage.org/wiki/Koh_Rong",
+   "https://www.geckoroutes.com/cambodia/sihanoukville-to-koh-rong/"
+  ]
  },
  {
   "id": "koh-rong-sanloem",
   "name": "Koh Rong Sanloem",
   "category": "beach",
   "province": "Preah Sihanouk",
-  "lat": 10.605,
-  "lon": 103.32,
+  "lat": 10.58611,
+  "lon": 103.29583,
   "popular": true,
   "styles": [
    "beach",
@@ -942,29 +1216,42 @@
   "visit": "2–4 days",
   "visitHours": 48,
   "description": "The quieter sister island. Saracen Bay has a long curve of soft sand and calm water for swimming.",
-  "bestMonths": [],
-  "seasonNote": "",
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seasonNote": "Calmest seas in the dry season (November–April).",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "boat",
+   "vehicles": [
+    "boat"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [
-   "base-town"
+   "base-town",
+   "swimming"
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Koh_Rong_Sanloem",
+   "https://www.booking.com/district/kh/koh-rong-samloem/saracenbay.html"
+  ]
  },
  {
   "id": "koh-ta-kiev",
   "name": "Koh Ta Kiev",
   "category": "beach",
   "province": "Preah Sihanouk",
-  "lat": 10.52,
-  "lon": 103.51,
+  "lat": 10.49194,
+  "lon": 103.595,
   "popular": false,
   "styles": [
    "beach",
@@ -973,27 +1260,42 @@
   "visit": "1–2 days",
   "visitHours": 24,
   "description": "A small undeveloped island with a few rustic bungalows and hammocks. No roads and little electricity.",
-  "bestMonths": [],
-  "seasonNote": "",
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seasonNote": "Boat times change, especially in the low (rainy) season.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "boat",
+   "vehicles": [
+    "boat"
+   ]
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "swimming"
+  ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Koh_Ta_Kiev",
+   "https://www.lonelyplanet.com/points-of-interest/ream-beach/1631586",
+   "https://kampatour.com/koh-ta-kiev"
+  ]
  },
  {
   "id": "otres",
   "name": "Otres Beach",
   "category": "beach",
   "province": "Preah Sihanouk",
-  "lat": 10.57,
-  "lon": 103.56,
+  "lat": 10.5738,
+  "lon": 103.5505,
   "popular": true,
   "styles": [
    "beach",
@@ -1002,29 +1304,44 @@
   "visit": "1–2 days",
   "visitHours": 24,
   "description": "The calmest stretch of the Sihanoukville coast, and the jumping-off point for boats to the islands.",
-  "bestMonths": [],
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [
-   "base-town"
+   "base-town",
+   "swimming"
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://www.lonelyplanet.com/points-of-interest/otres-beach/441770",
+   "https://swimpass.app/spots/66119121-f2cb-4249-9f6f-2491c686c15c",
+   "https://www.plizio.com/en/cambodia/kh-18/otres-beach/"
+  ]
  },
  {
   "id": "kep-beach",
   "name": "Kep",
   "category": "beach",
   "province": "Kep",
-  "lat": 10.483,
-  "lon": 104.315,
+  "lat": 10.4875,
+  "lon": 104.32083,
   "popular": true,
   "styles": [
    "beach",
@@ -1033,29 +1350,46 @@
   "visit": "1–2 days",
   "visitHours": 24,
   "description": "A sleepy seaside town of crumbling 1960s villas, a national park walk and sunsets over the gulf.",
-  "bestMonths": [],
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "bus",
+    "car",
+    "motorbike",
+    "bicycle"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [
-   "base-town"
+   "base-town",
+   "swimming"
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kep_(town)",
+   "https://www.travelfish.org/accommodation_profile/cambodia/southern_cambodia/kampot/kep/all/3488",
+   "https://www.insideasiatours.com/cambodia/best-time-to-visit"
+  ]
  },
  {
   "id": "koh-tonsay",
   "name": "Koh Tonsay (Rabbit Island)",
   "category": "beach",
   "province": "Kep",
-  "lat": 10.455,
-  "lon": 104.31,
+  "lat": 10.43556,
+  "lon": 104.32694,
   "popular": true,
   "styles": [
    "beach",
@@ -1064,27 +1398,42 @@
   "visit": "Full day",
   "visitHours": 7,
   "description": "A 20-minute boat ride from Kep to a strip of sand, palm-thatch huts and grilled seafood.",
-  "bestMonths": [],
-  "seasonNote": "",
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seasonNote": "Calm seas in the dry season (November–April). The crossing depends on the weather.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "boat",
+   "vehicles": [
+    "boat"
+   ]
   },
   "photos": [],
   "photoSpots": [],
-  "tags": [],
+  "tags": [
+   "swimming"
+  ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Koh_Tonsay",
+   "https://www.lonelyplanet.com/points-of-interest/koh-tonsay/1382629",
+   "https://kep-cambodia.com/mainpages/rabbit-island-kep.html"
+  ]
  },
  {
   "id": "koh-kong-krao",
   "name": "Koh Kong Krao",
   "category": "beach",
   "province": "Koh Kong",
-  "lat": 11.38,
-  "lon": 102.98,
+  "lat": 11.33333,
+  "lon": 103.0,
   "popular": false,
   "styles": [
    "beach",
@@ -1092,20 +1441,33 @@
   ],
   "visit": "Full day",
   "visitHours": 7,
-  "description": "Cambodia’s largest island, with empty beaches and clear water. Reached by boat tour from Koh Kong town.",
-  "bestMonths": [],
+  "description": "Cambodia’s largest island, with long empty beaches and clear water. Visit on a boat tour from Koh Kong town; there is a military presence and overnight stays may not be allowed.",
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "boat",
+   "vehicles": [
+    "boat"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Koh_Kong_(island)",
+   "https://guides.travel.sygic.com/production/en/Koh_Kong",
+   "https://www.lonelyplanet.com/pois/1552362"
+  ]
  },
  {
   "id": "phnom-penh",
@@ -1122,11 +1484,23 @@
   "visit": "2–3 days",
   "visitHours": 48,
   "description": "The capital, where the Mekong meets the Tonle Sap. See the Royal Palace and Silver Pagoda, the National Museum and the riverside at dusk.",
-  "bestMonths": [],
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "bus",
+    "car",
+    "motorbike",
+    "bicycle"
+   ]
   },
   "photos": [],
   "photoSpots": [],
@@ -1135,16 +1509,20 @@
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Phnom_Penh",
+   "https://www.geonames.org/1830103",
+   "https://www.roughguides.com/destinations/asia/cambodia/when-to-go"
+  ]
  },
  {
   "id": "siem-reap",
   "name": "Siem Reap",
   "category": "city",
   "province": "Siem Reap",
-  "lat": 13.354,
-  "lon": 103.855,
+  "lat": 13.36222,
+  "lon": 103.85972,
   "popular": true,
   "styles": [
    "culture",
@@ -1153,11 +1531,23 @@
   "visit": "3–4 days",
   "visitHours": 72,
   "description": "The gateway to Angkor, with a lively old market, Phare circus, craft workshops and a riverside full of cafés.",
-  "bestMonths": [],
-  "seasonNote": "",
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seasonNote": "Dry season November–April. April is the hottest month, so see the temples in the morning.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "bus",
+    "car",
+    "motorbike",
+    "bicycle"
+   ]
   },
   "photos": [],
   "photoSpots": [],
@@ -1166,8 +1556,12 @@
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Siem_Reap",
+   "https://en.wikipedia.org/wiki/Siem_Reap_municipality",
+   "https://www.insideasiatours.com/cambodia/best-time-to-visit"
+  ]
  },
  {
   "id": "battambang",
@@ -1184,11 +1578,23 @@
   "visit": "2 days",
   "visitHours": 48,
   "description": "Colonial shophouses, an art scene born from the Phare Ponleu Selpak school, and a bamboo train ride, now on a short track near Phnom Banan.",
-  "bestMonths": [],
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "bus",
+    "car",
+    "motorbike",
+    "bicycle"
+   ]
   },
   "photos": [],
   "photoSpots": [],
@@ -1200,7 +1606,10 @@
   "updatedOn": "2026-12-19",
   "sources": [
    "https://phnompenhpost.com/national/bamboo-train-back-tracks-battambang",
-   "https://12go.asia/en/post/4134/battambang-bamboo-train-service-gets-a-new-lease-of-life"
+   "https://12go.asia/en/post/4134/battambang-bamboo-train-service-gets-a-new-lease-of-life",
+   "https://en.wikipedia.org/wiki/Battambang",
+   "https://en.wikipedia.org/wiki/Battambang_Municipality",
+   "https://en.wikivoyage.org/wiki/Battambang"
   ]
  },
  {
@@ -1208,8 +1617,8 @@
   "name": "Kampot",
   "category": "city",
   "province": "Kampot",
-  "lat": 10.61,
-  "lon": 104.181,
+  "lat": 10.6104,
+  "lon": 104.1815,
   "popular": true,
   "styles": [
    "culture",
@@ -1218,42 +1627,23 @@
   "visit": "2–3 days",
   "visitHours": 48,
   "description": "A slow riverside town of French-era buildings, kayaking at sunset and pepper and salt farms nearby.",
-  "bestMonths": [],
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
-  },
-  "photos": [],
-  "photoSpots": [],
-  "tags": [
-   "base-town"
-  ],
-  "verified": false,
-  "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
- },
- {
-  "id": "kampong-cham",
-  "name": "Kampong Cham",
-  "category": "city",
-  "province": "Kampong Cham",
-  "lat": 11.993,
-  "lon": 105.463,
-  "popular": false,
-  "styles": [
-   "culture",
-   "food"
-  ],
-  "visit": "1 day",
-  "visitHours": 24,
-  "description": "A quiet Mekong town with French-era shophouses and the temple of Wat Nokor. A bridge leads to Koh Paen, a rural island where the famous bamboo bridge was once rebuilt by hand every dry season.",
-  "bestMonths": [],
-  "seasonNote": "",
-  "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "bus",
+    "car",
+    "motorbike",
+    "bicycle"
+   ]
   },
   "photos": [],
   "photoSpots": [],
@@ -1264,7 +1654,56 @@
   "addedOn": "2026-12-15",
   "updatedOn": "2026-12-19",
   "sources": [
-   "https://phnompenhpost.com/post-depth-post-life-arts-culture/end-road-kampong-chams-iconic-bamboo-bridge"
+   "https://en.wikipedia.org/wiki/Kampot_(city)",
+   "https://latitude.to/map/kh/cambodia/cities/kampot",
+   "https://mapcarta.com/Kampot"
+  ]
+ },
+ {
+  "id": "kampong-cham",
+  "name": "Kampong Cham",
+  "category": "city",
+  "province": "Kampong Cham",
+  "lat": 11.98703,
+  "lon": 105.46203,
+  "popular": false,
+  "styles": [
+   "culture",
+   "food"
+  ],
+  "visit": "1 day",
+  "visitHours": 24,
+  "description": "A quiet Mekong town with French-era shophouses and the temple of Wat Nokor. A bridge leads to Koh Paen, a rural island where the famous bamboo bridge was once rebuilt by hand every dry season.",
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seasonNote": "",
+  "access": {
+   "surface": "paved",
+   "vehicles": [
+    "bus",
+    "car",
+    "motorbike",
+    "bicycle"
+   ]
+  },
+  "photos": [],
+  "photoSpots": [],
+  "tags": [
+   "base-town"
+  ],
+  "verified": false,
+  "addedOn": "2026-12-15",
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://phnompenhpost.com/post-depth-post-life-arts-culture/end-road-kampong-chams-iconic-bamboo-bridge",
+   "https://en.wikipedia.org/wiki/Kampong_Cham_(city)",
+   "https://en.wikipedia.org/wiki/Kampong_Cham_Municipality"
   ]
  },
  {
@@ -1286,23 +1725,30 @@
   "seasonNote": "",
   "access": {
    "surface": "",
-   "vehicles": []
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://www.tourismcambodia.com/news/localnews/28068/pottery-village-in-kampong-chhnang-charms-visitors.htm",
+   "https://phnompenhpost.com/travel/pottery-village-kampong-chhnang-charms-visitors",
+   "https://asiakingtravel.com/attraction/andong-russey-pottery-village"
+  ]
  },
  {
   "id": "kratie",
   "name": "Kratie",
   "category": "city",
   "province": "Kratie",
-  "lat": 12.488,
-  "lon": 106.019,
+  "lat": 12.48811,
+  "lon": 106.01879,
   "popular": false,
   "styles": [
    "culture",
@@ -1311,11 +1757,23 @@
   "visit": "1–2 days",
   "visitHours": 24,
   "description": "A riverside town with fine sunsets, and the base for dolphin watching and cycling on Koh Trong island.",
-  "bestMonths": [],
-  "seasonNote": "",
+  "bestMonths": [
+   12,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "seasonNote": "Dolphins near Kratie are easiest to see when the river is low, about December to May.",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "bus",
+    "car",
+    "motorbike",
+    "bicycle"
+   ]
   },
   "photos": [],
   "photoSpots": [],
@@ -1324,16 +1782,20 @@
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Krati%C3%A9_(city)",
+   "https://www.geodatos.net/en/coordinates/cambodia/kratie",
+   "https://www.asiakingtravel.com/blog/kratie-mekong-dolphins-guide.html"
+  ]
  },
  {
   "id": "central-market",
   "name": "Central Market (Phsar Thmei)",
   "category": "food",
   "province": "Phnom Penh",
-  "lat": 11.57,
-  "lon": 104.921,
+  "lat": 11.56944,
+  "lon": 104.92111,
   "popular": true,
   "styles": [
    "food"
@@ -1344,24 +1806,33 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike",
+    "bicycle",
+    "foot"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Phsar_Thom_Thmei",
+   "https://atlasobscura.com/places/phsar-thmei-central-market",
+   "https://www.techoairport.com.kh/explore-cambodia/central-market2"
+  ]
  },
  {
   "id": "russian-market",
   "name": "Russian Market (Phsar Toul Tom Poung)",
   "category": "food",
   "province": "Phnom Penh",
-  "lat": 11.541,
-  "lon": 104.917,
+  "lat": 11.54052,
+  "lon": 104.9147,
   "popular": true,
   "styles": [
    "food"
@@ -1372,16 +1843,25 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike",
+    "bicycle",
+    "foot"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://travel.sygic.com/es/poi/phsa-toul-tom-pung-poi:27134",
+   "https://www.fodors.com/world/asia/cambodia/review-457380.html",
+   "https://scmp.com/lifestyle/travel-leisure/article/2176123/beyond-phnom-penhs-russian-market-hippest-neighbourhood"
+  ]
  },
  {
   "id": "kep-crab",
@@ -1400,16 +1880,24 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike",
+    "bicycle"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://www.cambodgemag.com/en/post/psar-kdam-the-crab-market-of-kep-a-century-of-history-facing-the-sea",
+   "https://www.lonelyplanet.com/pois/1528200",
+   "https://wanderlog.com/place/details/821916/kep-crab-market"
+  ]
  },
  {
   "id": "kampot-pepper",
@@ -1429,23 +1917,30 @@
   "seasonNote": "",
   "access": {
    "surface": "",
-   "vehicles": []
+   "vehicles": [
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kampot_pepper",
+   "https://www.lonelyplanet.com/points-of-interest/la-plantation/1580639",
+   "https://movetocambodia.com/kep/review-sothys-pepper-farm-kep/"
+  ]
  },
  {
   "id": "skuon",
   "name": "Skuon spider market",
   "category": "food",
   "province": "Kampong Cham",
-  "lat": 12.06,
-  "lon": 105.04,
+  "lat": 12.05111,
+  "lon": 105.07083,
   "popular": false,
   "styles": [
    "food"
@@ -1456,24 +1951,32 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "bus",
+    "car",
+    "motorbike"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Skuon",
+   "https://en.wikipedia.org/wiki/Fried_spider",
+   "https://www.thenewdaily.com.au/travel/2019/03/01/tarantulas-snack-cambodia"
+  ]
  },
  {
   "id": "siem-reap-old-market",
   "name": "Phsar Chas, Siem Reap",
   "category": "food",
   "province": "Siem Reap",
-  "lat": 13.352,
-  "lon": 103.856,
+  "lat": 13.35382,
+  "lon": 103.85514,
   "popular": true,
   "styles": [
    "food"
@@ -1484,15 +1987,23 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike",
+    "bicycle",
+    "foot"
+   ]
   },
   "photos": [],
   "photoSpots": [],
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Old_Market_(Siem_Reap)",
+   "https://travel.sygic.com/en/poi/old-market-poi:19978"
+  ]
  }
 ]
