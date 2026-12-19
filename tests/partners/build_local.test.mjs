@@ -112,7 +112,7 @@ test('a missing photo stops the build and writes nothing', () => {
 
 test('booking links appear only for switched-on providers, labelled as affiliate', () => {
   const booking = { provider: 'agoda', url: 'https://www.agoda.com/example-hotel/hotel/kampot-kh.html' };
-  const providers = on => ({ providers: [{ id: 'agoda', name: 'Agoda', enabled: on, affiliateId: on ? '12345' : '', param: 'cid', disclosure: 'Affiliate link: we may earn a commission.' }] });
+  const providers = on => ({ providers: [{ id: 'agoda', name: 'Agoda', domains: ['agoda.com'], enabled: on, affiliateId: on ? '12345' : '', param: 'cid', disclosure: 'Affiliate link: we may earn a commission.' }] });
   let dir = setup([fake({ booking })], providers(false));
   assert.equal(run(dir).code, 0);
   assert.doesNotMatch(read(dir), /agoda/i);

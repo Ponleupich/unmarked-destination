@@ -1,0 +1,83 @@
+{
+ "version": 1,
+ "updatedOn": "2026-12-19",
+ "about": "Affiliate (booking) link settings. Every provider stays switched off (enabled false, empty affiliateId) until the owner joins its programme and updates privacy.html and terms.html (docs/PARTNERS.md). Fields: param = URL parameter that carries the id on a direct link; deepLink = a network link template with {affiliateId} and {url}; search = link template with {query}; route = link template with {from} and {to}; domains = the only sites a link may point to.",
+ "providers": [
+  {
+   "id": "booking",
+   "name": "Booking.com",
+   "enabled": false,
+   "affiliateId": "",
+   "use": "stays",
+   "domains": [
+    "booking.com"
+   ],
+   "param": "",
+   "deepLink": "",
+   "search": "https://www.booking.com/searchresults.html?ss={query}",
+   "route": "",
+   "disclosure": "Affiliate link: if you book through it, Booking.com pays us a small commission at no extra cost to you. It never changes what we recommend."
+  },
+  {
+   "id": "agoda",
+   "name": "Agoda",
+   "enabled": false,
+   "affiliateId": "",
+   "use": "stays",
+   "domains": [
+    "agoda.com"
+   ],
+   "param": "cid",
+   "deepLink": "",
+   "search": "",
+   "route": "",
+   "disclosure": "Affiliate link: if you book through it, Agoda pays us a small commission at no extra cost to you. It never changes what we recommend."
+  },
+  {
+   "id": "getyourguide",
+   "name": "GetYourGuide",
+   "enabled": false,
+   "affiliateId": "",
+   "use": "tours",
+   "domains": [
+    "getyourguide.com"
+   ],
+   "param": "partner_id",
+   "deepLink": "",
+   "search": "https://www.getyourguide.com/s/?q={query}",
+   "route": "",
+   "disclosure": "Affiliate link: if you book through it, GetYourGuide pays us a small commission at no extra cost to you. It never changes what we recommend."
+  },
+  {
+   "id": "klook",
+   "name": "Klook",
+   "enabled": false,
+   "affiliateId": "",
+   "use": "tours",
+   "domains": [
+    "klook.com"
+   ],
+   "param": "",
+   "deepLink": "",
+   "search": "",
+   "route": "",
+   "disclosure": "Affiliate link: if you book through it, Klook pays us a small commission at no extra cost to you. It never changes what we recommend."
+  },
+  {
+   "id": "12go",
+   "name": "12Go",
+   "enabled": false,
+   "affiliateId": "",
+   "use": "transport",
+   "domains": [
+    "12go.asia",
+    "12go.com"
+   ],
+   "param": "",
+   "deepLink": "",
+   "search": "",
+   "route": "https://12go.asia/en/travel/{from}/{to}",
+   "disclosure": "Affiliate link: if you book through it, 12Go pays us a small commission at no extra cost to you. It never changes what we recommend."
+  }
+ ]
+}

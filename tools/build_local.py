@@ -18,7 +18,7 @@ Standard library only. Owned by the Partners workstream (docs/workstreams/partne
 """
 import argparse, datetime as dt, html, json, re, sys
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = 'https://unmarkeddestination.com'
@@ -114,8 +114,11 @@ def booking_link(booking, providers):
         return ''
     p = providers.get(booking.get('provider'))
     url = web_url(booking.get('url'))
-    if not p or not p.get('enabled') or not str(p.get('affiliateId', '')).strip() or not url.startswith('https://'):
+    if not p or p.get('enabled') is not True or not str(p.get('affiliateId', '')).strip() or not url.startswith('https://'):
         return ''
+    host = (urlsplit(url).hostname or '').lower()
+    if not any(host == d or host.endswith('.' + d) for d in p.get('domains', [])):
+        return ''   # a booking link may only point to the provider's own site
     template = p.get('deepLink') or ''
     if '{url}' in template:
         href = template.replace('{affiliateId}', quote(str(p['affiliateId']), safe='')).replace('{url}', quote(url, safe=''))
