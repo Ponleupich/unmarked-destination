@@ -17,7 +17,11 @@ Everything must come from sources you can cite. Nothing is invented.
 
 Then read `docs/research/content-research-2026-12-18.md`, research from 18 December 2026 that another chat did:
 - **Done on 19 Dec:** from Part 1, Preah Vihear now has an `advisory`, and the Battambang and Kampong Cham descriptions were updated.
-- **Still to do:** check how far Banteay Chhmar, Peam Krasop, Koh Kong Krao and Tatai are from the Thai border, and add an `advisory` where official advice covers them.
+- **Done on 19 Dec (main chat):** the distances to the Thai land border were measured (table in `docs/research/thai-border-advice-2026-12-19.md`).
+  - Banteay Chhmar (about 20 km) and Peam Krasop (about 11 km) have an `advisory`.
+  - Koh Kong Krao (36 km) and Tatai (24 km) are outside the UK's 20 km zone, so they need none.
+  - All 8 place and 7 province warnings now include the UK's landmine warning.
+  - Keep that sentence in any new Thai-border `advisory`.
 - The land borders with Thailand have been closed since June 2025. Any border checkpoint you add must show its current status as an `advisory`.
 
 ## What exists today

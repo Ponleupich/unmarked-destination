@@ -7,7 +7,8 @@ Checked by the main chat on 19 December 2026, after the Off-road chat saw a sear
 - **The UK advice is 20 km**, and the site is right to say so: "FCDO advises against all but essential travel to within 20km from the land border with Thailand."
 - It has been in force since **2 February 2026**, and nothing about the border has changed since then.
 - The 50 km figure comes from **older UK advice** (July and December 2025). **Australia, the US, Canada and New Zealand** still use 50 km today (see "Other governments" below).
-- No change was needed to the 20 km rule in `tools/build_trails.py` (`BORDER_BLOCK_KM`) or to the site's warnings.
+- No change was needed to the 20 km rule in `tools/build_trails.py` (`BORDER_BLOCK_KM`), and the site's warnings already gave the right zone.
+- A full check of the site against the UK text then found smaller gaps, such as a missing landmine warning. They are fixed (see "What changed on the site" below).
 
 ## How it was checked
 
@@ -70,6 +71,22 @@ These pages could not be opened from Claude's machine, so this comes from search
   - The ceasefire is one year old on 27 December 2026.
   - On 14 December 2026 the Thai army claimed a Cambodian troop build-up at Preah Vihear, which Cambodia denied.
   - Re-check the advice after 27 December 2026.
+
+## What changed on the site
+
+Every statement on the site that relies on the UK advice (162 in all) was checked against the saved UK text: 50 in the safety guide and the road-trip checklist, 31 in the visa and getting-around guides and the home page's practical boxes, 40 in the driving and temple guides and the off-road safety box, and 41 in the warnings and border notes in the place, service and province data. 13 needed a fix. A second, separate check then confirmed each fix.
+
+- Commit `010bba3` (guides and the off-road safety box):
+  - Mined areas are often unmarked, so don't rely on warning signs. Stay on main routes, including around temple complexes.
+  - Off-road riders keep out of the Thai border area.
+  - New: drink spiking, methanol poisoning, and a "Women travellers" section.
+  - Drugs: sentences up to 30 years or life, and it is illegal to take cannabis out of Cambodia.
+  - Motorbike taxis (moto dops): avoid them, day or night.
+  - Entry: the yellow fever certificate, and the UK's overstay rule.
+  - Removed a UK source link that no longer exists.
+- Commit `770f181` (place and province warnings):
+  - All 8 place warnings and 7 province warnings now add: "The UK government also warns of landmines and other unexploded ordnance in the border area, so stay on main roads and paths."
+  - The place warnings now use the measured distances in the table below.
 
 ## How far the places with a warning are from the border
 
