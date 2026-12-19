@@ -731,6 +731,40 @@ def build_guides_index(guides):
                 body=body, ld=[ld, breadcrumb_ld([('Home', 'index.html'), ('Travel guides', path)])])
 
 
+def season_collections(site, root):
+    """Lists built from the data, so they grow as the Data chat adds places, tags and trails."""
+    def tagged(tag):
+        return [p for p in site.places if tag in (p.get('tags') or [])]
+    sunrise = [p for p in site.places if 'sunrise' in (p.get('tags') or [])
+               or any('sunrise' in (s.get('bestTime') or '').lower() for s in p.get('photoSpots') or [])]
+    waterfalls = [p for p in site.places if p.get('category') == 'waterfall' or 'waterfall' in (p.get('tags') or [])]
+    groups = [
+        ('Green-season waterfalls', 'Waterfalls are at their fullest from about June to October.', waterfalls),
+        ('Sunrise spots', 'Places where the first light is worth the early alarm.', sunrise),
+        ('Lotus season', 'Lotus ponds in flower.', tagged('lotus')),
+    ]
+    out = ['<h2>Collections</h2>']
+    for title, intro, items in groups:
+        if not items:
+            continue
+        items = sorted({p['id']: p for p in items}.values(), key=lambda p: (not p.get('popular'), p['name']))
+        out.append(f'<h3>{esc(title)}</h3><p>{esc(intro)}</p><ul class="grid cards">'
+                   + ''.join(card(p, root, site.cat(p), f' · {esc(p["province"])}') for p in items) + '</ul>')
+    trails = load_json(DATA / 'trails.json', []) or []
+    dry = [t for t in trails if t.get('bestMonths') and set(t['bestMonths']) & {11, 12, 1, 2, 3, 4}]
+    out.append('<h3>Dry-season trails</h3>')
+    if dry:
+        items = []
+        for t in sorted(dry, key=lambda t: t['name']):
+            href = f'{root}offroad/{t["id"]}.html' if (SITE / 'offroad' / f'{t["id"]}.html').is_file() else f'{root}offroad.html'
+            items.append(f'<li><a href="{href}">{esc(t["name"])}</a> <span class="estimate">{esc(t.get("province", ""))}</span></li>')
+        out.append('<p>Most off-road trails are only passable in the dry season, from about November to April.</p><ul>' + ''.join(items) + '</ul>')
+    else:
+        out.append(f'<p>Most off-road trails are only passable in the dry season, from about November to April. '
+                   f'We publish trails only from real GPS recordings: see the <a href="{root}offroad.html">off-road section</a>.</p>')
+    return ''.join(out)
+
+
 def build_seasons(site):
     meta, body = read_content(TPL / 'seasons.html')
     root = ''
@@ -748,7 +782,7 @@ def build_seasons(site):
             months.append('')
     for m in range(12):
         body = body.replace('{{best_' + str(m + 1) + '}}', months[m])
-    body = body.replace('{{root}}', root)
+    body = body.replace('{{collections}}', season_collections(site, root)).replace('{{root}}', root)
     trail = [('Home', 'index.html'), ('Seasons', path)]
     html_body = render(template('content.html'), h1=esc(meta['h1']), breadcrumbs=breadcrumbs(root, trail), lead=esc(meta['lead']),
                        body=body, sources=sources_block(meta.get('sources'), meta.get('checked')),

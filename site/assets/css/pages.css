@@ -94,3 +94,11 @@ ul.grid{list-style:none;padding:0;margin:16px 0 0}
   .page-hero{padding:16px 0 32px}
   .actions .btn,.actions .btn-secondary{flex:1 1 100%;justify-content:center}
 }
+.dishes dt{font-weight:600;margin-top:16px}
+.dishes dd{margin:2px 0 0}
+ul.check{list-style:none;padding-left:0}
+ul.check li{position:relative;padding-left:30px}
+ul.check li::before{content:"";position:absolute;left:2px;top:.3em;width:16px;height:16px;border:2px solid var(--green);border-radius:4px}
+.prose .box ul,.prose .notice ul{margin:6px 0}
+.notice p{margin:0 0 6px}
+.prose .months{padding-left:0}

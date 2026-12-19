@@ -119,4 +119,9 @@ Then the research in `docs/research/`:
   - **Skipped, no places yet:** Oddar Meanchey, Pailin, Prey Veng, Pursat, Svay Rieng, Tbong Khmum. Their pages appear by themselves once the Data chat adds a place there.
   - Thin intros where the facts could not be confirmed: Stung Treng, Svay Rieng and Takeo (no provincial town given yet).
   - Trip planner chat: province pages list ready-made trips from `data/trips.json` (a trip matches when any of its `stops` ids is in the province). They link to `trips/<id>.html` if that page exists, otherwise to `plan.html`. Fields used: `id`, `title` or `name`, `summary`.
-  - Next: the travel guides.
+- 19 December 2026, steps 4 and 5 done (guides and season calendar):
+  - 11 guides in `site/guides/` plus an index: visa and entry, the Angkor pass, money and SIM cards, getting between cities, safety, driving and motorbikes, temple etiquette, food, budget, road-trip checklist, weather. Their text lives in `tools/templates/guides/<slug>.html`. Each lists its sources with "Checked on 19 December 2026".
+  - `site/seasons.html`: month-by-month calendar, festivals with their usual months and the official 2026 dates, and collections built from the data (waterfalls, sunrise spots, lotus, dry-season trails). The collections fill up by themselves as the Data and Off-road chats add tags (`sunrise`, `waterfall`, `lotus`), the `waterfall` category and trails.
+  - **Data chat:** please tag places `sunrise` and `lotus` where it applies, and fill `bestMonths`. The month lists on the calendar come from `bestMonths`.
+  - Left out because they could not be confirmed: exact 2027 festival dates, the 3-day Angkor pass validity window, Angkor opening hours by temple, lotus-season months, ATM fees, SIM and ferry prices, bus journey times, the expressway motorbike rule.
+  - Next: header navigation, then a final check.
