@@ -143,6 +143,10 @@ class Cambodia(unittest.TestCase):
         self.assertGreater(COUNTRY.thai_border_km((11.45, 104.30), 20), 20)          # Kampong Speu
         self.assertGreater(COUNTRY.thai_border_km((12.25, 106.6), 20), 20)           # Mondulkiri, near Vietnam
         self.assertGreater(COUNTRY.thai_border_km((13.36, 103.86), 20), 20)          # Siem Reap
+        self.assertGreater(COUNTRY.thai_border_km((11.55, 103.117), 20), 20)         # Tatai: the Koh Kong coast is not border
+        self.assertGreater(COUNTRY.thai_border_km((11.615, 102.984), 20), 4)         # Koh Kong town
+        self.assertLess(COUNTRY.thai_border_km((11.64, 102.93), 20), 3)              # next to Cham Yeam
+        self.assertLess(COUNTRY.thai_border_km((14.15, 105.0), 20), 20)              # Dangrek, near the tri-point
 
     def test_big_gap_is_refused(self):
         pts = line(11.45, 104.3, 20) + line(11.45, 104.33, 20)   # a jump of about 3 km

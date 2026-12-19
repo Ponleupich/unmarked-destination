@@ -46,6 +46,7 @@ BORDER_BLOCK_KM = 20                      # UK FCDO: no travel within 20 km of t
 SIMPLIFY_M = 10                           # Douglas-Peucker tolerance
 MAX_GAP_KM = 1.0                          # a longer jump between two points is a guess, not a recording
 TRAILHEAD_M = 300                         # the track must pass this close to the record's start and end
+THAI_SEA_END = (11.645, 102.913)          # where the Thai land border reaches the sea (Cham Yeam / Hat Lek)
 MIN_TIMED_SHARE = 0.5                     # at least half the points must have a time to count as a recording
 ID = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
 SITE_URL = 'https://unmarkeddestination.com'
@@ -167,12 +168,21 @@ class Country:
             if len(ring) > 2:
                 self.rings.append(ring)
         self.edges = [(r[i], r[(i + 1) % len(r)]) for r in self.rings for i in range(len(r))]
-        # The Thai land border: the main outline west of the Laos tri-point (about 105.2 E, taken a little
-        # wide to be safe) and north of the coast at Cham Yeam (about 11.6 N). South of that is coastline
-        # and the border with Vietnam, which this rule is not about.
+        # The Thai land border: walk the main outline from where the land border meets the sea at
+        # Cham Yeam / Hat Lek (THAI_SEA_END) northwards, while it stays west of the Laos tri-point (about
+        # 105.2 E, taken a little wide to be safe). The Koh Kong estuary coast south and east of that point
+        # is Cambodian coastline, not border, so it is left out.
         main = max(self.rings, key=len)
-        thai = lambda p: p[1] < 105.3 and p[0] > 11.6
-        self.thai = [(a, b) for a, b in zip(main, main[1:] + main[:1]) if thai(a) and thai(b)]
+        n = len(main)
+        i = min(range(n), key=lambda k: haversine_m(main[k], THAI_SEA_END))
+        step = 1 if main[(i + 1) % n][0] > main[(i - 1) % n][0] else -1   # go the way that heads north
+        self.thai = []
+        for _ in range(n):
+            a, b = main[i], main[(i + step) % n]
+            if not (b[1] < 105.3 and b[0] > 11.6):
+                break
+            self.thai.append((a, b))
+            i = (i + step) % n
         self._band = self._index(self.edges)
         self._thai_band = self._index(self.thai)
 
