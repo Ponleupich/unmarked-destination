@@ -1,6 +1,7 @@
 // Google Maps for the Explore page. It offers the same controls as drawn.js, so main.js can use either.
 // Loads the Maps JavaScript API with the browser key from assets/js/config.js (window.CONFIG).
 
+const CLUSTERER = new URL('../../vendor/markerclusterer-2.6.2/markerclusterer.min.js', import.meta.url).href;
 const KH_BOUNDS = { south: 10.35, west: 102.3, north: 14.72, east: 107.65 };
 const LOAD_TIMEOUT_MS = 15000;     // give up and draw our own map after this long
 
@@ -23,6 +24,18 @@ export function loadGoogle(key, { onAuthFail = () => {} } = {}) {
   return loading;
 }
 
+/** Load the marker clusterer (copied into assets/vendor/). Resolves with null if it cannot load. */
+function loadClusterer() {
+  if (window.markerClusterer) return Promise.resolve(window.markerClusterer);
+  return new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = CLUSTERER;
+    s.onload = () => resolve(window.markerClusterer || null);
+    s.onerror = () => resolve(null);
+    document.head.appendChild(s);
+  });
+}
+
 /**
  * Create the map in `box`. Options: mapId, label, onSelect(id), onSelectService(id), onView(), serviceZoom.
  * Resolves with controls that match drawn.js: setPins, setVisible, highlight, focus, fitAll, setServices...
@@ -39,13 +52,29 @@ export async function createGoogleMap(box, { mapId = 'DEMO_MAP_ID', onSelect = (
     gestureHandling: 'greedy', clickableIcons: false
   });
   map.fitBounds(KH_BOUNDS);
+  const MC = await loadClusterer();
+  // Numbered circles for groups of places. The open place is never hidden inside a group.
+  const clusterer = MC && new MC.MarkerClusterer({
+    map,
+    algorithmOptions: { maxZoom: 10, radius: 48, minPoints: 3 },
+    renderer: {
+      render({ count, position }) {
+        const el = document.createElement('div');
+        el.className = 'ud-cluster';
+        el.textContent = count;
+        if (count >= 10) el.classList.add('lg');
+        return new AdvancedMarkerElement({ position, content: el, title: `${count} places here. Select to zoom in.`, zIndex: 500 + count, gmpClickable: true });
+      }
+    }
+  });
   const nodeOf = pin => (pin instanceof HTMLElement ? pin : pin.element);
   const glyphKey = 'glyphText' in PinElement.prototype ? 'glyphText' : 'glyph';
 
   let markers = {}, visible = null, current = null;
   function setPins(items) {
+    clusterer?.clearMarkers(true);
     for (const id in markers) markers[id].map = null;
-    markers = {};
+    markers = {}; shownKey = '';
     for (const p of items) {
       const opts = { background: p.color, borderColor: '#ffffff', glyphColor: '#ffffff' };
       if (p.mark === 'gem') opts[glyphKey] = '★';
@@ -67,12 +96,25 @@ export async function createGoogleMap(box, { mapId = 'DEMO_MAP_ID', onSelect = (
     }
     show();
   }
+  let shownKey = '';
   function show() {
-    for (const id in markers) markers[id].map = !visible || visible.has(id) ? map : null;
+    const ids = Object.keys(markers).filter(id => (!visible || visible.has(id)) && id !== current);
+    if (!clusterer) { for (const id in markers) markers[id].map = ids.includes(id) || id === current ? map : null; return; }
+    // The clusterer redraws only when its set of markers changes, so only touch it then.
+    const key = ids.join('|') + '#' + current;
+    if (key === shownKey) return;
+    shownKey = key;
+    clusterer.clearMarkers(true);
+    for (const id in markers) markers[id].map = null;
+    clusterer.addMarkers(ids.map(id => markers[id]), true);
+    clusterer.render();
+    if (markers[current]) markers[current].map = map;    // the open place stays visible outside any group
   }
   function setVisible(ids) { visible = ids; show(); }
   function highlight(id) {
+    const changed = current !== id;
     current = id;
+    if (changed && clusterer) show();
     for (const k in markers) {
       const m = markers[k];
       m.udPin.scale = k === id ? 1.5 : 1;
@@ -130,6 +172,8 @@ export async function createGoogleMap(box, { mapId = 'DEMO_MAP_ID', onSelect = (
     zoomTo: ({ lat, lon }, z) => { map.panTo({ lat, lng: lon }); map.setZoom(Math.max(map.getZoom(), z)); },
     current: () => current,
     destroy() {
+      clusterer?.clearMarkers();
+      clusterer?.setMap(null);
       for (const id in markers) markers[id].map = null;
       for (const id in svc) svc[id].map = null;
       div.remove();

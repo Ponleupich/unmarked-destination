@@ -67,7 +67,12 @@ async function run(mode) {
   ok(await page.isHidden('#place') && await page.isVisible('#list'), 'Escape closes the card');
   ok(await count(page) === PLACES.length, `every place listed (${PLACES.length})`);
   if (mode === 'drawn') ok((await page.$$('.udmap .pin')).length === PLACES.length, 'every place has a pin');
-  else ok((await page.$$('gmp-advanced-marker')).length >= 1, 'Google markers created');
+  else {
+    ok((await page.$$('gmp-advanced-marker')).length >= 1, 'Google markers created');
+    ok(await page.evaluate(() => !!window.markerClusterer), 'marker clusterer loaded from assets/vendor');
+    const clusters = await page.locator('.ud-cluster').count();
+    console.log(`  info ${clusters} groups (clusters) drawn at the start`);
+  }
 
   // Filters
   const fp = { cats: (ps, v) => ps.filter(p => p.category === v), gem: ps => ps.filter(p => !p.popular), prov: (ps, v) => ps.filter(p => p.province === v) };
