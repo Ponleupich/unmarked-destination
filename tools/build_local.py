@@ -288,7 +288,7 @@ def page(s, providers, today):
 <header>
   <div class="wrap">
     <a class="logo" href="../index.html"><img src="../favicon.svg" alt="">Unmarked Destination</a>
-    <nav aria-label="Main"><a href="../index.html">Explore</a><a href="../plan.html">Plan a trip</a><a href="../offroad.html">Off-road</a><a href="../partners.html">For businesses</a><a href="../about.html">About</a></nav>
+    <nav aria-label="Main"><a href="../index.html">Explore</a><a href="../plan.html">Plan a trip</a><a href="../offroad.html">Off-road</a><a href="../guides/index.html">Guides</a><a href="../partners.html">For businesses</a><a href="../about.html">About</a></nav>
   </div>
 </header>
 <main id="main" class="local">

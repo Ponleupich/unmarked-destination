@@ -125,4 +125,5 @@ Then the research in `docs/research/`:
   - **Data chat:** please tag places `sunrise` and `lotus` where it applies, and fill `bestMonths`. The month lists on the calendar come from `bestMonths`.
   - Left out because they could not be confirmed: exact 2027 festival dates, the 3-day Angkor pass validity window, Angkor opening hours by temple, lotus-season months, ATM fees, SIM and ferry prices, bus journey times, the expressway motorbike rule.
 - 19 December 2026: regenerated after the Data chat reached 88 places. Now 88 place pages and 24 province pages. Only Tbong Khmum is still skipped (no places yet).
-  - Next: header navigation, then a final check.
+- 19 December 2026, step 7 done (navigation): "Guides" is in the header of every page, between Off-road and For businesses. That includes the header strings in `tools/build_trails.py` and `tools/build_local.py` (one-line edits, noted in those briefs). The phone layout keeps the existing wrap onto two rows.
+  - **All chats:** a new page's header should be `Explore · Plan a trip · Off-road · Guides · For businesses · About`. `docs/DESIGN.md` should say the same (main chat).

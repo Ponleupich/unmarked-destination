@@ -174,7 +174,7 @@ def report_link(label, path):
 
 def nav_html(root, current=''):
     items = [('index.html', 'Explore'), ('plan.html', 'Plan a trip'), ('offroad.html', 'Off-road'),
-             ('partners.html', 'For businesses'), ('about.html', 'About')]
+             ('guides/index.html', 'Guides'), ('partners.html', 'For businesses'), ('about.html', 'About')]
     return ''.join(f'<a href="{root}{href}"' + (' aria-current="page"' if href == current else '') + f'>{text}</a>'
                    for href, text in items)
 
@@ -706,7 +706,7 @@ def build_guide(slug_, meta, body, all_guides):
                'publisher': {'@type': 'Organization', 'name': 'Unmarked Destination', 'url': BASE_URL + '/'},
                'about': {'@type': 'Country', 'name': 'Cambodia'}}
     return page(root=root, path=path, title=meta['title'], description=meta['description'], body=html_body,
-                og_type='article', og_title=meta['h1'], ld=[article, breadcrumb_ld(trail)])
+                og_type='article', og_title=meta['h1'], ld=[article, breadcrumb_ld(trail)], nav_current='guides/index.html')
 
 
 def build_guides_index(guides):
@@ -728,7 +728,7 @@ def build_guides_index(guides):
                               for i, (s, m, _) in enumerate(guides)]}
     return page(root=root, path=path, title='Cambodia travel guides | Unmarked Destination',
                 description='Practical travel guides to Cambodia: visa and entry, money and SIM cards, getting around, motorbikes, safety, temple etiquette, budget, food and weather.',
-                body=body, ld=[ld, breadcrumb_ld([('Home', 'index.html'), ('Travel guides', path)])])
+                body=body, ld=[ld, breadcrumb_ld([('Home', 'index.html'), ('Travel guides', path)])], nav_current='guides/index.html')
 
 
 def season_collections(site, root):

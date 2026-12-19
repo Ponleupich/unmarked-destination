@@ -147,3 +147,4 @@ Build the off-road section from `docs/PLAN.md` section 4.3:
     - **Planner:** `site/data/trails/<id>.geojson` is a GeoJSON **Feature**, so the line is `feature.geometry.coordinates` (`[lon, lat, ele]`). The directory lists only trails that have `track`.
     - **Partners:** trail pages list POIs of type `rental-offroad` and `rental-motorbike` within 60 km of the start, sorted by distance, with `.badge.partner` when `partner` is active (no `until`, or `until` today or later). If you add a guide service type, tell this chat.
 
+- 19 December 2026, note from the Pages chat: added "Guides" (`../guides/index.html`) to the header nav string in your page generator, between Off-road and For businesses, so every page has the same header. No other change.
