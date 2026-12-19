@@ -1,0 +1,160 @@
+[
+ {
+  "id": "phnom-penh-kampot-kep-islands",
+  "title": "Kampot, Kep and the islands",
+  "summary": "Four days from Phnom Penh to the coast: riverside Kampot, a pepper farm, crab at Kep and a night on Koh Rong Sanloem, ending in Sihanoukville.",
+  "province": "Kampot",
+  "v": 1,
+  "start": "phnom-penh",
+  "days": 4,
+  "mode": "driver",
+  "pace": "normal",
+  "styles": [
+   "beach",
+   "food"
+  ],
+  "stops": [
+   [
+    "kampot"
+   ],
+   [
+    "kampot-pepper",
+    "kep-crab",
+    "kep-beach"
+   ],
+   [
+    "koh-rong-sanloem"
+   ],
+   [
+    "independence-beach"
+   ]
+  ],
+  "nights": [
+   "kampot",
+   "kep-beach",
+   "koh-rong-sanloem",
+   null
+  ],
+  "end": "sihanoukville"
+ },
+ {
+  "id": "siem-reap-temples-kulen-koh-ker",
+  "title": "Angkor, Kulen and Koh Ker",
+  "summary": "Five days from Siem Reap: the great Angkor temples, the jungle ruins of Beng Mealea and Koh Ker, and the sacred mountain of Phnom Kulen.",
+  "province": "Siem Reap",
+  "v": 1,
+  "start": "siem-reap",
+  "days": 5,
+  "mode": "driver",
+  "pace": "normal",
+  "styles": [
+   "culture",
+   "history"
+  ],
+  "stops": [
+   [
+    "angkor-wat",
+    "bayon",
+    "siem-reap"
+   ],
+   [
+    "ta-prohm",
+    "preah-khan-angkor",
+    "siem-reap"
+   ],
+   [
+    "banteay-srei",
+    "kbal-spean",
+    "siem-reap"
+   ],
+   [
+    "beng-mealea",
+    "koh-ker",
+    "tbeng-meanchey"
+   ],
+   [
+    "phnom-kulen"
+   ]
+  ],
+  "nights": [
+   "siem-reap",
+   "siem-reap",
+   "siem-reap",
+   "tbeng-meanchey",
+   null
+  ]
+ },
+ {
+  "id": "sihanoukville-koh-rong-islands",
+  "title": "Sihanoukville and Koh Rong",
+  "summary": "Three slow days by bus and boat: the beaches of Sihanoukville, then two nights on Koh Rong.",
+  "province": "Preah Sihanouk",
+  "v": 1,
+  "start": "sihanoukville",
+  "days": 3,
+  "mode": "bus",
+  "pace": "relaxed",
+  "styles": [
+   "beach",
+   "relax"
+  ],
+  "stops": [
+   [
+    "otres",
+    "koh-rong"
+   ],
+   [
+    "koh-rong"
+   ],
+   [
+    "sokha-beach"
+   ]
+  ],
+  "nights": [
+   "koh-rong",
+   "koh-rong",
+   null
+  ]
+ },
+ {
+  "id": "battambang-northwest-by-scooter",
+  "title": "Battambang and the northwest by scooter",
+  "summary": "Four days on a motorbike from Battambang: hilltop temples, the bat caves of Phnom Sampov at sunset, and the cranes of Ang Trapeang Thmor near Sisophon.",
+  "province": "Battambang",
+  "v": 1,
+  "start": "battambang",
+  "days": 4,
+  "mode": "motorbike",
+  "pace": "normal",
+  "styles": [
+   "culture",
+   "history",
+   "nature"
+  ],
+  "stops": [
+   [
+    "ek-phnom",
+    "phnom-sampov",
+    "battambang"
+   ],
+   [
+    "ang-trapeang-thmor",
+    "serei-saophoan"
+   ],
+   [
+    "wat-banan",
+    "battambang"
+   ],
+   [
+    "battambang"
+   ]
+  ],
+  "nights": [
+   "battambang",
+   "serei-saophoan",
+   "battambang",
+   null
+  ],
+  "maxDrive": 5
+ }
+]

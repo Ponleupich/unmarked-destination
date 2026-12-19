@@ -303,7 +303,7 @@ function drawMap(plan) {
   if (!state.map) return;
   state.map.show(plan.days.map(d => ({
     color: dayColor(d.n), label: `Day ${d.n}`,
-    points: d.points.map((p, k) => ({ lat: p.lat, lon: p.lon, name: `Day ${d.n}: ${p.name}`,
+    points: d.points.map((p, k) => ({ lat: p.lat, lon: p.lon, name: `Day ${d.n}: ${p.name}`, label: p.name,
       kind: k === 0 ? (d.n === 1 ? 'start' : 'night') : k === d.points.length - 1 ? (d.night ? 'night' : 'end') : 'stop' })),
   })));
 }

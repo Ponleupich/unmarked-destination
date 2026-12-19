@@ -51,7 +51,7 @@ export function createDrawnMap(box, G) {
     if (!pts.length) { vb = { x: 0, y: 0, w: G.W, h: G.H }; }
     else {
       const xy = pts.map(p => P(p.lat, p.lon)), xs = xy.map(a => a[0]), ys = xy.map(a => a[1]);
-      let w = Math.max(Math.max(...xs) - Math.min(...xs), 60) * 1.3 + 40, h = Math.max(Math.max(...ys) - Math.min(...ys), 60) * 1.3 + 40;
+      let w = Math.max(Math.max(...xs) - Math.min(...xs), 60) * 1.3 + 160, h = Math.max(Math.max(...ys) - Math.min(...ys), 60) * 1.3 + 40;
       if (w / h < ar) w = h * ar; else h = w / ar;
       const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
       vb = { x: cx - w / 2, y: cy - h / 2, w, h };
@@ -94,7 +94,7 @@ export function createDrawnMap(box, G) {
       seen.add(key);
       const [x, y] = P(p.lat, p.lon), big = p.kind !== 'stop';
       marks += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" fill="${big ? '#fff' : esc(l.color)}" stroke="${esc(l.color)}"${big ? ' data-big="1"' : ''}><title>${esc(p.name)}</title></circle>`;
-      if (p.kind === 'night' || p.kind === 'start' || p.kind === 'end') marks += `<text x="${(x + 0.1).toFixed(1)}" y="${y.toFixed(1)}" dx="0.6em" dy="0.35em">${esc(p.name)}</text>`;
+      if (p.kind === 'night' || p.kind === 'start' || p.kind === 'end') marks += `<text x="${(x + 0.1).toFixed(1)}" y="${y.toFixed(1)}" dx="0.6em" dy="0.35em">${esc(p.label || p.name)}</text>`;
     }));
     markG.innerHTML = marks;
     fitTo(ls.flatMap(l => l.points));

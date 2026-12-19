@@ -137,3 +137,17 @@ test('month lists read well', () => {
   assert.equal(monthList([1, 3]), 'Jan, Mar');
   assert.equal(monthList([5, 6, 7]), 'May–Jul');
 });
+
+test('ready-made trips fit their days: no late arrivals, no day over its limit', async () => {
+  const fs = await import('node:fs');
+  const trips = JSON.parse(fs.readFileSync(new URL('../../data/trips.json', import.meta.url), 'utf8'));
+  assert.ok(trips.length >= 4);
+  for (const t of trips) {
+    assert.ok(t.id && t.title && t.summary && t.province, t.id);
+    for (const id of [t.start, t.end, ...t.stops.flat()].filter(Boolean)) assert.ok(byId(id), `${t.id}: unknown place ${id}`);
+    const plan = planFromStops({ start: t.start, end: t.end, days: t.days, mode: t.mode, pace: t.pace, styles: t.styles, maxDrive: t.maxDrive }, DATA, t.stops, t.nights || []);
+    assert.equal(plan.days.length, t.days, t.id);
+    for (const d of plan.days) assert.ok(!d.late && !d.overDrive, `${t.id} day ${d.n}`);
+    for (const id of t.stops.flat()) assert.ok(!byId(id).advisory, `${t.id}: ${id} has a travel advisory`);
+  }
+});
