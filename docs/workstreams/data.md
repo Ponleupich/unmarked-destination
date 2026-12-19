@@ -121,3 +121,9 @@ Keep `docs/DATA.md` in step with any field or type you add. It is a shared file,
 ## Status
 
 - 19 Dec 2026: Brief written by the main chat. Not started.
+- 19 December 2026, step 3 (categories and build checks) done:
+  - New categories `viewpoint`, `waterfall` and `village` in `data/categories.json` (Explore chat told in its Status).
+  - `tools/build_data.py`: new service type `airport`; services can carry an `advisory`; non-blocking warnings for likely duplicates (within 200 m, similar names), advisories older than a month, places without sources, and provinces under 3 places or without a base town.
+  - Network: this cloud machine cannot open Wikidata, Wikipedia or Wikimedia Commons, so research uses web search results. A personal cloud environment named "unmarked-destination" that allows those sites now exists; start future data sessions on it (see the owner notes below).
+  - Next: step 1 (check and enrich the 50 places) and step 2 (new places), research running.
+
