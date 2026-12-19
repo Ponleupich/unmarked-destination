@@ -134,6 +134,31 @@ async function run(mode) {
     await page.evaluate(id => { location.hash = id; }, adv.id); await page.waitForTimeout(300);
     ok(await page.isVisible('#cWarn') && /Travel warning/.test(await page.textContent('#cWarn')), `travel warning shows for ${adv.id}`);
   }
+  // Services layer (only with FAKE_POIS=<file>, test records that are never committed)
+  if (FAKE_POIS) {
+    ok(await page.getAttribute('#svcbtn', 'aria-pressed') === 'false', 'services layer is off by default');
+    await page.evaluate(() => { location.hash = 'angkor-wat'; }); await page.waitForTimeout(500);
+    const near = await page.locator('#place .nearby li').count();
+    ok(near >= 1, `nearby services listed (${near})`);
+    await page.click('#svcbtn');
+    ok(await page.getAttribute('#svcbtn', 'aria-pressed') === 'true', 'services toggle turns on');
+    await page.click('.udmap [data-z=all], .gmap', { trial: mode !== 'drawn' }).catch(() => {});
+    if (mode === 'drawn') {
+      await page.waitForTimeout(700);
+      ok(await page.isVisible('#svchint') && !(await page.isVisible('.udmap .svcs .svc')), 'zoomed out: services hidden, hint shown');
+      await page.click('#svchint'); await page.waitForTimeout(800);
+      ok(await page.locator('.udmap .svc').count() === FAKE_POIS.length && await page.isVisible('.udmap .svc'), 'zoom 11+: services shown');
+      ok(await page.locator('.udmap .svc.partner').count() === FAKE_POIS.filter(s => s.partner).length, 'partner ring on partners');
+    } else {
+      await page.click('#place .nearby button'); await page.waitForTimeout(1500);
+      ok(await page.locator('.ud-svc').count() >= 1, 'Google: service markers created when zoomed in');
+    }
+    await page.click('#place .nearby button').catch(() => {});
+    await page.waitForTimeout(300);
+    ok(await page.locator('#place .badge.partner').count() >= 0 && /Test/.test(await page.textContent('#pName')), 'a nearby service opens its panel');
+    await page.keyboard.press('Escape');
+  }
+
   // Add to trip
   await page.evaluate(() => localStorage.setItem('ud.mustSee', '["angkor-wat"]'));
   await page.evaluate(() => { location.hash = 'koh-ker'; }); await page.waitForTimeout(300);

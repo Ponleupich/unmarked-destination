@@ -31,7 +31,7 @@ export function monthsText(list) {
 }
 
 const listText = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1];
-const kmText = d => (d < 1 ? Math.round(d * 1000 / 50) * 50 + ' m' : d.toFixed(1) + ' km');
+const kmText = d => (d < 0.975 ? Math.round(d * 1000 / 50) * 50 + ' m' : d.toFixed(1) + ' km');
 
 function accessText(p) {
   const surface = SURFACE[p.access?.surface];

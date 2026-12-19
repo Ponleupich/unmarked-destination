@@ -9,7 +9,7 @@ import { initList } from './list.js';
 import { initPanel, NEARBY_KM } from './panel.js';
 import { renderRoute, renderRain } from './home.js';
 import { initSearch } from './search.js';
-import { typeLabel } from './icons.js';
+import { typeLabel, typeIcon } from './icons.js';
 
 const CATS = window.CATS || [], STYLES = window.STYLES || [], PLACES = window.PLACES || [], POIS = window.POIS || [];
 const catOf = Object.fromEntries(CATS.map(c => [c.id, c]));
@@ -32,14 +32,21 @@ function addToTrip(id) {
 
 // ---- map: Google when the key works, otherwise the drawn map
 const pinItems = () => PLACES.map(p => ({ id: p.id, name: p.name, lat: p.lat, lon: p.lon, color: catOf[p.category]?.color || '#666', mark: null }));
-const mapEvents = { onSelect: id => select(id, { fly: true }), onSelectService: id => selectService(id) };
+const mapEvents = { onSelect: id => select(id, { fly: true }), onSelectService: id => selectService(id), onView: () => updateSvcHint() };
 const sheetCover = () => 0;          // how much of the map the phone sheet covers (step 7)
+const SERVICE_ZOOM = 11;             // services show from this Google zoom level
+const today = new Date().toISOString().slice(0, 10);
+const isPartner = s => !!s.partner && (!s.partner.until || s.partner.until >= today) && (!s.partner.since || s.partner.since <= today);
+const svcItems = () => POIS.map(s => ({ id: s.id, name: s.name, lat: s.lat, lon: s.lon, icon: typeIcon(s.type), partner: isPartner(s),
+  label: `${s.name}, ${typeLabel(s.type)}${isPartner(s) ? ', partner' : ''}` }));
 
 function syncMap() {
   if (!mapApi) return;
   mapApi.setPins(pinItems());
   mapApi.setVisible(new Set(visible.map(p => p.id)));
+  mapApi.setServices(state.svc ? svcItems() : null);
   mapApi.highlight(current || currentSvc);
+  updateSvcHint();
   const p = byId.get(current) || svcById.get(currentSvc);
   if (p) mapApi.focus(p, { bottom: sheetCover() });
 }
@@ -52,7 +59,7 @@ async function useDrawn(msg) {
   if (msg) { note.textContent = msg; note.hidden = false; }
   try {
     const geo = await loadGeo();
-    mapApi = createDrawnMap(canvas, { geo, label: 'Map of Cambodia with pins for places to visit', ...mapEvents });
+    mapApi = createDrawnMap(canvas, { geo, label: 'Map of Cambodia with pins for places to visit', serviceZoom: SERVICE_ZOOM, ...mapEvents });
     syncMap();
   } catch (e) {
     note.textContent = 'The map could not load. The list of places still works.'; note.hidden = false;
@@ -64,7 +71,7 @@ async function useGoogle(key) {
   try {
     await loadGoogle(key, { onAuthFail: () => useDrawn('Google Maps did not accept the API key, so the drawn map is shown instead. Check the key and its allowed websites in assets/js/config.js.') });
     if (mapKind !== 'google-loading') return;
-    const api = await createGoogleMap(canvas, { mapId: window.CONFIG?.googleMapId || 'DEMO_MAP_ID', ...mapEvents });
+    const api = await createGoogleMap(canvas, { mapId: window.CONFIG?.googleMapId || 'DEMO_MAP_ID', serviceZoom: SERVICE_ZOOM, ...mapEvents });
     if (mapKind !== 'google-loading') { api.destroy(); return; }
     mapKind = 'google'; mapApi = api;
     mapBox.classList.add('google');
@@ -73,6 +80,21 @@ async function useGoogle(key) {
     useDrawn('Google Maps could not load here, so the drawn map is shown instead.');
   }
 }
+
+// ---- services layer (cafés, stays, rentals, fuel...): off by default, shown when zoomed in
+const svcBtn = $('#svcbtn'), svcHint = $('#svchint');
+svcBtn.hidden = !POIS.length;
+function setSvc(on) {
+  state.svc = on;
+  svcBtn.setAttribute('aria-pressed', on);
+  mapApi?.setServices(on ? svcItems() : null);
+  updateSvcHint();
+}
+function updateSvcHint() {
+  svcHint.hidden = !(state.svc && mapApi && mapApi.zoom() < SERVICE_ZOOM - 0.01);
+}
+svcBtn.addEventListener('click', () => setSvc(!state.svc));
+svcHint.addEventListener('click', () => mapApi?.zoomIn(SERVICE_ZOOM));
 
 // ---- filters, search and list
 const list = initList({ catOf, onPick: id => select(id, { fly: true, focus: true }), onClear: clearAll });
@@ -134,6 +156,7 @@ function selectService(id, { focus = false } = {}) {
   const s = svcById.get(id); if (!s) return;
   const near = PLACES.map(p => [p, km(p.lat, p.lon, s.lat, s.lon)]).sort((a, b) => a[1] - b[1])[0];
   currentSvc = id; current = null;
+  if (!state.svc) setSvc(true);
   showPanel();
   panel.service(s, { near: near && near[1] <= NEARBY_KM ? near[0].name : null });
   mapApi?.highlight(id);

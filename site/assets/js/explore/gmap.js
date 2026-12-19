@@ -126,6 +126,7 @@ export async function createGoogleMap(box, { mapId = 'DEMO_MAP_ID', onSelect = (
       map.fitBounds(b, 60);
       if (points.length === 1) map.setZoom(11);
     },
+    zoomIn: z => map.setZoom(Math.max(map.getZoom(), z)),
     zoomTo: ({ lat, lon }, z) => { map.panTo({ lat, lng: lon }); map.setZoom(Math.max(map.getZoom(), z)); },
     current: () => current,
     destroy() {

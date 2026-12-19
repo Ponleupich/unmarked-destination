@@ -52,8 +52,8 @@ const CSS = `
 .udmap .svc circle{fill:#5d6b66;stroke:#fff;stroke-width:1.4}
 .udmap .svc.partner circle{stroke:#e6a019;stroke-width:2.6}
 .udmap .svc.on circle{fill:#16241f}
-.udmap .svc path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.udmap .svc text{font-size:8px;font-weight:600;fill:#8a5a00;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.udmap .svc path{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.udmap .svc text{font-size:8px;font-weight:600;fill:#7a4f00;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .udmap .tools{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;gap:6px}
 .udmap .tools button{width:44px;height:44px;border-radius:10px;border:0;background:var(--ud-panel);color:var(--ud-ink);font:22px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:grid;place-items:center}
 .udmap .tools button:focus-visible{outline:3px solid #e6a019;outline-offset:2px}
@@ -141,7 +141,7 @@ export function createDrawnMap(box, { geo: G, label = 'Map of Cambodia', onSelec
     const k = vb.w / (rect().width || 1);                          // svg units per css px
     const s = Math.min(1.25, k * 1.25);
     for (const g of pinG.children) g.firstChild.setAttribute('transform', `scale(${s})`);
-    for (const g of svcG.children) g.firstChild.setAttribute('transform', `scale(${Math.min(1.1, k * 1.1)})`);
+    for (const g of svcG.children) g.firstChild.setAttribute('transform', `scale(${Math.min(1.4, k * 1.4)})`);
     for (const t of labelG.children) { t.style.fontSize = (t.dataset.fs * k) + 'px'; t.style.strokeWidth = (3 * k) + 'px'; }
     showServices();
     onView();
@@ -327,6 +327,12 @@ export function createDrawnMap(box, { geo: G, label = 'Map of Cambodia', onSelec
       const [x, y] = project(lat, lon), r = rect();
       const w = G.K * G.S * (r.width || 1) / (256 * 2 ** z / 360), h = w * (r.height || 1) / (r.width || 1);
       flyTo({ x: x - w / 2, y: y - h / 2, w, h });
+    },
+    /** Zoom in around the middle of the view to at least Google zoom `z`. */
+    zoomIn(z) {
+      hasView = true;
+      const r = rect(), w = Math.min(vb.w, G.K * G.S * (r.width || 1) / (256 * 2 ** z / 360)), h = w * (r.height || 1) / (r.width || 1);
+      flyTo({ x: vb.x + (vb.w - w) / 2, y: vb.y + (vb.h - h) / 2, w, h });
     },
     /** An empty SVG group under the pins, for routes or areas drawn by other pages. */
     layer() { const g = el('g'); extraG.appendChild(g); return g; },
