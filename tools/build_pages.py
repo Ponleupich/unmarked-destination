@@ -47,7 +47,7 @@ POI_NAMES = {'cafe': 'Café', 'restaurant': 'Restaurant', 'hotel': 'Hotel', 'gue
              'rental-motorbike': 'Motorbike rental', 'rental-car': 'Car rental', 'rental-offroad': 'Off-road rental',
              'rental-bicycle': 'Bicycle rental', 'fuel': 'Fuel', 'rest-stop': 'Rest stop', 'atm': 'ATM',
              'clinic': 'Clinic', 'hospital': 'Hospital', 'boat-pier': 'Boat pier', 'bus-station': 'Bus station',
-             'border': 'Border crossing'}
+             'border': 'Border crossing', 'airport': 'Airport'}
 # Province names in site/data/geo.js (Natural Earth spellings) -> the 25 names in docs/DATA.md.
 # Tbong Khmum has no outline of its own there (it was part of Kampong Cham until 2013).
 GEO_NAMES = {'Rôtânôkiri': 'Ratanakiri', 'Môndól Kiri': 'Mondulkiri', 'Krâchéh': 'Kratie', 'Kâmpóng Cham': 'Kampong Cham',

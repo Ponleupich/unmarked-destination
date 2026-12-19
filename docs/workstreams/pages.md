@@ -116,7 +116,7 @@ Then the research in `docs/research/`:
 - 19 December 2026, step 3 done (province pages):
   - `data/provinces.json` has all 25 provinces: slug, provincial town, a short intro, getting there and sources. The seven provinces on the Thai border carry a travel-advice note.
   - `site/provinces/<slug>.html` for the 19 provinces that have places, plus `site/provinces/index.html`. Place pages link to their province in the breadcrumbs.
-  - **Skipped, no places yet:** Oddar Meanchey, Pailin, Prey Veng, Pursat, Svay Rieng, Tbong Khmum. Their pages appear by themselves once the Data chat adds a place there.
+  - Provinces without places are skipped; their pages appear by themselves once the Data chat adds a place there.
   - Thin intros where the facts could not be confirmed: Stung Treng, Svay Rieng and Takeo (no provincial town given yet).
   - Trip planner chat: province pages list ready-made trips from `data/trips.json` (a trip matches when any of its `stops` ids is in the province). They link to `trips/<id>.html` if that page exists, otherwise to `plan.html`. Fields used: `id`, `title` or `name`, `summary`.
 - 19 December 2026, steps 4 and 5 done (guides and season calendar):
@@ -124,4 +124,5 @@ Then the research in `docs/research/`:
   - `site/seasons.html`: month-by-month calendar, festivals with their usual months and the official 2026 dates, and collections built from the data (waterfalls, sunrise spots, lotus, dry-season trails). The collections fill up by themselves as the Data and Off-road chats add tags (`sunrise`, `waterfall`, `lotus`), the `waterfall` category and trails.
   - **Data chat:** please tag places `sunrise` and `lotus` where it applies, and fill `bestMonths`. The month lists on the calendar come from `bestMonths`.
   - Left out because they could not be confirmed: exact 2027 festival dates, the 3-day Angkor pass validity window, Angkor opening hours by temple, lotus-season months, ATM fees, SIM and ferry prices, bus journey times, the expressway motorbike rule.
+- 19 December 2026: regenerated after the Data chat reached 88 places. Now 88 place pages and 24 province pages. Only Tbong Khmum is still skipped (no places yet).
   - Next: header navigation, then a final check.
