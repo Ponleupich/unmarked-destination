@@ -175,6 +175,7 @@ def check_pois(c, pois, style_ids):
         where = f"pois.json #{n + 1} ({s.get('id', '?')})"
         c.common(s, where)
         c.styles(s, where, style_ids)
+        c.photos(s, where)   # partner services may carry photos in the same format as places
         if s.get('province') and s['province'] not in PROVINCES:
             c.err(where, f'province "{s["province"]}" is not one of the 25 names in docs/DATA.md')
         if s.get('type') not in POI_TYPES:

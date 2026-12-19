@@ -126,4 +126,46 @@ Keep `docs/DATA.md` in step with any field or type you add. It is a shared file,
   - `tools/build_data.py`: new service type `airport`; services can carry an `advisory`; non-blocking warnings for likely duplicates (within 200 m, similar names), advisories older than a month, places without sources, and provinces under 3 places or without a base town.
   - Network: this cloud machine cannot open Wikidata, Wikipedia or Wikimedia Commons, so research uses web search results. A personal cloud environment named "unmarked-destination" that allows those sites now exists; start future data sessions on it (see the owner notes below).
   - Next: step 1 (check and enrich the 50 places) and step 2 (new places), research running.
+- 19 December 2026, end of session 1. **88 places, 6 services.**
+  - **Done:**
+    - Step 1: all 50 original places have sources and checked coordinates (or a note saying why the old point was kept). `access`, `bestMonths` and `seasonNote` are filled where a source supports them. Advisories: Preah Vihear, Banteay Chhmar, Peam Krasop.
+    - Step 2 (part): 38 new places. Preah Sihanouk now has 14. Oddar Meanchey, Banteay Meanchey, Kratie, Mondulkiri, Ratanakiri and Kampong Thom reached 3. Base towns now in 21 provinces. New advisories: Samraong, Anlong Veng, Pol Pot's cremation site, Pailin, Koh Kong town.
+    - Step 3: categories and build checks (see above). `build_data.py` now also checks `photos` on services (request from the Partners chat).
+    - Step 4 (part): airports KTI, SAI and KOS; border crossings Bavet, Kaam Samnor and Trapeang Kriel.
+    - Step 5: `docs/SOURCES.md` written. Step 6: `docs/PHOTOS.md` started (rules, owner steps, the 50-place list with Commons search links; no candidates yet).
+  - **Why it stopped:** web search allows about 200 searches per turn, and this turn used them all. A new message from the owner gives a fresh budget.
+  - **Next (session 2):**
+    1. Find coordinates for these researched places, then add them. Their facts, draft descriptions and sources are saved in `docs/research/places-pending-2026-12-19.json`:
+        - `victory-beach`, Victory Beach (Preah Sihanouk): no coordinates found. Source so far: https://www.lonelyplanet.com/points-of-interest/victory-beach/441780
+        - `phsar-leu`, Phsar Leu Market (Preah Sihanouk): no coordinates found. Source so far: https://helloangkor.com/attractions/phsar-leu-market/
+        - `sok-san-beach`, Long Beach (Sok San Beach) (Preah Sihanouk): no coordinates found. Source so far: https://movetocambodia.com/island-guides/koh-rong/geography-and-beaches/
+        - `phnom-yat`, Phnom Yat (Pailin): no coordinates found. Source so far: https://en.wikivoyage.org/wiki/Pailin
+        - `phnom-khiev-waterfall`, Phnom Khiev Waterfall (Pailin): no coordinates found. Source so far: https://www.lonelyplanet.com/points-of-interest/phnom-khieu-waterfall/1458559
+        - `koh-sampov-meas`, Koh Sampov Meas (Pursat): no coordinates found. Source so far: https://www.lonelyplanet.com/points-of-interest/koh-sampovmeas/499640
+        - `osoam`, O'Som (Osoam) community, Cardamom Mountains (Pursat): no coordinates found. Source so far: https://phnompenhpost.com/travel/osoam-hidden-paradise-heart-cardamom-mountains
+        - `banteay-top`, Banteay Top (Banteay Meanchey): no coordinates found. Source so far: https://www.lonelyplanet.com/points-of-interest/banteay-top/499460
+        - `sambor`, Sambor and Wat Sorsor Moi Roy (100-column pagoda) (Kratie): no coordinates found. Source so far: https://www.tourismcambodia.com/travelguides/provinces/kratie/what-to-see/262_the-100-column-pagoda.htm
+        - `sea-forest`, Sea Forest viewpoint (Samot Chhoeu) (Mondulkiri): no coordinates found. Source so far: https://www.lonelyplanet.com/points-of-interest/wat-phnom-doh-kromom/1469086
+        - `ka-chanh`, Ka Chanh Waterfall (Ratanakiri): no coordinates found. Source so far: https://helloangkor.com/attractions/ka-chanh-waterfall
+        - `cha-ong`, Cha Ong Waterfall (Ratanakiri): no coordinates found. Source so far: https://www.tourismcambodia.com/travelguides/provinces/rattanakiri/what-to-see/222_cha-ong-waterfall.htm
+        - `sopheakmit`, Sopheakmit Waterfall (Preah Nimith) (Preah Vihear): no coordinates found. Source so far: https://m.phnompenhpost.com/travel/cambodias-largest-waterfall-flowing-between-two-nations
+        - `chambok`, Chambok community-based ecotourism site (Kampong Speu): no coordinates found. Source so far: https://tourismcambodia.com/travelguides/provinces/kampong-speu/what-to-see/376_chambok-ecotourism-site.htm
+        - `kampong-chhnang-floating-village`, Kampong Chhnang floating villages (Chong Kos and Phoum Kandal) (Kampong Chhnang): no coordinates found. Source so far: https://www.lonelyplanet.com/cambodia/northwestern-cambodia/kompong-chhnang/attractions/chong-kos-floating-village/a/poi-sig/1632854/355865
+        - `tatai-waterfall`, Tatai waterfall (Koh Kong): no coordinates found. Source so far: https://www.lonelyplanet.com/pois/1517557
+        - `phnom-chhngok`, Phnom Chhnork cave temple (Kampot): no coordinates found. Source so far: https://en.wikipedia.org/wiki/Phnom_Chhnork
+        - `ba-phnom`, Ba Phnom (Prey Veng): no coordinates found. Source so far: https://en.wikipedia.org/wiki/Ba_Phnum_District
+        - `prasat-basak`, Prasat Basak (Svay Rieng): no coordinates found. Source so far: https://www.tourismcambodia.com/travelguides/provinces/svay-rieng/what-to-see/65_prey-ba-sak.htm
+    2. Still to research, to reach 3 places in every province:
+       - Tbong Khmum (0): Suong town, Banteay Prei Nokor / Memot earthworks, Chup rubber plantation
+       - Kandal (1): Koh Dach silk island, Kien Svay
+       - Takeo (2): Tonle Bati, Phnom Tamao, Takeo town (base town)
+       - Kampong Cham (2): Wat Nokor, Phnom Pros and Phnom Srei
+       - Kampong Speu (2): Kampong Speu town (base town)
+       - Also the planned Kampot and Kep gems: Kampong Trach caves, Secret Lake, Teuk Chhou, Kep National Park.
+    3. Services: coordinates for the closed Thai crossings (Poipet, Cham Yeam, O'Smach, Choam, Psar Prum, Duong) and Prek Chak; boat piers (Sihanoukville, Kep, Phnom Penh, Chong Kneas); public hospitals (Calmette, Khmer-Soviet Friendship, Preah Kossamak, Kantha Bopha, Angkor Hospital for Children). The old Phnom Penh airport (PNH) closed on 8 September 2025 and is left out on purpose.
+    4. Photo candidates for `docs/PHOTOS.md`.
+  - **Owner, please check:** the list "What the owner should check on the ground" in `docs/SOURCES.md` (border advisories monthly, approximate pins, base towns).
+  - **Owner, to speed this up:** start the next Data session on the cloud environment **"unmarked-destination"** (created today; it allows Wikidata, Wikipedia, Wikimedia Commons and gov.uk). On that environment Claude can read coordinates and photo licences directly instead of through search summaries.
+  - **For the Planner chat:** `access`, `bestMonths`, `visitHours` and `base-town` are now filled for most places. Places with an `advisory` near the Thai border are tagged `border-area`.
+  - **For the Pages chat:** `sunrise` is tagged where a source supports it (Angkor Wat); no `lotus` place is sourced yet. Sunset spots are tagged `sunset`. Tbong Khmum still has no places (next session).
 

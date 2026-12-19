@@ -128,6 +128,7 @@ Cafés, places to stay, rentals, fuel, rest stops and help. These are what the p
 | `partner` | object, optional | `{ "tier": "basic" | "featured", "since": "YYYY-MM-DD", "until": "YYYY-MM-DD" }`. Only for businesses with an agreement |
 | `booking` | object, optional | `{ "provider": "booking" | "agoda" | "getyourguide" | "klook" | "12go", "url": "..." }`. Affiliate links are marked as such on the page |
 | `priceLevel` | 1–4, optional | Only if known |
+| `photos` | Photo[], optional | Same format and rules as for places (see "Photos"); `build_data.py` checks them |
 | `hours` | string, optional | Only if published by the business |
 | `advisory` | object, optional | As for places. Every `border` checkpoint carries its current status here (for example the Thai land borders, closed since June 2025) |
 

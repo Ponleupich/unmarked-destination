@@ -1,0 +1,727 @@
+{
+ "_about": "Research drafts from web search on 19 December 2026 (Data chat). Places and services that still need sourced coordinates before they can be added to data/*.json. Facts and sources only; nothing here is published.",
+ "places": [
+  {
+   "id": "victory-beach",
+   "name": "Victory Beach",
+   "altNames": [],
+   "province": "Preah Sihanouk",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No coordinates found in search results. Chose Victory Beach (northern part, below Victory Hill). Hawaii Beach (Lamherkay Beach) is a distinct beach about 1.5 km south-west per Lonely Planet, near the bridge to Koh Pos.",
+   "kind": "beach",
+   "facts": "Lonely Planet lists Victory Beach and says Lamherkay (Hawaii) Beach is about 1.5 km south-west of it. A guide in the results says the northern part near the monument and Victory Hill is Victory Beach and the southern part near the Koh Pos bridge is Hawaii Beach, and that Sihanoukville port development has closed off part of Victory Beach (exact guide not pinned down; likely Touropia or Canby).",
+   "description": "A beach on the north-west side of Sihanoukville, below the Victory Hill area and next to the port. Part of it has been closed off by port development, so it is less of a swimming spot than the southern beaches.",
+   "surface": null,
+   "vehicles": [
+    "car",
+    "motorbike",
+    "bicycle"
+   ],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "sources": [
+    "https://www.lonelyplanet.com/points-of-interest/victory-beach/441780",
+    "https://canbypublications.com/maps/sihanoukville-victory-hill-map.htm",
+    "https://www.touropia.com/best-beaches-in-sihanoukville/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "phsar-leu",
+   "name": "Phsar Leu Market",
+   "altNames": [
+    "Psar Leu",
+    "Phsar Leu"
+   ],
+   "province": "Preah Sihanouk",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No coordinates found. One listing gives the address as 7 Makara Street, about 2 km from Ochheuteal Beach.",
+   "kind": "food",
+   "facts": "Sihanoukville's main town market. A listing gives 7 Makara Street and says it closes by 7pm. Sources disagree on the district (Sopanha vs Mittakpheap).",
+   "description": "Sihanoukville's main town market, on Makara Street about 2 km inland from Ochheuteal Beach. It closes by about 7pm.",
+   "surface": "paved",
+   "vehicles": [
+    "car",
+    "motorbike",
+    "bicycle"
+   ],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "sources": [
+    "https://helloangkor.com/attractions/phsar-leu-market/",
+    "https://www.cambotours.com/phsar-leu-market-in-sihanoukville.html",
+    "https://www.canbypublications.com/sihanoukville-cambodia/sihanoukville-shopping.htm"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "sok-san-beach",
+   "name": "Long Beach (Sok San Beach)",
+   "altNames": [
+    "Sok San Beach",
+    "Long Beach Koh Rong"
+   ],
+   "province": "Preah Sihanouk",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No latitude/longitude found. Bookaway gives the Plus Code M7R3+GC (Preah Sihanouk) for its Sok San Beach stop; my own decoding gives about 10.6913, 103.2536, but this is unverified and may not match the beach, so it is not entered. Koh Rong island (Wikipedia) is 10°42′N 103°14′E.",
+   "kind": "beach",
+   "facts": "About 7 km long beach on Koh Rong; Sok San is a small fishing village at its northern end (movetocambodia, helloangkor). The southern end can be reached on a jungle trail from Koh Toch. Lonely Planet lists it among Cambodia's best beaches. Sok San Beach Resort and other places to stay are listed. A ferry stop is listed by Bookaway.",
+   "description": "A long, quiet beach on Koh Rong, with the small fishing village of Sok San at its northern end. A few resorts sit along it; the southern end can be reached on foot by a jungle trail from Koh Toch village.",
+   "surface": "boat",
+   "vehicles": [
+    "boat",
+    "foot"
+   ],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "sources": [
+    "https://movetocambodia.com/island-guides/koh-rong/geography-and-beaches/",
+    "https://helloangkor.com/attractions/sok-san-beach-koh-rong-things-to-do-ferries-where-to-stay/",
+    "https://www.lonelyplanet.com/articles/best-beaches-in-cambodia"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "phnom-yat",
+   "name": "Phnom Yat",
+   "altNames": [
+    "Wat Phnom Yat",
+    "Phnum Yat"
+   ],
+   "province": "Pailin",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No sourced coordinates found. Wikivoyage: hill about 500 m south of Pailin town. Do not estimate.",
+   "kind": "viewpoint",
+   "facts": "Hill with a pagoda (Wat Phnom Yat) and a large Buddha statue overlooking Pailin town, about 500 m south of town (Wikivoyage). Mindat lists the hill as a remnant volcanic cone. One source gives the hill as about 60 m high with a pagoda first built in 1922.",
+   "description": "A low hill on the southern edge of Pailin topped by a pagoda and a big Buddha statue that can be seen from the town. It is an easy short climb for a view over Pailin.",
+   "surface": null,
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": "In Pailin, near the Thai border; exact distance not found. Check against: UK FCDO advises against all but essential travel within 20 km of the Thai land border; Thai land crossings closed since June 2025 (per project research rules).",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Pailin",
+    "https://www.lonelyplanet.com/cambodia/northwestern-cambodia/pailin/attractions/wat-phnom-yat/a/poi-sig/1380408/355867",
+    "https://tourismcambodia.com/travelguides/provinces/pailin/what-to-see/280_phnom-yat.htm"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "phnom-khiev-waterfall",
+   "name": "Phnom Khiev Waterfall",
+   "altNames": [
+    "Phnom Khieu Waterfall",
+    "Blue Mountain waterfall"
+   ],
+   "province": "Pailin",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No sourced coordinates found.",
+   "kind": "waterfall",
+   "facts": "Name means 'Blue Mountain' (Cambotours). In Khlung village, Sangkat O Ta Vau, Pailin municipality; roughly 20 km from Pailin near the Thai border (Cambotours). Most visited Pailin waterfall, with Khmer-style facilities and a restaurant; road gets rough in the rainy season and the falls are a walk from the entrance (Lonely Planet). The separate O'Tavao cascade is about 9–10 km south of town (sources disagree whether they are distinct).",
+   "description": "The most visited of Pailin's waterfalls, in forested hills outside town, with simple local food stalls. The access road can be rough in the rainy season, and the falls are a short walk from the entrance.",
+   "surface": null,
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "Access road rough in the rainy season (Lonely Planet).",
+   "baseTown": false,
+   "advisory": "Described as near the Thai border (Cambotours); likely within 20 km. UK FCDO advises against all but essential travel within 20 km of the Thai land border; Thai land crossings closed since June 2025 (per project research rules).",
+   "sources": [
+    "https://www.lonelyplanet.com/points-of-interest/phnom-khieu-waterfall/1458559",
+    "https://cambotours.com/phnom-khiev-waterfall-blue-mountain.html",
+    "https://helloangkor.com/attractions/waterfalls-at-pailin"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "koh-sampov-meas",
+   "name": "Koh Sampov Meas",
+   "altNames": [
+    "Koh Sampovmeas",
+    "Golden Ship Island"
+   ],
+   "province": "Pursat",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No sourced coordinates found. Cambotours: mid-river in front of Pursat hospital, 1 km north of the first main concrete bridge.",
+   "kind": "city",
+   "facts": "Boat-shaped island park in the Pursat River in Pursat town, with lawns, Khmer-style pavilions and shrines (Lonely Planet, Cambotours). Locals come for aerobics (from 5pm) and badminton; popular at sunset (Lonely Planet). Kind is a judgement call (town park).",
+   "description": "A small boat-shaped island park in the river in the middle of Pursat town. Locals gather here in the late afternoon for walks, aerobics and badminton, and it is a pleasant place to watch the sunset.",
+   "surface": "paved",
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "sources": [
+    "https://www.lonelyplanet.com/points-of-interest/koh-sampovmeas/499640",
+    "https://cambotours.com/sampov-meas-island.html",
+    "https://helloangkor.com/attractions/koh-sampov-meas-pursat/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "osoam",
+   "name": "O'Som (Osoam) community, Cardamom Mountains",
+   "altNames": [
+    "Osoam",
+    "O'Som",
+    "O Som"
+   ],
+   "province": "Pursat",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No sourced coordinates found.",
+   "kind": "village",
+   "facts": "Small rural community in Osoam commune, Veal Veng district, in the Cardamom Mountains. The Osoam Cardamom Community Centre (founded 2014 by Nuon Lim) runs education, vocational training, tourism and agriculture programmes (Phnom Penh Post). The Stung Atay reservoir flooded part of the commune (Human Rights Watch). No link to Wildlife Alliance found.",
+   "description": "A small farming community in the Cardamom Mountains, in Pursat's Veal Veng district, where a local community centre runs tourism alongside education and farming projects.",
+   "surface": null,
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "sources": [
+    "https://phnompenhpost.com/travel/osoam-hidden-paradise-heart-cardamom-mountains",
+    "https://www.hrw.org/report/2024/02/28/carbon-offsettings-casualties/violations-chong-indigenous-peoples-rights"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "banteay-top",
+   "name": "Banteay Top",
+   "altNames": [
+    "Prasat Top",
+    "Top temple"
+   ],
+   "province": "Banteay Meanchey",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No sourced coordinates found. One guide puts it about 6 miles (~10 km) south of Banteay Chhmar.",
+   "kind": "temple",
+   "facts": "Angkor-era temple listed by Lonely Planet under Banteay Chhmar; about 10 km south of Banteay Chhmar (TravelDojo/guide). Hello Angkor places 'Top (Pr.)' in Treas village, Treas commune, Svay Chek district (conflicts with Thma Puok in other listings).",
+   "description": "A small Angkor-era temple south of Banteay Chhmar, often visited on the same trip. Check the exact location locally, as listings disagree on the district.",
+   "surface": null,
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": "Distance to the Thai border not found. Check against: UK FCDO advises against all but essential travel within 20 km of the Thai land border; Thai land crossings closed since June 2025 (per project research rules).",
+   "sources": [
+    "https://www.lonelyplanet.com/points-of-interest/banteay-top/499460",
+    "https://www.traveldojo.com/banteay-top/",
+    "https://helloangkor.com/attractions/top-temple-2/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "altNames": [
+    "Wat Sorsor Moi Roi",
+    "Wat Sasar Muoy Roy",
+    "100 Columns Pagoda",
+    "Sambour"
+   ],
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No coordinates found in search results.",
+   "surface": null,
+   "vehicles": [
+    "car"
+   ],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "id": "sambor",
+   "name": "Sambor and Wat Sorsor Moi Roy (100-column pagoda)",
+   "province": "Kratie",
+   "kind": "temple",
+   "facts": "In Sambor village/commune/district, about 35 km (around an hour's drive) north of Kratie town along the Mekong. Modern pagoda rebuilt (one source says 1997) on an older site destroyed in the Khmer Rouge era; sources disagree on the column count (100, 108 or 116). The Mekong Turtle Conservation Centre is inside the temple grounds. Lonely Planet notes Mekong views from the small hill.",
+   "description": "A modern pagoda in Sambor, about 35 km north of Kratie, rebuilt on an old royal temple site and named for its many columns. The Mekong Turtle Conservation Centre is in the same grounds.",
+   "sources": [
+    "https://www.tourismcambodia.com/travelguides/provinces/kratie/what-to-see/262_the-100-column-pagoda.htm",
+    "https://www.lonelyplanet.com/points-of-interest/wat-sorsor-moi-roi/1553228",
+    "https://www.indochinavoyages.com/?p=3526"
+   ],
+   "confidence": "low"
+  },
+  {
+   "altNames": [
+    "Samot Cheur",
+    "Samut Cheur",
+    "Ocean of Trees"
+   ],
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No coordinates found in search results. Location only described as about 5 km north of Wat Phnom Doh Kromom.",
+   "surface": null,
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "id": "sea-forest",
+   "name": "Sea Forest viewpoint (Samot Chhoeu)",
+   "province": "Mondulkiri",
+   "kind": "viewpoint",
+   "facts": "Lonely Planet: 'Samot Cheur' means 'Ocean of Trees', a viewpoint over forest to the east, about 5 km north of Wat Phnom Doh Kromom. Popular with locals and visitors at sunset.",
+   "description": "A lookout near Sen Monorom over rolling forest that locals call a sea of trees. It is a popular spot at sunset.",
+   "sources": [
+    "https://www.lonelyplanet.com/points-of-interest/wat-phnom-doh-kromom/1469086",
+    "https://kupi.com/en/explore/cambodia/sen-monorom"
+   ],
+   "confidence": "low"
+  },
+  {
+   "altNames": [
+    "Kachanh",
+    "Ka Chang",
+    "Ka Chhanh"
+   ],
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No coordinates found in search results (a Waymarking page exists and may list them; search budget ran out before checking).",
+   "surface": null,
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "id": "ka-chanh",
+   "name": "Ka Chanh Waterfall",
+   "province": "Ratanakiri",
+   "kind": "waterfall",
+   "facts": "In Ka Chanh commune, Banlung district, about 6–7 km south-east of Banlung. About 12 m high; flows year round, fed by a stream that continues to the Srepok River. Ka Tieng waterfall is about 3 km downstream. Name from the Kreung people.",
+   "description": "A 12-metre waterfall a few kilometres south-east of Banlung that keeps flowing through the year. It can be combined with Ka Tieng waterfall a short way downstream.",
+   "sources": [
+    "https://helloangkor.com/attractions/ka-chanh-waterfall",
+    "https://greeneratravel.com/Ka-Chanh-Waterfall.html",
+    "https://waymarking.com/waymarks/wm104TC_Waterfall_Kachanh_Ka_Chanh_Cambodia"
+   ],
+   "confidence": "low"
+  },
+  {
+   "altNames": [
+    "Chaa Ong"
+   ],
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No coordinates found in search results. Do not confuse with 'Ka Choung' on Wikipedia, which may or may not be the same falls.",
+   "surface": null,
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "id": "cha-ong",
+   "name": "Cha Ong Waterfall",
+   "province": "Ratanakiri",
+   "kind": "waterfall",
+   "facts": "In Cha Ong village, O'Chum commune, west of Banlung (the provincial tourism page says about 2 km; other sites say 8–10 km by road). Lonely Planet: turn-off on the north side of NH78 about 200 m west of Banlung's old bus station. Height 25 m (Lonely Planet) or 30 m (Frommers).",
+   "description": "A tall waterfall in the forest just west of Banlung, said to be one of the highest in Ratanakiri. The turn-off is on the main road out of town.",
+   "sources": [
+    "https://www.tourismcambodia.com/travelguides/provinces/rattanakiri/what-to-see/222_cha-ong-waterfall.htm",
+    "https://www.lonelyplanet.com/points-of-interest/chaa-ong/1437662",
+    "https://www.frommers.com/destinations/ratanakiri/things-to-do/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "altNames": [
+    "Sompamit",
+    "Sophamit",
+    "Preah Nimith",
+    "Lbak Khoun"
+   ],
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No coordinates found. Province is disputed between Preah Vihear (most sources) and Stung Treng; please confirm before publishing.",
+   "surface": null,
+   "vehicles": [
+    "car"
+   ],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "id": "sopheakmit",
+   "name": "Sopheakmit Waterfall (Preah Nimith)",
+   "province": "Preah Vihear",
+   "kind": "waterfall",
+   "facts": "Tiered Mekong falls at the Cambodia–Laos border, described by the Phnom Penh Post as Cambodia's largest waterfall (26 m of tiered rock). Most sources place it in Kampong Sralau II commune, Chhaeb district, Preah Vihear (Preah Lean community forest); one 2019 video places it in Preah Rumkel commune, Thala Barivat district, Stung Treng. About 60–70 km from Stung Treng town; one guide says Road 64 is sealed, turning north near Sam Ang village; reachable by road from Choam Ksant, Preah Vihear town or Stung Treng.",
+   "description": "Wide, tiered rapids and falls on the Mekong right at the Lao border, often called Cambodia's largest waterfall. It is a long day trip by road from Stung Treng or Preah Vihear town.",
+   "sources": [
+    "https://m.phnompenhpost.com/travel/cambodias-largest-waterfall-flowing-between-two-nations",
+    "https://cambodianess.com/article/the-beautiful-natural-scenery-of-preah-nimith-waterfall",
+    "https://helloangkor.com/attractions/preah-nimith-waterfall/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "chambok",
+   "name": "Chambok community-based ecotourism site",
+   "altNames": [
+    "Chambok waterfall",
+    "Chambok Ecotourism Site"
+   ],
+   "province": "Kampong Speu",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No coordinates found in search results for this exact place.",
+   "kind": "waterfall",
+   "facts": "Community-run ecotourism site in Phnom Sruoch district, Kampong Speu, on the border of Kirirom National Park. Set up in 2003 with support from the NGO Mlup Baitong (EU-funded); villagers of Chambok commune run it and tourism income goes to the community and forest protection. Waterfall reached by a roughly 3 km nature trail; height given as 20 m by one source and 40 m by others (sources disagree). Swimming, camping and picnics mentioned. Distance from Phnom Penh varies by source (about 62 to 120 km). A 2025 provincial report says new bridges and concrete paving along National Road 46 have improved access. Still described as active in June 2025 (AKP).",
+   "description": "A village-run ecotourism project on the edge of Kirirom National Park, where a forest trail of about 3 km leads to a tall waterfall. Entry and guiding money goes to the community, which protects the surrounding forest.",
+   "surface": null,
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "sources": [
+    "https://tourismcambodia.com/travelguides/provinces/kampong-speu/what-to-see/376_chambok-ecotourism-site.htm",
+    "https://akp.gov.kh/post/detail/340298",
+    "https://www.phnompenhpost.com/post-plus/community-based-ecotourism"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "kampong-chhnang-floating-village",
+   "name": "Kampong Chhnang floating villages (Chong Kos and Phoum Kandal)",
+   "altNames": [
+    "Chong Kos floating village",
+    "Phoum Kandal floating village",
+    "Kompong Chhnang floating village"
+   ],
+   "province": "Kampong Chhnang",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No coordinates found in search results.",
+   "kind": "village",
+   "facts": "Lonely Planet lists two floating villages near Kampong Chhnang town: Chong Kos and Phoum Kandal (described as a Vietnamese floating village). A wooden boat with a captain can be hired at the Kompong Chhnang dock; about one hour covers Chong Kos, two hours adds Phoum Kandal. Lonely Planet quoted US$10 per hour for up to three people (date of price unknown).",
+   "description": "Floating and stilt fishing villages on the Tonle Sap river just outside Kampong Chhnang town. Hire a small wooden boat with a driver at the town dock for a one to two hour loop.",
+   "surface": "boat",
+   "vehicles": [
+    "boat"
+   ],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "sources": [
+    "https://www.lonelyplanet.com/cambodia/northwestern-cambodia/kompong-chhnang/attractions/chong-kos-floating-village/a/poi-sig/1632854/355865",
+    "https://www.lonelyplanet.com/cambodia/northwestern-cambodia/kompong-chhnang/attractions/phoum-kandal-floating-village/a/poi-sig/1382605/355865"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "tatai-waterfall",
+   "name": "Tatai waterfall",
+   "altNames": [
+    "Tatai Falls"
+   ],
+   "province": "Koh Kong",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No coordinates found. POSSIBLE DUPLICATE: the existing 'tatai' record (Tatai River) already says 'kayaking up to the Tatai waterfall'. The falls are a separate spot a little upstream of the Tatai Bridge, not the river lodges themselves.",
+   "kind": "waterfall",
+   "facts": "Lonely Planet: clearly marked turn-off on NH48 about 15 km south-east of Koh Kong town and 3 km north-west of the Tatai Bridge, then about 2 km of rough access road to the falls. Hello Angkor: in a forested gorge a little upstream from the Tatai River bridge. Also reachable by community/slow boat from the Tatai Bridge, about 1 hour each way.",
+   "description": "A wide waterfall in a forested gorge just upstream of the Tatai Bridge, reached by a short rough road off the Koh Kong highway or by an hour's boat ride from the bridge.",
+   "surface": "dirt",
+   "vehicles": [
+    "boat"
+   ],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": "Not sourced directly, but by Lonely Planet's distances it lies about 15 km from Koh Kong town, which is about 10 km from the Thai border, so it may fall within about 25 km of the border; check before publishing.",
+   "sources": [
+    "https://www.lonelyplanet.com/pois/1517557",
+    "https://helloangkor.com/attractions/tatai-waterfall/",
+    "https://media.lonelyplanet.com/ebookmaps/Cambodia/koh-kong-city.pdf"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "phnom-chhngok",
+   "name": "Phnom Chhnork cave temple",
+   "altNames": [
+    "Phnom Chhngok",
+    "Phnom Chhnok"
+   ],
+   "province": "Kampot",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No coordinates found (search budget ran out before a coordinates search). Wikipedia article exists and may have them.",
+   "kind": "temple",
+   "facts": "Hindu cave temple about 8 km north-east of Kampot town. A brick shrine to Shiva, usually dated to the 7th century (one guide says 4th–5th century), stands inside a limestone cave; light comes in through an opening in the cave roof, with stalactites nearby. Some carving still visible. Reached by stone steps; small entry fee paid to a monk.",
+   "description": "A small pre-Angkorian brick shrine to Shiva built inside a limestone cave outside Kampot, lit by a hole in the cave roof. Climb the stone steps and pay the small fee to the monk at the entrance.",
+   "surface": null,
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Phnom_Chhnork",
+    "https://www.lonelyplanet.com/points-of-interest/phnom-chhnork/1381194",
+    "https://www.phnompenhpost.com/lifestyle/kampots-cave-temples-make-magical-trip"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "ba-phnom",
+   "name": "Ba Phnom",
+   "altNames": [
+    "Ba Phnum",
+    "Phnom Ba Phnom",
+    "Wat Ba Phnom"
+   ],
+   "province": "Prey Veng",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No source gave coordinates for the hill or pagoda. Wikipedia gives only the district centre (Ba Phnum District, 11°14′N 105°22′E) and the Vyadhapura article gives 11.256299, 105.401051 for the ancient city, not the hill. Needs a checked point.",
+   "kind": "temple",
+   "facts": "Hills in Ba Phnum District, the highest ground in Prey Veng province (Wikipedia). 'Ba' means ancestor and 'Phnum' hill. Wikipedia says Ba Phnum is purportedly the site of Vyadhapura, the early capital of Funan, near Funan's sacred mountain; the exact site of the capital is uncertain. A 629 AD inscription calls it 'the holy mountain' (Tourism Cambodia / travel guides). Pagodas on the hill (names vary: Wat Phnom / Wat Ba Phnom, Wat Phnom Doit). Distance from Prey Veng town given as 45 km south in one source and 25 km in another; about 78 km east of Phnom Penh.",
+   "description": "A cluster of low hills with pagodas, the highest ground in Prey Veng province. Historians link the area to Vyadhapura, an early capital of the Funan kingdom, and an inscription from 629 AD calls it a holy mountain.",
+   "surface": null,
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ba_Phnum_District",
+    "https://en.wikipedia.org/wiki/Vyadhapura",
+    "https://www.tourismcambodia.com/travelguides/provinces/prey-veng/what-to-see/93_ba-phnom-resort.htm"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "prasat-basak",
+   "name": "Prasat Basak",
+   "altNames": [
+    "Prey Ba Sak",
+    "Bassac Temple",
+    "Basac Temple",
+    "Prasat Basac"
+   ],
+   "province": "Svay Rieng",
+   "lat": null,
+   "lon": null,
+   "coordSource": null,
+   "coordNote": "No source gave coordinates. Located in Basak village, Basak commune, Svay Chrum district (HelloAngkor), about 8.5 km south-east of Svay Rieng town (Tourism Cambodia). Needs a checked point.",
+   "kind": "temple",
+   "facts": "Originally a temple group: a central temple with five brick shrines and two satellite temples inside a brick wall; today two ruined monuments, partly excavated. Listed on the 1926 Liste des Monuments Historiques; inscriptions K.69, K.70, K.71 and K.425 (HelloAngkor). Tourism Cambodia lists Prey Ba Sak, about 8.5 km south-east of the provincial town, and notes the area's forest.",
+   "description": "The brick ruins of an old temple group in the countryside south-east of Svay Rieng town. Only two partly excavated monuments remain of a complex that once had a central shrine, smaller brick towers and an enclosing wall.",
+   "surface": null,
+   "vehicles": [],
+   "bestMonths": [],
+   "seasonNote": "",
+   "baseTown": false,
+   "advisory": null,
+   "sources": [
+    "https://www.tourismcambodia.com/travelguides/provinces/svay-rieng/what-to-see/65_prey-ba-sak.htm",
+    "https://helloangkor.com/attractions/bassac-temple/",
+    "https://angkorfocus.com/svay-rieng-tourist-attractions/"
+   ],
+   "confidence": "low"
+  }
+ ],
+ "services": [
+  {
+   "id": "pnh-airport-old",
+   "name": "Phnom Penh International Airport (old, closed to passengers)",
+   "type": "airport",
+   "province": "Phnom Penh",
+   "lat": null,
+   "lon": null,
+   "coordSource": "",
+   "coordNote": "No coordinates collected. Included only to record that it closed; probably should NOT be shown on the map.",
+   "description": "The former Phnom Penh airport stopped operating at 23:59 on 8 September 2025; all passenger and cargo flights moved to Techo International Airport the next day.",
+   "iata": "PNH",
+   "status": "closed",
+   "statusSource": "https://www.cathaypacific.com/cx/fr_FR/prepare-trip/travel-advisories/relocation-pnh-to-kti.html",
+   "statusDate": "2025-09-08",
+   "website": null,
+   "sources": [
+    "https://www.cathaypacific.com/cx/fr_FR/prepare-trip/travel-advisories/relocation-pnh-to-kti.html",
+    "https://rfa.org/english/cambodia/2025/09/09/airport-cambodia-techo-phnom-penh/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "border-prek-chak",
+   "name": "Prek Chak–Xa Xia border crossing (Vietnam)",
+   "type": "border",
+   "province": "Kampot",
+   "lat": null,
+   "lon": null,
+   "coordSource": "",
+   "coordNote": "No source with coordinates found. Sources put it about 3–8 km from Ha Tien centre (Vietnam). Also spelled Prek Chek / Prak Chek.",
+   "description": "A road crossing in Kampong Trach district, opened in 2007, linking Kampot and Kep with Ha Tien in Vietnam.",
+   "iata": null,
+   "status": "unknown",
+   "statusSource": null,
+   "statusDate": null,
+   "website": null,
+   "sources": [
+    "https://Www.Wikipedia.org/wiki/Ha_Tien",
+    "https://www.vietnamtourism.com/en/ha-tien-to-kampot-and-kep-crossing-the-xa-xia-prek-chak"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "border-poipet",
+   "name": "Poipet–Aranyaprathet border crossing (Thailand)",
+   "type": "border",
+   "province": "Banteay Meanchey",
+   "lat": null,
+   "lon": null,
+   "coordSource": "",
+   "coordNote": "No coordinates collected (search budget ran out).",
+   "description": "Formerly the busiest land crossing to Thailand, on the road to Bangkok. Thai land crossings have been closed since June 2025 and remained shut in December 2026.",
+   "iata": null,
+   "status": "closed",
+   "statusSource": "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/",
+   "statusDate": "2026-12-12",
+   "website": null,
+   "sources": [
+    "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/",
+    "https://www.nationthailand.com/news/politics/40074551",
+    "https://outthailand.com/guide/thailand-to-cambodia-border/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "border-cham-yeam",
+   "name": "Cham Yeam–Hat Lek border crossing (Thailand)",
+   "type": "border",
+   "province": "Koh Kong",
+   "lat": null,
+   "lon": null,
+   "coordSource": "",
+   "coordNote": "No coordinates collected (search budget ran out).",
+   "description": "The coastal crossing near Koh Kong town towards Trat in Thailand. Closed, like all Thai land crossings, since June 2025.",
+   "iata": null,
+   "status": "closed",
+   "statusSource": "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/",
+   "statusDate": "2026-12-12",
+   "website": null,
+   "sources": [
+    "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/",
+    "https://outthailand.com/guide/thailand-to-cambodia-border/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "border-osmach",
+   "name": "O'Smach–Chong Chom border crossing (Thailand)",
+   "type": "border",
+   "province": "Oddar Meanchey",
+   "lat": null,
+   "lon": null,
+   "coordSource": "",
+   "coordNote": "No coordinates collected (search budget ran out).",
+   "description": "A northern crossing to Surin province in Thailand. Closed, like all Thai land crossings, since June 2025.",
+   "iata": null,
+   "status": "closed",
+   "statusSource": "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/",
+   "statusDate": "2026-12-12",
+   "website": null,
+   "sources": [
+    "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/",
+    "https://Www.Wikipedia.org/wiki/O_Smach"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "border-choam",
+   "name": "Choam–Chong Sa-ngam border crossing (Thailand)",
+   "type": "border",
+   "province": "Oddar Meanchey",
+   "lat": null,
+   "lon": null,
+   "coordSource": "",
+   "coordNote": "No coordinates collected (search budget ran out).",
+   "description": "A northern crossing near Anlong Veng towards Sisaket province in Thailand. Closed, like all Thai land crossings, since June 2025.",
+   "iata": null,
+   "status": "closed",
+   "statusSource": "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/",
+   "statusDate": "2026-12-12",
+   "website": null,
+   "sources": [
+    "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "border-psar-prum",
+   "name": "Psar Prum–Ban Pakard border crossing (Thailand)",
+   "type": "border",
+   "province": "Pailin",
+   "lat": null,
+   "lon": null,
+   "coordSource": "",
+   "coordNote": "No coordinates collected (search budget ran out). Thai-side name Ban Pakard not checked in a source this run.",
+   "description": "A western crossing near Pailin towards Chanthaburi province in Thailand. Closed, like all Thai land crossings, since June 2025.",
+   "iata": null,
+   "status": "closed",
+   "statusSource": "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/",
+   "statusDate": "2026-12-12",
+   "website": null,
+   "sources": [
+    "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "border-duong",
+   "name": "Duong–Ban Laem border crossing (Thailand)",
+   "type": "border",
+   "province": "Battambang",
+   "lat": null,
+   "lon": null,
+   "coordSource": "",
+   "coordNote": "No coordinates collected (search budget ran out). Thai-side name Ban Laem not checked in a source this run.",
+   "description": "A western crossing in Battambang province towards Chanthaburi in Thailand. Closed, like all Thai land crossings, since June 2025.",
+   "iata": null,
+   "status": "closed",
+   "statusSource": "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/",
+   "statusDate": "2026-12-12",
+   "website": null,
+   "sources": [
+    "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/"
+   ],
+   "confidence": "low"
+  }
+ ]
+}
