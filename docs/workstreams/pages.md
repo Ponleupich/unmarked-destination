@@ -127,3 +127,13 @@ Then the research in `docs/research/`:
 - 19 December 2026: regenerated after the Data chat reached 88 places. Now 88 place pages and 24 province pages. Only Tbong Khmum is still skipped (no places yet).
 - 19 December 2026, step 7 done (navigation): "Guides" is in the header of every page, between Off-road and For businesses. That includes the header strings in `tools/build_trails.py` and `tools/build_local.py` (one-line edits, noted in those briefs). The phone layout keeps the existing wrap onto two rows.
   - **All chats:** a new page's header should be `Explore · Plan a trip · Off-road · Guides · For businesses · About`. `docs/DESIGN.md` should say the same (main chat).
+- 19 December 2026, final check: `build_data.py`, `build_pages.py` (a second run changes nothing) and `check_links.py` (4,421 links, none broken) all pass. Sample pages were checked with Playwright at 1280 px and 360 px: one `h1`, valid JSON-LD, no console or CSP errors, no sideways scrolling. The skip link and "Add to trip" (`ud.mustSee`, no duplicates) work. The research notes behind the guides are in `docs/research/guides-research-2026-12-19.md`.
+
+**For the owner: please check these in a normal browser** (Claude's machine cannot open the official .gov.kh sites; the facts came from search results):
+1. **evisa.gov.kh:** that the tourist e-Visa total is US$30 at checkout (some sites say US$36), and which airports and border crossings accept it.
+2. **arrival.gov.kh:** that the e-Arrival card is free and filled in within 7 days before arrival.
+3. **angkorenterprise.gov.kh, "Available tickets":** the prices (US$37, US$62, US$72) and how many days the 3-day pass lasts (7 or 10 days). The guide leaves the 3-day window out until you tell us.
+4. **gov.uk/foreign-travel-advice/cambodia:** that the advice still says "within 20 km of the Thai border", and that the border crossings are still closed.
+5. **The 2027 public holidays** (Khmer New Year, Pchum Ben, Water Festival): if you can find the government's 2027 holiday list, send the dates and I will add them to the season calendar.
+6. **The licence rule for motorbikes over 125 cc** (UK, Australia and US say a home licence plus a 1949 international permit; Canada says a Cambodian licence).
+If anything is wrong, tell this chat or use the "Report a change" button on the page.
