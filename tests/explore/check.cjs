@@ -84,6 +84,27 @@ async function run(mode) {
   ok(await page.locator('#list .badge.unverified').count() === unknown, `"Access not yet checked" on ${unknown} places`);
   await page.click('#clear');
 
+  // Search with suggestions (keyboard only)
+  await page.click('#q');
+  await page.keyboard.type('KÂMPOT');
+  ok(await page.getAttribute('#q', 'aria-expanded') === 'true', 'suggestions open while typing');
+  ok(await page.locator('#suggest [role=option]', { hasText: 'Kampot' }).count() >= 1, 'accents and case ignored ("KÂMPOT" finds Kampot)');
+  await page.keyboard.press('Escape');
+  ok(await page.getAttribute('#q', 'aria-expanded') === 'false', 'Escape closes the suggestions');
+  await page.keyboard.press('Escape');
+  ok(await page.inputValue('#q') === '', 'second Escape clears the box');
+  await page.keyboard.type('angkor w');
+  await page.keyboard.press('ArrowDown');
+  ok(/sg-opt-0/.test(await page.getAttribute('#q', 'aria-activedescendant') || ''), 'ArrowDown highlights the first suggestion');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(200);
+  ok((await page.textContent('#cName')) === 'Angkor Wat', 'Enter opens the chosen place');
+  await page.click('#q');
+  await page.keyboard.type('siem reap');
+  await page.locator('#suggest [role=option]', { hasText: 'Siem Reap' }).filter({ hasText: 'places' }).first().click();
+  ok(await count(page) === fp.prov(PLACES, 'Siem Reap').length, 'picking a province filters to it');
+  await page.click('#clear');
+
   ok(errors.length === 0, 'no console errors or CSP violations' + (errors.length ? ':\n      ' + errors.join('\n      ') : ''));
   if (ignored.length) console.log(`  note ${ignored.length} network errors from hosts this machine cannot reach (expected here)`);
   if (mode === 'drawn') console.log(`  info own files ${(bytes.own / 1024).toFixed(0)} KB, geo.js ${(bytes.geo / 1024).toFixed(0)} KB`);

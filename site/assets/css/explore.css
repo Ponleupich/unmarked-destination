@@ -149,3 +149,15 @@ section .lede{font-size:18px;color:var(--mute);max-width:62ch;margin:14px 0 36px
   .card{left:8px;bottom:8px;width:calc(100% - 16px)}
   section{padding:56px 0}
 }
+
+/* Search suggestions */
+.suggest{position:absolute;left:20px;right:20px;margin-top:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:min(60vh,420px);overflow-y:auto;z-index:30;padding:6px}
+.suggest[hidden]{display:none}
+.sgh{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px 4px}
+.suggest [role=option]{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px;min-height:44px;border-radius:8px;cursor:pointer}
+.suggest [role=option] small{color:var(--mute);font-size:13px;text-align:right}
+.suggest [role=option]:hover{background:var(--bg)}
+.suggest [role=option][aria-selected=true]{background:var(--teal);color:#fff}
+.suggest [role=option][aria-selected=true] small{color:#cfe3e4}
+.sgnone{margin:0;padding:10px;color:var(--mute);font-size:14px}
+.phead{position:relative}

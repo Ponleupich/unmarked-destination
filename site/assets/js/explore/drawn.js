@@ -309,6 +309,18 @@ export function createDrawnMap(box, { geo: G, label = 'Map of Cambodia', onSelec
     project, setPins, setVisible, highlight, setServices, setServiceVisible, zoom,
     focus(p, o) { hasView = true; focus(p, o); },
     fitAll() { hasView = false; flyTo(fitFull()); },
+    /** Show all these points ({lat, lon}), with a margin. */
+    fitPoints(points) {
+      if (!points.length) return;
+      hasView = true;
+      const xy = points.map(p => project(p.lat, p.lon));
+      const xs = xy.map(a => a[0]), ys = xy.map(a => a[1]), r = rect(), ar = (r.width || 1) / (r.height || 1);
+      const pad = 40;
+      let w = Math.max(Math.max(...xs) - Math.min(...xs) + pad * 2, 120), h = Math.max(Math.max(...ys) - Math.min(...ys) + pad * 2, 120);
+      if (w / h < ar) w = h * ar; else h = w / ar;
+      const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+      flyTo({ x: cx - w / 2, y: cy - h / 2, w, h });
+    },
     /** Zoom so the map shows at least Google zoom `z` around a point (used to reveal services). */
     zoomTo({ lat, lon }, z) {
       hasView = true;

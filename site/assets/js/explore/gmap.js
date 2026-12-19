@@ -119,6 +119,13 @@ export async function createGoogleMap(box, { mapId = 'DEMO_MAP_ID', onSelect = (
     setPins, setVisible, highlight, focus, setServices, setServiceVisible,
     zoom: () => map.getZoom(),
     fitAll: () => map.fitBounds(KH_BOUNDS),
+    fitPoints(points) {
+      if (!points.length) return;
+      const b = new google.maps.LatLngBounds();
+      for (const p of points) b.extend({ lat: p.lat, lng: p.lon });
+      map.fitBounds(b, 60);
+      if (points.length === 1) map.setZoom(11);
+    },
     zoomTo: ({ lat, lon }, z) => { map.panTo({ lat, lng: lon }); map.setZoom(Math.max(map.getZoom(), z)); },
     current: () => current,
     destroy() {

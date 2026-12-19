@@ -8,8 +8,10 @@ import { initFilters } from './filters.js';
 import { initList } from './list.js';
 import { initCard } from './card.js';
 import { renderRoute, renderRain } from './home.js';
+import { initSearch } from './search.js';
+import { typeLabel } from './icons.js';
 
-const CATS = window.CATS || [], STYLES = window.STYLES || [], PLACES = window.PLACES || [];
+const CATS = window.CATS || [], STYLES = window.STYLES || [], PLACES = window.PLACES || [], POIS = window.POIS || [];
 const catOf = Object.fromEntries(CATS.map(c => [c.id, c]));
 const byId = new Map(PLACES.map(p => [p.id, p]));
 const state = createState();
@@ -77,7 +79,14 @@ function render() {
   mapApi?.setVisible(new Set(visible.map(p => p.id)));
 }
 function clearAll() { clearFilters(state); saveCats(state); qEl.value = ''; render(); }
-qEl.addEventListener('input', render);
+initSearch({
+  input: qEl, PLACES, POIS, typeLabel,
+  onInput: render,
+  onPlace: id => select(id, true),
+  onProvince: name => { state.prov = name; render(); mapApi?.fitPoints(visible); },
+  onService: id => selectService(id)
+});
+function selectService(id) { /* the services panel arrives in step 5 */ }
 
 function select(id, fly) {
   const p = byId.get(id); if (!p) return;
