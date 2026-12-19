@@ -1,0 +1,27 @@
+[
+  {
+    "id": "temple",
+    "name": "Temples & heritage",
+    "color": "#C97A0A"
+  },
+  {
+    "id": "nature",
+    "name": "Nature & wildlife",
+    "color": "#2E7A4C"
+  },
+  {
+    "id": "beach",
+    "name": "Beaches & islands",
+    "color": "#1A86A3"
+  },
+  {
+    "id": "city",
+    "name": "Towns & culture",
+    "color": "#B93E74"
+  },
+  {
+    "id": "food",
+    "name": "Markets & food",
+    "color": "#B5402A"
+  }
+]

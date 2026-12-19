@@ -1,0 +1,13 @@
+[
+  { "id": "culture",  "name": "Temples & culture", "description": "Angkor, pagodas, museums and living traditions." },
+  { "id": "history",  "name": "History", "description": "Ancient capitals, colonial towns and Khmer Rouge memorials." },
+  { "id": "nature",   "name": "Nature & wildlife", "description": "National parks, waterfalls, birdlife and dolphins." },
+  { "id": "explore",  "name": "Exploration", "description": "Remote places that take effort to reach." },
+  { "id": "offroad",  "name": "Off-road", "description": "Dirt-bike and 4x4 trails, river crossings and red-dirt roads." },
+  { "id": "beach",    "name": "Beaches & islands", "description": "Sand, snorkelling and island hopping." },
+  { "id": "food",     "name": "Food & markets", "description": "Street food, markets, pepper farms and crab." },
+  { "id": "cafe",     "name": "Cafés", "description": "Good coffee and places to rest on the road." },
+  { "id": "photo",    "name": "Photography", "description": "Viewpoints and spots with the best light." },
+  { "id": "family",   "name": "Family friendly", "description": "Easy access, short walks and things children enjoy." },
+  { "id": "relax",    "name": "Slow travel", "description": "Riverside towns and quiet places to stay longer." }
+]

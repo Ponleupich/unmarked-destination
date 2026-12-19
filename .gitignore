@@ -1,0 +1,38 @@
+# Never commit secrets. Browser keys that are meant to be public (Google Maps, in site/assets/js/config.js)
+# are the only keys allowed in this repository. See SECURITY.md.
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+*.p12
+secrets/
+credentials*.json
+service-account*.json
+
+# Computer and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Tool output and caches
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+.playwright/
+test-results/
+playwright-report/
+
+# Raw photo originals stay on your computer; only the optimised copies in site/assets/img/ are published
+originals/
+*.psd
+*.heic
+*.HEIC
+
+# Local Claude Code settings (personal permissions); the shared .claude/launch.json is kept
+.claude/settings.local.json

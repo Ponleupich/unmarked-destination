@@ -1,0 +1,26 @@
+# Security headers. Cloudflare Pages reads this file when it publishes site/; tools/serve.py applies it
+# on your computer, so problems show up before they go live. This file itself is never served.
+#
+# Limits: at most 100 rules, and each header line at most 2,000 characters.
+# Headers here do NOT apply to Pages Functions (functions/): a function must set its own.
+#
+# If a map, font, analytics or form stops loading, open the browser console (Mac: Cmd+Option+J in Chrome).
+# A "Content-Security-Policy" error names the blocked address. Add that host to the matching directive
+# below, test with tools/serve.py, then push. Never add 'unsafe-eval' or a whole CDN to script-src.
+# Background and reasons: SECURITY.md.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.ggpht.com https://*.googleusercontent.com https://static.cloudflareinsights.com https://challenges.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com https://*.ggpht.com; connect-src 'self' data: blob: https://*.googleapis.com https://*.google.com https://*.gstatic.com https://cloudflareinsights.com; frame-src https://*.google.com https://challenges.cloudflare.com; worker-src 'self' blob:; child-src blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), geolocation=(self)
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+
+# Keep the free *.pages.dev copies of the site out of Google, so only the real domain is indexed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
