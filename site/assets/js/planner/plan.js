@@ -4,7 +4,7 @@
 import { MODES, haversineKm, driveEstimate, roadFactor, TUKTUK_KMH, BOAT_KMH, BOAT_BOARD_H } from './geo.js';
 import { scorePlaces, tripMonths, isBaseTown, isStay, stayDays, isBoatOnly, access, seasonFit, visitHours } from './score.js';
 import { insertCheapest, twoOpt, cheapestInsertion } from './route.js';
-import { PACES, splitDays, simulateDay, enroutePlace } from './days.js';
+import { PACES, splitDays, simulateDay, midwayNight } from './days.js';
 import { breakSpot, staysNear } from './stops.js';
 import { photoPointsAlong, spotsAt } from './points.js';
 
@@ -107,7 +107,7 @@ export function makeContext(input, data) {
 
   const legCache = new Map();
   const leg = (a0, b) => {
-    const key = a0.id + '>' + b.id;
+    const key = `${a0.id}@${a0.lat},${a0.lon}>${b.id}@${b.lat},${b.lon}`; // stand-in towns share ids, so include the position
     if (legCache.has(key)) return legCache.get(key);
     const a = a0.exit ? { ...a0.exit, id: a0.id + '-end', name: a0.name } : a0;
     const ia = isBoatOnly(a0), ib = isBoatOnly(b);
@@ -135,7 +135,8 @@ export function makeContext(input, data) {
     if (mode === 'bus') return [baseOf(last)];
     const direct = legHours(last, next);
     return nightPool
-      .map(b => ({ b, c: legHours(last, b) + legHours(b, next) - direct + (isBaseTown(b) ? 0 : 0.5) }))
+      // Least detour, then the nearest to where the day ends (less driving in the evening). Cities without the tag come last.
+      .map(b => ({ b, c: legHours(last, b) + legHours(b, next) - direct + 0.25 * legHours(last, b) + (isBaseTown(b) ? 0 : 0.5) }))
       .sort((x, y) => x.c - y.c || x.b.id.localeCompare(y.b.id))
       .slice(0, 6).map(x => x.b);
   };
@@ -239,10 +240,7 @@ function layOut(ctx, S, E, dayStops, nights) {
       const from = stops.length ? stops[stops.length - 1] : cur;
       const next = (dayStops[d + 1] && dayStops[d + 1][0]) || E;
       end = ctx.nights(from, next).find(b => simulateDay(cur, stops, b, ctx).ok) || ctx.nights(from, next)[0] || from;
-      if (!stops.length && !simulateDay(cur, [], end, ctx).ok) {
-        const direct = ctx.legHours(cur, next), f = Math.min(0.9, ctx.driveLimit * 0.9 / Math.max(direct, 0.01));
-        end = enroutePlace(cur, next, f, ++enrouteN);
-      }
+      if (!stops.length && !simulateDay(cur, [], end, ctx).ok) end = midwayNight(cur, next, ctx, ++enrouteN);
     }
     let sim = simulateDay(cur, stops, end, ctx);
     if (sim.late && stops.length) {

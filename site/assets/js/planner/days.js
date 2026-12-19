@@ -199,7 +199,8 @@ export function splitDays(route, ctx) {
   return { days, ok: false, enroute, dropped };
 }
 
-function midwayNight(cur, next, ctx, n) {
+/** Where to sleep when the next stretch is too long for one day: a base town closer to `next`, or a town on the way. */
+export function midwayNight(cur, next, ctx, n) {
   const direct = ctx.legHours(cur, next);
   // A base town that is closer to `next` and reachable today.
   let best = null;
@@ -211,8 +212,8 @@ function midwayNight(cur, next, ctx, n) {
     if (sim.ok && (!best || toNext < best.toNext)) best = { b, toNext };
   }
   if (best) return best.b;
-  for (let f = 0.9; f > 0.05; f -= 0.05) {
-    const p = enroutePlace(cur, next, Math.min(f, ctx.driveLimit * 0.95 / Math.max(direct, 0.01)), n);
+  for (let f = Math.min(0.9, ctx.driveLimit / Math.max(direct, 0.01)); f > 0.05; f -= 0.05) {
+    const p = enroutePlace(cur, next, f, n);
     if (simulateDay(cur, [], p, ctx).ok) return p;
   }
   return enroutePlace(cur, next, 0.1, n);
