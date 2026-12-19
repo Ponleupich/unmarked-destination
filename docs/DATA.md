@@ -143,7 +143,8 @@ Cafés, places to stay, rentals, fuel, rest stops and help. These are what the p
 | `surface` | string[] | `red-dirt`, `sand`, `rock`, `mud`, `river-crossing`, `single-track`, `paved` |
 | `bestMonths` | number[] | Usually the dry season. Trails outside these months show "Likely impassable" |
 | `start`, `end` | `{ "lat", "lon", "name" }` | Trailheads |
-| `track` | string | `data/trails/<id>.geojson`, a path inside `site/`. `tools/build_trails.py` writes this GeoJSON LineString from a real GPS recording kept as `data/trails/<id>.gpx` |
+| `track` | string | `data/trails/<id>.geojson`, a path inside `site/`. `tools/build_trails.py` writes it (a GeoJSON Feature whose `geometry` is a LineString of `[lon, lat, ele]`) from a real GPS recording kept privately as `data/trails/<id>.gpx` (git ignores those files). It also writes `<id>.gpx` (clean download) and `<id>.svg` (card picture) next to it, and fills in `distanceKm`, `elevationGainM` and `track` with `--write-stats` |
+| `credit` | string, optional | How the rider asked to be credited, e.g. "Recorded by Example Rider, used with permission". Process: `docs/TRAILS-INTAKE.md` |
 | `waypoints` | object[] | `{ "lat", "lon", "name", "type": "fuel" \| "water" \| "rest" \| "viewpoint" \| "hazard" \| "village" }` |
 | `vehicle` | string | What it needs, e.g. "250cc+ dirt bike, knobby tyres" |
 | `guideRecommended` | boolean | `true` for remote or border-area trails |
