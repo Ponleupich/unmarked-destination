@@ -30,36 +30,47 @@ Passwords and 2FA recovery codes belong in your password manager, not here.
 
 ## 3. Status on 19 December 2026
 
-**Live in the code:**
+The site is built and tested but **not online yet**: it goes live when Cloudflare Pages is connected (section 7, step 1).
 
-- Map of Cambodia with 50 places: Google Maps, or a drawn backup map.
-- Filters by category, a Popular / Hidden gems switch, search, a place card and a sample route.
-- About, Contact, Privacy (updated 19 December 2026), Terms, 404.
-- First versions of Plan a trip, Off-road and For businesses (they say "coming soon").
-- Clean folder layout:
-  - `site/` is the website.
-  - `data/` holds the JSON data.
-  - `tools/` holds the helper scripts.
-  - `docs/` holds the plan.
-- Security headers, a local test server, and a data checker.
-- **Research from 18 December** (by two other chats) is now in `docs/research/`.
-  - Urgent fixes applied on 19 December:
-    - Preah Vihear Temple shows a travel warning (closed; UK advice against travel within 20 km of the Thai border).
-    - The visa box notes that the Thai land borders are closed.
-    - The Angkor pass and Tonle Sap wording.
-    - Updated Battambang and Kampong Cham texts.
-  - Items marked ⚠️ there still need checking on the official `.gov.kh` sites in a normal browser. Claude's machine cannot open them.
+**Built so far:**
 
-**Being built now (one chat each, see `docs/workstreams/`):**
+- **Explore map** (home page): 88 places in 24 provinces (none yet in Tbong Khmum), on Google Maps or the drawn backup map.
+  - Filters: category, travel style, popular or hidden gems, in season, new, photo spots, reachable by, and province.
+  - Search with suggestions.
+  - A place panel with a travel warning where one applies.
+  - A services layer (3 airports and 3 border crossings so far), off by default.
+  - Pins group together when zoomed out. On phones the map is full screen with a sheet you can drag up.
+  - The address remembers the open place and filters, so any view can be shared as a link.
+- **Pages:** one page per place (88), one per province (24), 11 travel guides, a season calendar (`seasons.html`) and a generated `sitemap.xml`.
+- **Trip planner** (`plan.html`):
+  - A 4-step form, then day-by-day plans with a timeline (drive, rest breaks, visits, lunch, photo stops, where to sleep).
+  - A map, editing, share links, a GPX file, printing, and "Open in Google Maps" for each day.
+  - 4 ready-made trips.
+  - Times are estimates from straight-line distances: exact road routing is not built yet.
+- **Off-road:** the trails directory, the trail page generator with a safety block, and the GPS-track intake process (`docs/TRAILS-INTAKE.md`). There are no trails yet: each one needs a real GPS recording.
+- **For businesses:** the partner page and application form. Until Cloudflare D1 and Turnstile are set up, the form offers "Email my application" instead. Partner pages are built once a partner exists. Booking links are built but all switched off.
+- **Travel warnings:**
+  - 8 places and 7 border provinces carry a warning about the Thai border area.
+  - The UK advice (against all but essential travel within 20 km of the Thai land border) was checked on gov.uk itself on 19 December 2026. See `docs/research/thai-border-advice-2026-12-19.md`.
+- **Safety and quality:** security headers, a local test server, data and link checkers, and unit and browser tests for every part.
+- **Research notes** are in `docs/research/`, and the sources for the places are in `docs/SOURCES.md`.
 
-1. Explore map 2.0
-2. Trip planner
-3. Off-road and trails
-4. Places and services data (to 100+ places)
-5. Place, province and guide pages and SEO
-6. Partners and money
+**The six workstream chats** (one each, see `docs/workstreams/`; each brief's **Status** section says exactly where it is):
 
-Each brief has a **Status** section at the bottom, and that chat keeps it up to date.
+| Workstream | Where it stands |
+|---|---|
+| 1. Explore map | All 9 steps done |
+| 2. Trip planner | Done except exact road routing, which needs a Google routing API switched on later |
+| 3. Off-road and trails | All steps done. Waiting for the first real GPS track |
+| 4. Places and services data | Session 1 done (88 places). Start session 2 on the "unmarked-destination" cloud environment, which can open Wikipedia, Wikidata, Commons and gov.uk |
+| 5. Place, province and guide pages | All steps done |
+| 6. Partners and money | All steps done. Waiting for the owner's setup in `docs/PARTNERS.md` |
+
+**Things only the owner can check** (Claude's machine cannot open the Cambodian government sites):
+
+- the list at the end of the Status section in `docs/workstreams/pages.md` (e-Visa price, e-Arrival card, Angkor pass, 2027 holidays, motorbike licence)
+- "What the owner should check on the ground" in `docs/SOURCES.md`
+- items marked ⚠️ in `docs/research/content-research-2026-12-18.md`
 
 ## 4. Run it on any computer
 
@@ -86,7 +97,7 @@ Then open http://localhost:8000. Press Ctrl+C in the terminal to stop.
 
 | Task | How |
 |---|---|
-| Add or change a place | Edit `data/places.json` (rules in `docs/DATA.md`), run `python3 tools/build_data.py`, check the site locally, then commit and push. Or ask the Data chat to do it. |
+| Add or change a place | Edit `data/places.json` (rules in `docs/DATA.md`). Run `python3 tools/build_data.py`, then `python3 tools/build_pages.py`, check the site locally, then commit and push. Or ask the Data chat to do it. |
 | Publish a change | Push to `main`. Cloudflare publishes it in about a minute. |
 | Undo a bad release | Cloudflare → Workers & Pages → the project → Deployments → pick the last good one → Rollback. |
 | Check the site is healthy | Open the live site, then the browser console (Chrome on Mac: Cmd+Option+J). There should be no red errors. |
@@ -99,29 +110,46 @@ unmarked-destination/
 ├── site/                     the website; Cloudflare publishes only this folder
 │   ├── index.html            Explore map (home page)
 │   ├── plan.html             Trip planner
-│   ├── offroad.html          Off-road trails
-│   ├── partners.html         For businesses
+│   ├── offroad.html          Off-road trails directory
+│   ├── partners.html         For businesses (with the application form)
+│   ├── seasons.html          season calendar
 │   ├── about.html  contact.html  privacy.html  terms.html  404.html
+│   ├── places/               one page per place (generated by tools/build_pages.py)
+│   ├── provinces/            one page per province (generated)
+│   ├── guides/               the travel guides (generated from tools/templates/guides/)
+│   ├── offroad/  local/      trail pages and partner pages, once there are any (generated)
 │   ├── _headers              security rules for Cloudflare (not a page)
 │   ├── robots.txt  sitemap.xml  favicon.svg
 │   ├── .well-known/security.txt
 │   ├── assets/
-│   │   ├── css/site.css      shared styles
-│   │   ├── js/config.js      Google Maps browser key + Map ID
-│   │   ├── js/map.js         the map page's code
+│   │   ├── css/              site.css (shared) + one file per part
+│   │   ├── js/config.js      Google Maps browser key + Map ID (+ Turnstile site key, empty for now)
+│   │   ├── js/<part>/        explore, planner, offroad, pages, partners
 │   │   ├── js/contact.js     the contact page's copy button
-│   │   └── img/              photos (to come)
+│   │   └── img/              images (photos to come)
 │   └── data/                 generated by tools/build_data.py, never edit by hand
-├── data/                     the data you edit: places, services (pois), trails, categories, styles
+├── data/                     the data you edit: places, services (pois), provinces, trails,
+│                             categories, styles, affiliate programmes
+├── functions/                the business form's server part (Cloudflare Pages Functions) and its database table
 ├── tools/
 │   ├── build_data.py         checks data/ and writes site/data/
+│   ├── build_pages.py        writes the place, province and guide pages and the sitemap
+│   ├── build_trails.py       turns a GPS recording into a trail (and refuses unsafe ones)
+│   ├── build_local.py        writes partner pages
+│   ├── check_links.py        checks every link on the site
+│   ├── templates/            the page templates and the guides' text
 │   └── serve.py              runs the site on your computer like Cloudflare does
+├── tests/                    automatic tests for each part (explore, planner, offroad, partners)
 ├── docs/
 │   ├── PLAN.md               the full product plan
 │   ├── DATA.md               how the data is written
 │   ├── DESIGN.md             colours, fonts, components
 │   ├── DECISIONS.md          why things are the way they are
-│   ├── research/             research notes and a copy of all site text (18 Dec 2026)
+│   ├── SOURCES.md            where the place facts come from, and what to check on the ground
+│   ├── PHOTOS.md             photo rules and the photo to-do list
+│   ├── TRAILS-INTAKE.md      how to accept a rider's GPS track
+│   ├── PARTNERS.md           the owner's handbook for partners and booking links
+│   ├── research/             research notes behind the site text
 │   └── workstreams/          one brief per workstream chat
 ├── AGENTS.md                 rules for any AI or developer
 ├── CLAUDE.md                 extra notes for Claude

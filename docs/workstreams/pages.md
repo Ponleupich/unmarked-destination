@@ -133,7 +133,7 @@ Then the research in `docs/research/`:
 1. **evisa.gov.kh:** that the tourist e-Visa total is US$30 at checkout (some sites say US$36), and which airports and border crossings accept it.
 2. **arrival.gov.kh:** that the e-Arrival card is free and filled in within 7 days before arrival.
 3. **angkorenterprise.gov.kh, "Available tickets":** the prices (US$37, US$62, US$72) and how many days the 3-day pass lasts (7 or 10 days). The guide leaves the 3-day window out until you tell us.
-4. **gov.uk/foreign-travel-advice/cambodia:** that the advice still says "within 20 km of the Thai border", and that the border crossings are still closed.
+4. **gov.uk/foreign-travel-advice/cambodia:** that the advice still says "within 20 km of the Thai border", and that the border crossings are still closed. **Done:** the main chat read gov.uk directly on 19 December 2026. It still says 20 km and the crossings are still suspended (see `docs/research/thai-border-advice-2026-12-19.md`).
 5. **The 2027 public holidays** (Khmer New Year, Pchum Ben, Water Festival): if you can find the government's 2027 holiday list, send the dates and I will add them to the season calendar.
 6. **The licence rule for motorbikes over 125 cc** (UK, Australia and US say a home licence plus a 1949 international permit; Canada says a Cambodian licence).
 If anything is wrong, tell this chat or use the "Report a change" button on the page.

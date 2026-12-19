@@ -29,7 +29,7 @@ Category pin colours are in `data/categories.json`. Never reuse saffron as a cat
 | `.notice`, `.notice.warn` | Season, safety and estimate notes |
 | `.estimate` | Small grey text after any estimated number ("about 3 h 20 min") |
 
-Header and footer: copy them from `site/about.html`. The header nav is: Explore, Plan a trip, Off-road, For businesses, About.
+Header and footer: copy them from `site/about.html`. The header nav is: Explore, Plan a trip, Off-road, Guides, For businesses, About. On a phone it wraps onto two rows.
 
 ## Layout patterns
 

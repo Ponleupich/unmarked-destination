@@ -14,6 +14,8 @@ Collected 18 December 2026. This is working material for the owner, not a page o
 
 ### 1.1 Thai border closures and Preah Vihear Temple (most important)
 
+> **Re-checked on 19 December 2026** on gov.uk itself: the UK advice is still 20 km (in force since 2 February 2026), the crossings are still suspended and Preah Vihear Temple is still closed. Details: `docs/research/thai-border-advice-2026-12-19.md`.
+
 - ✅ The UK government says tourist sites in the Thai border area are **closed**, including **Preah Vihear Temple**, Ta Krabey and Ta Muen Thom temples. It advises against all but essential travel within **20 km of the land border with Thailand**, and warns of landmines there. Source: [UK FCDO travel advice, Cambodia](https://www.gov.uk/foreign-travel-advice/cambodia).
 - ⚠️ News reports say all land crossings between Thailand and Cambodia have been **closed since June 2025**, still with no reopening date in early 2026. A ceasefire was agreed in late 2025. Sources: [The Thaiger](https://thethaiger.com/travel/thailand-travel/planning-a-thailand-trip-in-2026-heres-what-the-border-conflict-with-cambodia-means-for-you), [Euronews](https://www.euronews.com/travel/2025/12/09/is-it-safe-to-travel-to-thailand-and-cambodia-as-border-clashes-escalate).
 - Note: travel insurance may not cover you if you travel against your government's advice.
