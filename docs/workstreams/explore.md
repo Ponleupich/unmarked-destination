@@ -121,4 +121,6 @@ You may make small edits to the shared files `site/assets/css/site.css` and `sit
 
 ## Status
 
-- 19 Dec 2026: Brief written by the main chat. Not started.
+- 19 Dec 2026: Brief written by the main chat.
+- 19 December 2026, step 1 done: the home page now uses `assets/css/explore.css` and ES modules in `assets/js/explore/` (`main.js`, `state.js`, `drawn.js`, `gmap.js`, `filters.js`, `list.js`, `card.js`, `home.js`, `util.js`). The old `assets/js/map.js` is removed. `data/geo.js` loads only when the drawn map is needed. The saved categories moved from `kh-cats` to `ud.cats`. Next: step 2, filters.
+  - **For the Planner and Pages chats:** `assets/js/explore/drawn.js` works on its own: `import { loadGeo, createDrawnMap } from '../explore/drawn.js'`. It brings its own styles. See the comment at the top of the file.
