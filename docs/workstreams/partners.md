@@ -121,3 +121,4 @@ Everything paid is labelled. Rankings are never sold. Prices are set by the owne
 ## Status
 
 - 19 Dec 2026: Brief written by the main chat. Not started.
+- 19 Dec 2026, step 1 done: `site/partners.html` rebuilt (why list, offers with "Ask us" instead of prices, how it works, honesty rules, FAQ, application form). The form checks fields in the browser. Until the server part is set up (no Turnstile site key in `config.js`), pressing Send shows a friendly note and an "Email my application" button with the answers written in. Checked with Playwright at 1280 px and 360 px: no console or CSP errors, no sideways scrolling, keyboard focus visible. Next: step 2, the server part (`functions/api/apply.js`, D1, Turnstile, tests).

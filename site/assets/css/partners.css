@@ -1,0 +1,64 @@
+/* For businesses page (site/partners.html) and partner pages (site/local/*.html). Owned by the Partners workstream. */
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn-secondary.on-band{background:transparent;color:#f3f1e4;border-color:rgba(243,241,228,.5)}
+.btn-secondary.on-band:hover{border-color:#f3f1e4}
+
+.partners{padding:8px 20px 72px}
+.partners section{padding-top:40px}
+.partners h2{font-size:28px;line-height:1.15;margin:0 0 16px;font-weight:600}
+.partners section > p,.partners .steps,.partners .rules,.partners .faq,.partners .apply > *{max-width:72ch}
+.partners .grid{margin:0 0 20px;padding:0;list-style:none}
+.partners .card p{color:var(--ink)}
+.partners .card h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.offers .price{font-weight:600;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.offers .price.free{color:var(--green)}
+.steps{counter-reset:step;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:step;position:relative;padding:4px 0 14px 52px;min-height:44px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-weight:600}
+.rules{padding-left:1.2em}
+.rules li{margin:8px 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;padding:8px 0}
+.faq details p{margin:0 0 14px}
+
+/* Application form */
+.apply form{max-width:640px}
+.apply fieldset{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 4px;margin:0 0 20px;background:var(--panel)}
+.apply legend{font-weight:600;font-size:18px;padding:0 6px}
+.apply fieldset.checks{border:0;padding:0;margin:0 0 16px;background:none}
+.apply fieldset.checks legend{font-size:15px;font-weight:500;padding:0;margin-bottom:6px}
+.apply .checks label,.apply label.check{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 0;font-size:15px;font-weight:400;cursor:pointer}
+.apply input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--teal)}
+.apply .field textarea{resize:vertical}
+.apply [aria-invalid=true]{border-color:#b3261e;box-shadow:0 0 0 1px #b3261e}
+.apply .error{margin:0;color:light-dark(#b3261e,#ffb4ab);font-size:14px;font-weight:500}
+.apply .hint{margin:0 0 8px}
+.apply .consent{margin-top:8px}
+.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.turnstile-box{margin:0 0 12px}
+.status{min-height:1.5em;font-weight:500}
+.status.error{color:light-dark(#b3261e,#ffb4ab)}
+.email-option{font-weight:500}
+.fallback h3,.done h3{margin:0 0 8px;font-size:20px}
+.fallback p,.done p{margin:0 0 10px}
+.fallback p:last-child,.done p:last-child{margin-bottom:0}
+button[aria-busy=true]{opacity:.7;cursor:progress}
+
+/* Partner pages (site/local/<id>.html) */
+.local-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+.local-head .badge.partner{color:#fbe3a6;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.local-head .badge.unverified{background:rgba(255,255,255,.14);color:#f3f1e4}
+.local .photos{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin:0 0 24px}
+.local figure{margin:0}
+.local figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-sm);background:var(--soft)}
+.local figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.local .facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0 0 24px}
+.local .facts dt{font-weight:600}
+.local .facts dd{margin:0}
+.local .actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.local .partner-note{margin:0 0 24px}
+.aff-badge{display:inline-flex;align-items:center;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600;line-height:1.6;
+  background:var(--soft);color:var(--mute);margin-left:6px;vertical-align:middle}
+.aff-link{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}
+.aff-note{font-size:13px;color:var(--mute);margin:4px 0 0}
