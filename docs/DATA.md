@@ -36,7 +36,7 @@ What kind of place it is. Each place has exactly one `category`. Colours are the
 { "id": "temple", "name": "Temples & heritage", "color": "#C97A0A" }
 ```
 
-Planned additions (add here first, then use): `viewpoint`, `waterfall`, `island`, `village`.
+Ids: `temple`, `nature`, `beach`, `city`, `food`, `viewpoint`, `waterfall`, `village` (added 19 December 2026). Islands stay under `beach` ("Beaches & islands"). Add a new category here first, then use it.
 
 ## data/styles.json
 
@@ -121,7 +121,7 @@ Cafés, places to stay, rentals, fuel, rest stops and help. These are what the p
 | Field | Type | Meaning |
 |---|---|---|
 | `id`, `name`, `lat`, `lon`, `province`, `verified`, `sources`, `addedOn`, `updatedOn` | | As for places |
-| `type` | string | `cafe`, `restaurant`, `hotel`, `guesthouse`, `rental-motorbike`, `rental-car`, `rental-offroad`, `rental-bicycle`, `fuel`, `rest-stop`, `atm`, `clinic`, `hospital`, `boat-pier`, `bus-station`, `border` |
+| `type` | string | `cafe`, `restaurant`, `hotel`, `guesthouse`, `rental-motorbike`, `rental-car`, `rental-offroad`, `rental-bicycle`, `fuel`, `rest-stop`, `atm`, `clinic`, `hospital`, `boat-pier`, `bus-station`, `border`, `airport` |
 | `styles` | string[] | Optional, e.g. `cafe` + `photo` for a café with a view |
 | `description` | string | 1–2 sentences |
 | `contact` | object, optional | `{ "phone", "whatsapp", "telegram", "website", "facebook" }`, only as the business published or gave it |
@@ -129,6 +129,7 @@ Cafés, places to stay, rentals, fuel, rest stops and help. These are what the p
 | `booking` | object, optional | `{ "provider": "booking" | "agoda" | "getyourguide" | "klook" | "12go", "url": "..." }`. Affiliate links are marked as such on the page |
 | `priceLevel` | 1–4, optional | Only if known |
 | `hours` | string, optional | Only if published by the business |
+| `advisory` | object, optional | As for places. Every `border` checkpoint carries its current status here (for example the Thai land borders, closed since June 2025) |
 
 ## data/trails.json: off-road and walking routes
 

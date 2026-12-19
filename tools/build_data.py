@@ -15,9 +15,14 @@ Private fields are left out of everything it writes: any key that starts with "_
 They still live in data/ and in the git repository, so never put personal data in data/ at all.
 
 It stops with a list of problems if the data breaks a rule in docs/DATA.md, and writes nothing then.
+It also prints warnings that do not stop the build: likely duplicates (two records within 200 m with similar
+names), advisories not re-checked for over a month, places without sources, and provinces with fewer than 3 places
+or no base town.
 Standard library only, so it runs on any computer with Python 3.8+.
 """
-import json, re, sys
+import json, math, re, sys
+from datetime import date
+from difflib import SequenceMatcher
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +37,8 @@ DAY = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 SURFACES = {'paved', 'gravel', 'dirt', 'boat', 'trail'}
 VEHICLES = {'bus', 'car', 'motorbike', 'offroad', 'bicycle', 'boat', 'foot'}
 POI_TYPES = {'cafe', 'restaurant', 'hotel', 'guesthouse', 'rental-motorbike', 'rental-car', 'rental-offroad',
-             'rental-bicycle', 'fuel', 'rest-stop', 'atm', 'clinic', 'hospital', 'boat-pier', 'bus-station', 'border'}
+             'rental-bicycle', 'fuel', 'rest-stop', 'atm', 'clinic', 'hospital', 'boat-pier', 'bus-station', 'border',
+             'airport'}
 PARTNER_TIERS = {'basic', 'featured'}
 BOOKING = {'booking', 'agoda', 'getyourguide', 'klook', '12go'}
 ACTIVITIES = {'dirtbike', '4x4', 'mountain-bike', 'hike'}
@@ -70,10 +76,23 @@ def in_cambodia(lat, lon):
 
 class Checker:
     def __init__(self):
-        self.errs, self.seen = [], set()
+        self.errs, self.warns, self.seen = [], [], set()
 
     def err(self, where, msg):
         self.errs.append(f'{where}: {msg}')
+
+    def warn(self, where, msg):
+        self.warns.append(f'{where}: {msg}')
+
+    def advisory(self, x, where):
+        adv = x.get('advisory')
+        if adv is None:
+            return
+        if not (isinstance(adv, dict) and str(adv.get('text', '')).strip() and str(adv.get('source', '')).startswith('https://')
+                and DAY.match(str(adv.get('checkedOn', '')))):
+            self.err(where, 'advisory needs text, an https source and checkedOn (YYYY-MM-DD)')
+        elif (date.today() - date.fromisoformat(adv['checkedOn'])).days > 31:
+            self.warn(where, f'advisory last checked {adv["checkedOn"]}: re-check it (monthly)')
 
     def common(self, x, where, need_coords=True):
         i = x.get('id')
@@ -138,10 +157,9 @@ def check_places(c, places, cat_ids, style_ids):
             c.err(where, f'province "{p["province"]}" is not one of the 25 names in docs/DATA.md')
         if not isinstance(p.get('visitHours'), (int, float)) or p['visitHours'] <= 0:
             c.err(where, 'visitHours must be a positive number')
-        adv = p.get('advisory')
-        if adv is not None and not (str(adv.get('text', '')).strip() and str(adv.get('source', '')).startswith('https://')
-                                    and DAY.match(str(adv.get('checkedOn', '')))):
-            c.err(where, 'advisory needs text, an https source and checkedOn (YYYY-MM-DD)')
+        c.advisory(p, where)
+        if not p.get('sources'):
+            c.warn(where, 'no sources yet')
         if not isinstance(p.get('popular', False), bool):
             c.err(where, 'popular must be true or false')
         acc = p.get('access', {})
@@ -167,6 +185,7 @@ def check_pois(c, pois, style_ids):
         booking = s.get('booking')
         if booking is not None and (booking.get('provider') not in BOOKING or not str(booking.get('url', '')).startswith('https://')):
             c.err(where, f'booking needs a provider from {sorted(BOOKING)} and an https url')
+        c.advisory(s, where)
         lvl = s.get('priceLevel')
         if lvl is not None and lvl not in (1, 2, 3, 4):
             c.err(where, 'priceLevel must be 1-4')
@@ -195,6 +214,46 @@ def check_trails(c, trails):
             c.err(where, f'track file not found: site/{track} (run tools/build_trails.py)')
 
 
+def km(a, b):
+    """Distance in km between two records with lat/lon (good enough for short distances)."""
+    x = math.radians(b['lon'] - a['lon']) * math.cos(math.radians((a['lat'] + b['lat']) / 2))
+    return 6371 * math.hypot(x, math.radians(b['lat'] - a['lat']))
+
+
+def simple(name):
+    return re.sub(r'[^a-z0-9 ]', '', name.lower().replace('kh', 'k').replace('ph', 'p'))
+
+
+def check_duplicates(c, records):
+    """Warn when two records are within 200 m and have similar names."""
+    pts = [r for r in records if in_cambodia(r.get('lat'), r.get('lon'))]
+    for i, a in enumerate(pts):
+        for b in pts[i + 1:]:
+            if abs(a['lat'] - b['lat']) > 0.003 or km(a, b) > 0.2:
+                continue
+            na, nb = simple(a['name']), simple(b['name'])
+            if na in nb or nb in na or SequenceMatcher(None, na, nb).ratio() > 0.6:
+                c.warn(f"{a['id']} / {b['id']}", f'within {km(a, b) * 1000:.0f} m with similar names: duplicate?')
+
+
+def coverage(places):
+    """Places per province, and provinces still under 3 places or without a base town."""
+    count, base = {p: 0 for p in sorted(PROVINCES)}, set()
+    for p in places:
+        if p.get('province') in count:
+            count[p['province']] += 1
+            if 'base-town' in p.get('tags', []):
+                base.add(p['province'])
+    low = [f'{p} ({n})' for p, n in count.items() if n < 3]
+    nobase = [p for p in count if p not in base]
+    lines = []
+    if low:
+        lines.append('provinces with fewer than 3 places: ' + ', '.join(low))
+    if nobase:
+        lines.append('provinces without a base-town: ' + ', '.join(nobase))
+    return lines
+
+
 def write(name, text):
     (OUT / name).write_text(text, encoding='utf-8')
 
@@ -208,6 +267,7 @@ def main():
     check_places(c, places, cat_ids, style_ids)
     check_pois(c, pois, style_ids)
     check_trails(c, trails)
+    check_duplicates(c, places + pois)
     if c.errs:
         print(f'{len(c.errs)} data problem(s), nothing written:\n  ' + '\n  '.join(c.errs))
         sys.exit(1)
@@ -238,6 +298,9 @@ def main():
 
     more = f" Also copied: {', '.join(extra)}." if extra else ''
     print(f'OK: {len(places)} places, {len(pois)} services, {len(trails)} trails. Wrote site/data/.{more}')
+    notes = c.warns + coverage(places)
+    if notes:
+        print(f'{len(notes)} warning(s), not blocking:\n  ' + '\n  '.join(notes))
 
 
 if __name__ == '__main__':

@@ -23,5 +23,20 @@
   "id": "food",
   "name": "Markets & food",
   "color": "#B5402A"
+ },
+ {
+  "id": "viewpoint",
+  "name": "Viewpoints",
+  "color": "#7B4FB0"
+ },
+ {
+  "id": "waterfall",
+  "name": "Waterfalls",
+  "color": "#2D5FB8"
+ },
+ {
+  "id": "village",
+  "name": "Villages & river life",
+  "color": "#5C6470"
  }
 ]
