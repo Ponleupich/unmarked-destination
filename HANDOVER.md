@@ -152,6 +152,7 @@ unmarked-destination/
    - Cloudflare Web Analytics (Pages project → Metrics → enable)
    - Email Routing for `hello@unmarkeddestination.com`
    - Google Search Console with `https://unmarkeddestination.com/sitemap.xml`
+7. **When you are ready for partners and booking links:** follow `docs/PARTNERS.md`. It covers switching on the business application form (Cloudflare D1 and Turnstile, about 30 minutes), adding partner businesses, and joining affiliate programmes.
 
 ## 8. Moving to another AI or computer
 
