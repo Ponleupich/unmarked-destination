@@ -28,7 +28,7 @@ function loadTurnstile() {
   s.async = true;
   s.addEventListener('load', () => {
     try {
-      widgetId = window.turnstile.render('#turnstile', {
+      widgetId = window.turnstile.render('#turnstile-widget', {
         sitekey: siteKey, action: 'apply', theme: 'auto', size: 'flexible',
         'error-callback': () => { turnstileFailed = true; return true; },
       });

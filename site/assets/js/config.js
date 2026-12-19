@@ -5,5 +5,8 @@
 window.CONFIG = {
   googleMapsApiKey: 'AIzaSyCi9vvJCmkBit8cfMOhFYwittjqNnuq6vI',
   // A Map ID from the Google Cloud console. DEMO_MAP_ID works for testing.
-  googleMapId: 'DEMO_MAP_ID'
+  googleMapId: 'DEMO_MAP_ID',
+  // Cloudflare Turnstile SITE key for the business application form (public, like the Maps key).
+  // Leave it empty until the form is set up (docs/PARTNERS.md). The SECRET key never goes here.
+  turnstileSiteKey: ''
 };
