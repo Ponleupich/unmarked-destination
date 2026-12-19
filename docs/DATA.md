@@ -162,3 +162,19 @@ The planner stores a trip in the page URL hash and in `localStorage` as:
 ```
 
 `stops` is one list of ids per day. The format version `v` must be bumped, with a converter, if the shape changes.
+
+Optional fields (same version 1; a reader ignores fields it does not know):
+
+| Field | Meaning |
+|---|---|
+| `end` | Finish id, when it is not the start |
+| `date` | First day, `YYYY-MM-DD` (for season checks) |
+| `must`, `avoid` | Places the traveller must see, or wants left out (id lists) |
+| `maxDrive` | The traveller's longest time on the road in a day, in hours |
+| `nights` | One id per day for where that night is spent (`null` on the last day, or when the planner should choose) |
+
+`mode` is one of `bus` (public bus + tuk-tuk), `driver` (car or van with driver), `car` (self-drive), `motorbike`, `offroad`, `bicycle`. `pace` is `relaxed`, `normal` or `packed`.
+
+### data/trips.json: ready-made trips
+
+One trip per line: format v1 above plus `id`, `title`, `summary` and `province`. The planner chat owns this file; a test in `tests/planner/` checks that every trip fits its days.

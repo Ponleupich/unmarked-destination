@@ -168,4 +168,9 @@ Keep `docs/DATA.md` in step with any field or type you add. It is a shared file,
   - **Owner, to speed this up:** start the next Data session on the cloud environment **"unmarked-destination"** (created today; it allows Wikidata, Wikipedia, Wikimedia Commons and gov.uk). On that environment Claude can read coordinates and photo licences directly instead of through search summaries.
   - **For the Planner chat:** `access`, `bestMonths`, `visitHours` and `base-town` are now filled for most places. Places with an `advisory` near the Thai border are tagged `border-area`.
   - **For the Pages chat:** `sunrise` is tagged where a source supports it (Angkor Wat); no `lotus` place is sourced yet. Sunset spots are tagged `sunset`. Tbong Khmum still has no places (next session).
+- 19 December 2026, **request from the Planner chat** (no rush, in this order):
+  1. **Boat piers** as services (`type: "boat-pier"`): Sihanoukville to the Koh Rong islands, Kep to Koh Tonsay, Koh Kong to Koh Kong Krao, Chong Kneas for the Tonle Sap. The planner sends island trips through the nearest pier; until then it uses the nearest town, which is less accurate.
+  2. **Base towns on the main roads**, so long days by motorbike or bicycle can end in a real town instead of "a town on the way": Takeo town, Kampong Speu town, Kampong Thom is done, and anything on National Roads 4, 5 and 6 between the big towns.
+  3. **`photoSpots`** with `bestTime` wherever a source supports it: the planner shows them as optional photo stops along the route.
+  4. `access.vehicles` for the remaining places with an empty list (the planner shows "Access not yet checked" on them).
 

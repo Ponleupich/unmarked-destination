@@ -134,3 +134,22 @@ Build the main feature from `docs/PLAN.md` section 4.2: a trip planner that turn
 ## Status
 
 - 19 Dec 2026: Brief written by the main chat. Not started.
+- 19 December 2026, session 1: **steps 1, 2, 3, 4, 5 and 7 done. Step 6 (exact roads) not started.**
+  - **Engine** (`site/assets/js/planner/`, no DOM): `geo.js` (distances, road factors, speeds, modes), `score.js`, `route.js` (cheapest insertion + 2-opt), `days.js` (day timelines and splitting), `stops.js` (rest breaks, lunch, stays), `points.js` (photo spots within 3 km), `trip.js` (format v1, share links, `ud.trip`, `ud.mustSee`), `export.js` (Google Maps links, GPX), `plan.js` (ties it together).
+  - **Tests:** `node --test tests/planner/` runs 28 tests, all passing: distance maths, 2-opt never longer, no day over its limit or after 17:30 for every mode and pace, break intervals per vehicle, share round trip, must-see kept or flagged, advisories never added, bus day trips near the base town, and every ready-made trip fits its days.
+  - **Page** (`plan.html`, `assets/css/planner.css`, `page.js`, `mapview.js`): 4-step form, day cards with a timeline (depart, drive, rest, visit, lunch, photo stop, night), day totals marked as estimates, warnings (season, long days, off-road, must-sees that do not fit, travel advisories with their source), a map with one colour per day (Google Maps, or the drawn map), move and remove buttons, More relaxed / Fit more in, share link, GPX, print, and "Open in Google Maps" per day (at most 3 waypoints per link, so phones work). Checked with Playwright at 1280 px and 360 px: no console errors, no CSP errors, no sideways scrolling; "Add to trip" from the map, a share link in a fresh browser and the keyboard all work.
+  - **Ready-made trips** in `data/trips.json`: Kampot, Kep and the islands (4 days); Angkor, Kulen and Koh Ker (5); Sihanoukville and Koh Rong (3, bus); Battambang and the northwest by scooter (4). The family and green-season trips wait for data: no places carry the `family` style yet, and few have `bestMonths`. The Mondulkiri off-road trip waits for real trails.
+  - **Choices worth knowing** (all in the code, easy to change):
+    - Bus days may be up to 1.6 times the pace's driving limit, because the traveller is not driving. Motorbike, off-road and bicycle days are 0.8 times the limit ("shorter days").
+    - Bus mode day trips by tuk-tuk reach about 30 km (straight line) from the base town, not 25, so classics like Banteay Srei from Siem Reap stay possible.
+    - A rest break is skipped when the next stop is less than 15 minutes away.
+    - Towns of 24 hours or more (`visitHours`) get a 3-hour first look; spare days become free days in the town with the most suggested days.
+    - When no base town is in reach on a long ride, the night is "a town on the way (not in our guide yet)" with a warning.
+    - `docs/DATA.md` now lists the optional trip fields (`end`, `date`, `must`, `avoid`, `maxDrive`, `nights`) and the `trips.json` format.
+  - **Next:**
+    1. Step 6, exact roads. This machine cannot open developers.google.com, so the current Google routing API could not be checked; it was left out rather than guessed. A session on a network that allows developers.google.com can add it. The owner will then need to enable that API (probably the Routes API) on the key and add it to the key's allowed APIs; exact steps will be written here then.
+    2. Optional static pages `site/trips/<id>.html` (then ask the Pages chat for the sitemap).
+    3. Family and green-season trips once the data has `family` styles and `bestMonths`.
+  - **Owner:** nothing to do now. Try it: open the site, click "Plan a trip", change the days, the way you travel or the styles, and watch the plan change. Click "Use this trip" on a ready-made trip.
+  - **Data chat:** requests are in its Status (boat piers, base towns on the main roads, photo spots, remaining `access`).
+  - **Explore chat:** "Add to trip" already works with the planner (it reads and then clears `ud.mustSee`).
