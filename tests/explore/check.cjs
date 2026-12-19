@@ -1,0 +1,99 @@
+// Browser checks for the Explore map (site/index.html). Run the local server first:
+//   python3 tools/serve.py &        then:   node tests/explore/check.cjs [http://localhost:8000]
+// It checks both map modes: "google" (the key in config.js) and "drawn" (an empty key, served in place of
+// config.js). Claude's cloud machine cannot reach maps.gstatic.com, so there the Google map loads only partly;
+// those network errors are listed but not counted as failures.
+// Uses Playwright, which is installed where Claude runs. The website never depends on it.
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const BASE = (process.argv[2] || 'http://localhost:8000').replace(/\/$/, '');
+const ROOT = path.resolve(__dirname, '../..');
+const PLACES = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/places.json'), 'utf8'));
+const CATS = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/categories.json'), 'utf8'));
+const FAKE_POIS = process.env.FAKE_POIS ? JSON.parse(fs.readFileSync(process.env.FAKE_POIS, 'utf8')) : null;
+
+let failures = 0;
+const ok = (cond, msg) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg); if (!cond) failures++; };
+const IGNORE = /ERR_TUNNEL_CONNECTION_FAILED|maps\.gstatic\.com|ERR_PROXY|net::ERR_FAILED/;
+
+async function openPage(browser, { mode, viewport, hash = '', init } = {}) {
+  const ctx = await browser.newContext({ viewport, ...(viewport.width < 500 ? { hasTouch: true, isMobile: true } : {}) });
+  const page = await ctx.newPage();
+  const errors = [], ignored = [];
+  page.on('console', m => {
+    if (m.type() !== 'error') return;
+    (IGNORE.test(m.text()) || IGNORE.test(m.location()?.url || '') ? ignored : errors).push(m.text());
+  });
+  page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+  await page.addInitScript(() => {
+    document.addEventListener('securitypolicyviolation', e => console.error('CSP violation: ' + e.violatedDirective + ' ' + e.blockedURI));
+  });
+  if (init) await page.addInitScript(init);
+  if (mode === 'drawn') {
+    await page.route('**/assets/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "window.CONFIG = { googleMapsApiKey: '', googleMapId: 'DEMO_MAP_ID' };" }));
+  }
+  if (FAKE_POIS) {
+    await page.route('**/data/pois.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.POIS = ' + JSON.stringify(FAKE_POIS) + ';' }));
+  }
+  const bytes = { own: 0, geo: 0 };
+  page.on('response', async r => {
+    const u = r.url();
+    if (!u.startsWith(BASE)) return;
+    try { const b = await r.body(); if (u.includes('/data/geo.js')) bytes.geo += b.length; else bytes.own += b.length; } catch { /* redirects */ }
+  });
+  await page.goto(BASE + '/' + hash);
+  await page.waitForSelector(mode === 'drawn' ? '.udmap .pin' : '.gmap', { timeout: 20000 });
+  await page.waitForTimeout(mode === 'drawn' ? 300 : 3000);
+  return { page, ctx, errors, ignored, bytes };
+}
+
+const count = page => page.$eval('#count b', b => Number(b.textContent));
+const visibleIds = (page, mode) => mode === 'drawn'
+  ? page.$$eval('.udmap .pin:not(.off)', els => els.map(e => e.dataset.id))
+  : page.$$eval('#list button[data-id]', els => els.map(e => e.dataset.id));
+
+async function run(mode) {
+  console.log(`\n== ${mode} mode, desktop`);
+  const browser = await chromium.launch();
+  const { page, ctx, errors, ignored, bytes } = await openPage(browser, { mode, viewport: { width: 1280, height: 860 }, hash: '#angkor-wat' });
+
+  ok(await count(page) === PLACES.length, `every place listed (${PLACES.length})`);
+  if (mode === 'drawn') ok((await page.$$('.udmap .pin')).length === PLACES.length, 'every place has a pin');
+  else ok((await page.$$('gmp-advanced-marker')).length >= 1, 'Google markers created');
+  ok(await page.isVisible('#place, #card.show') , 'card open from #angkor-wat');
+
+  // Filters
+  const fp = { cats: (ps, v) => ps.filter(p => p.category === v), gem: ps => ps.filter(p => !p.popular), prov: (ps, v) => ps.filter(p => p.province === v) };
+  const cat = CATS[0].id;
+  await page.click(`#filters [data-f=cats][data-v="${cat}"]`);
+  ok(await count(page) === fp.cats(PLACES, cat).length, `category ${cat}: ${fp.cats(PLACES, cat).length}`);
+  await page.click('#filters [data-f=pop][data-v=gem]');
+  ok(await count(page) === fp.gem(fp.cats(PLACES, cat)).length, `+ hidden gems: ${fp.gem(fp.cats(PLACES, cat)).length}`);
+  ok(new Set(await visibleIds(page, mode)).size === await count(page), 'map pins match the count');
+  await page.click('#clear');
+  ok(await count(page) === PLACES.length, 'Clear filters shows every place');
+  await page.click('#filters .more');
+  await page.click('#filters [data-f=prov][data-v=Kampot]');
+  ok(await count(page) === fp.prov(PLACES, 'Kampot').length, `province Kampot: ${fp.prov(PLACES, 'Kampot').length}`);
+  await page.selectOption('#provsel', 'Kep');
+  ok(await count(page) === fp.prov(PLACES, 'Kep').length, `province select Kep: ${fp.prov(PLACES, 'Kep').length}`);
+  await page.click('#filters [data-f=by][data-v=bus]');
+  const unknown = fp.prov(PLACES, 'Kep').filter(p => !(p.access?.vehicles || []).length).length;
+  ok(await page.locator('#list .badge.unverified').count() === unknown, `"Access not yet checked" on ${unknown} places`);
+  await page.click('#clear');
+
+  ok(errors.length === 0, 'no console errors or CSP violations' + (errors.length ? ':\n      ' + errors.join('\n      ') : ''));
+  if (ignored.length) console.log(`  note ${ignored.length} network errors from hosts this machine cannot reach (expected here)`);
+  if (mode === 'drawn') console.log(`  info own files ${(bytes.own / 1024).toFixed(0)} KB, geo.js ${(bytes.geo / 1024).toFixed(0)} KB`);
+  await page.screenshot({ path: path.join(process.env.SHOTS || '/tmp', `explore-${mode}-desktop.png`) });
+  await ctx.close();
+  await browser.close();
+}
+
+(async () => {
+  for (const mode of (process.env.MODES || 'drawn,google').split(',')) await run(mode);
+  console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');
+  process.exit(failures ? 1 : 0);
+})();

@@ -1,7 +1,7 @@
 // Explore page (index.html): starts the map, filters, list and place card.
 // Data comes from data/places.js and data/pois.js (window.CATS, STYLES, PLACES, POIS), loaded before this module.
 import { $ } from './util.js';
-import { createState, tidyCats, matches } from './state.js';
+import { createState, tidyCats, matches, clearFilters, saveCats } from './state.js';
 import { loadGeo, createDrawnMap } from './drawn.js';
 import { loadGoogle, createGoogleMap } from './gmap.js';
 import { initFilters } from './filters.js';
@@ -9,7 +9,7 @@ import { initList } from './list.js';
 import { initCard } from './card.js';
 import { renderRoute, renderRain } from './home.js';
 
-const CATS = window.CATS || [], PLACES = window.PLACES || [];
+const CATS = window.CATS || [], STYLES = window.STYLES || [], PLACES = window.PLACES || [];
 const catOf = Object.fromEntries(CATS.map(c => [c.id, c]));
 const byId = new Map(PLACES.map(p => [p.id, p]));
 const state = createState();
@@ -62,17 +62,21 @@ async function useGoogle(key) {
 }
 
 // ---- filters, list and card
-const list = initList({ catOf, onPick: id => { select(id, true); if (innerWidth <= 900) mapBox.scrollIntoView({ block: 'start', behavior: 'smooth' }); } });
-const filters = initFilters({ state, CATS, PLACES, onChange: render });
+const list = initList({ catOf, onPick: id => { select(id, true); if (innerWidth <= 900) mapBox.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, onClear: clearAll });
+const filters = initFilters({ state, CATS, STYLES, PLACES, onChange: render });
 const card = initCard({ catOf, onClose: closeCard, onPrev: () => shift(-1), onNext: () => shift(1) });
 
 function render() {
   state.q = qEl.value.trim();
   visible = PLACES.filter(p => matches(p, state));
-  $('#n').textContent = visible.length;
-  list.render(visible, current, qEl.value);
+  const n = visible.length;
+  $('#count').innerHTML = `<b>${n}</b> ${n === 1 ? 'place' : 'places'}` + (n < PLACES.length ? ` of ${PLACES.length}` : '');
+  filters.setCount(n);
+  filters.sync();
+  list.render(visible, current, state);
   mapApi?.setVisible(new Set(visible.map(p => p.id)));
 }
+function clearAll() { clearFilters(state); saveCats(state); qEl.value = ''; render(); }
 qEl.addEventListener('input', render);
 
 function select(id, fly) {
@@ -106,7 +110,6 @@ window.addEventListener('hashchange', fromHash);
 
 renderRoute($('#steps'), new Set(byId.keys()));
 renderRain($('#bars'));
-filters.render();
 render();
 fromHash();
 
