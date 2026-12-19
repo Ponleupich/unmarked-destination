@@ -19,6 +19,8 @@ Any other `data/*.json` file, such as the planner's `trips.json`, is copied to `
 
 ## Rules for every record
 
+- Keep one record per line in `data/*.json` (as now), so every change shows as one line in the history.
+
 - `id`: kebab-case, unique across places, services and trails, and never renamed (links and saved trips point to it).
 - `lat`, `lon`: decimal degrees inside Cambodia. Use 4–5 decimals for a real location.
 - `verified`: `false` until a person has checked the location and facts on the ground or against an official source. The site shows unverified records with a small "Not yet verified" note.
@@ -67,6 +69,7 @@ Things worth travelling to. One object per place:
 | `photoSpots` | PhotoSpot[] | Recommended places to stand for a photo |
 | `tags` | string[] | Free words for search: `sunrise`, `swimming`, `unesco`. Special tag: `base-town` marks a town with places to stay, where the planner can end a day |
 | `fee` | string, optional | Only from an official source, with the date checked in `sources` |
+| `advisory` | object, optional | `{ "text", "source", "checkedOn" }`: a current closure or safety warning from official travel advice (for example the UK FCDO). The map shows it as a warning; the planner never adds the place by itself and warns if it is a must-see. Re-check it at least monthly and remove it when lifted |
 | `verified` | boolean | See rules |
 | `addedOn`, `updatedOn` | `YYYY-MM-DD` | `addedOn` drives the "New" filter (last 60 days) |
 | `sources` | string[] | See rules |

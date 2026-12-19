@@ -63,7 +63,7 @@ Build the off-road section from `docs/PLAN.md` section 4.3:
    - A good empty state: "First real trails are being recorded. Ride with a partner guide, or send us your GPX", linking to contact and partners.
    - A short guide to the riding seasons.
    - How off-road mode works in the trip planner.
-5. **Safety content, checked.** Research each point with web search and cite official or expert sources at the bottom of the page, with the date checked. Examples: the Cambodian Mine Action Centre (CMAC), HALO Trust, MAG, official emergency numbers. Cover:
+5. **Safety content, checked.** Start from `docs/research/content-research-2026-12-18.md`, Part 1.1. The UK government advises against all but essential travel within 20 km of the Thai border, which has landmine risk and closed crossings. Trails in that zone must not be published while that advice stands. Research each point with web search and cite official or expert sources at the bottom of the page, with the date checked. Examples: the Cambodian Mine Action Centre (CMAC), HALO Trust, MAG, official emergency numbers. Cover:
    - landmines and UXO: where the risk remains, stay on used tracks, never touch unknown objects, follow signs and local advice
    - ride with a local guide in remote and border areas
    - tell someone your route

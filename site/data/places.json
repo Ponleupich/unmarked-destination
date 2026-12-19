@@ -206,8 +206,15 @@
   "tags": [],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://www.gov.uk/foreign-travel-advice/cambodia"
+  ],
+  "advisory": {
+   "text": "Closed to visitors: the UK government advises against all but essential travel within 20 km of the Thai border. Check current travel advice before you plan a visit.",
+   "source": "https://www.gov.uk/foreign-travel-advice/cambodia",
+   "checkedOn": "2026-12-18"
+  }
  },
  {
   "id": "sambor-prei-kuk",
@@ -1176,7 +1183,7 @@
   ],
   "visit": "2 days",
   "visitHours": 48,
-  "description": "Colonial shophouses, an art scene born from the Phare Ponleu Selpak school and a famous bamboo train ride.",
+  "description": "Colonial shophouses, an art scene born from the Phare Ponleu Selpak school, and a bamboo train ride, now on a short track near Phnom Banan.",
   "bestMonths": [],
   "seasonNote": "",
   "access": {
@@ -1190,8 +1197,11 @@
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://phnompenhpost.com/national/bamboo-train-back-tracks-battambang",
+   "https://12go.asia/en/post/4134/battambang-bamboo-train-service-gets-a-new-lease-of-life"
+  ]
  },
  {
   "id": "kampot",
@@ -1238,7 +1248,7 @@
   ],
   "visit": "1 day",
   "visitHours": 24,
-  "description": "A Mekong town known for the bamboo bridge to Koh Paen island, rebuilt by hand each dry season, and the temple of Wat Nokor.",
+  "description": "A quiet Mekong town with French-era shophouses and the temple of Wat Nokor. A bridge leads to Koh Paen, a rural island where the famous bamboo bridge was once rebuilt by hand every dry season.",
   "bestMonths": [],
   "seasonNote": "",
   "access": {
@@ -1252,8 +1262,10 @@
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-15",
-  "sources": []
+  "updatedOn": "2026-12-19",
+  "sources": [
+   "https://phnompenhpost.com/post-depth-post-life-arts-culture/end-road-kampong-chams-iconic-bamboo-bridge"
+  ]
  },
  {
   "id": "kampong-chhnang",

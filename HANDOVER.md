@@ -42,6 +42,13 @@ Passwords and 2FA recovery codes belong in your password manager, not here.
   - `tools/` holds the helper scripts.
   - `docs/` holds the plan.
 - Security headers, a local test server, and a data checker.
+- **Research from 18 December** (by two other chats) is now in `docs/research/`.
+  - Urgent fixes applied on 19 December:
+    - Preah Vihear Temple shows a travel warning (closed; UK advice against travel within 20 km of the Thai border).
+    - The visa box notes that the Thai land borders are closed.
+    - The Angkor pass and Tonle Sap wording.
+    - Updated Battambang and Kampong Cham texts.
+  - Items marked ⚠️ there still need checking on the official `.gov.kh` sites in a normal browser. Claude's machine cannot open them.
 
 **Being built now (one chat each, see `docs/workstreams/`):**
 
@@ -114,6 +121,7 @@ unmarked-destination/
 │   ├── DATA.md               how the data is written
 │   ├── DESIGN.md             colours, fonts, components
 │   ├── DECISIONS.md          why things are the way they are
+│   ├── research/             research notes and a copy of all site text (18 Dec 2026)
 │   └── workstreams/          one brief per workstream chat
 ├── AGENTS.md                 rules for any AI or developer
 ├── CLAUDE.md                 extra notes for Claude

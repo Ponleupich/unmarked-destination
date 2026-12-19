@@ -121,6 +121,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .card .meta i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .card h2{font-size:28px;margin:6px 0 8px}
 .card p{margin:0 0 12px}
+.card .warn{background:#fdf0e6;border-left:4px solid #b5402a;border-radius:6px;padding:8px 10px;font-size:15px;color:#5a1d10}
 .card .facts{display:flex;gap:18px;font-size:14px;color:var(--mute);flex-wrap:wrap}
 .card .facts b{display:block;color:var(--ink);font-weight:500;font-size:15px}
 .card .x{position:absolute;right:8px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:24px;line-height:1;color:var(--mute)}
@@ -239,6 +240,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="meta"><i></i><span id="cMeta"></span></div>
         <h2 id="cName"></h2>
         <p id="cDesc"></p>
+        <p id="cWarn" class="warn" role="note" hidden></p>
         <div class="facts">
           <div>Province<b id="cProv"></b></div>
           <div>Time to allow<b id="cTime"></b></div>
@@ -265,7 +267,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div>
       <h2>November to February is the easy season</h2>
-      <p class="lede">Cambodia has two seasons set by the monsoon. Rain is heaviest in September and October, when the Tonle Sap lake swells to around five times its dry-season size.</p>
+      <p class="lede">Cambodia has two seasons set by the monsoon. Rain is heaviest in September and October, when the Tonle Sap lake swells to several times its dry-season size.</p>
       <div class="seasons">
         <div><h3>Cool and dry, Nov–Feb</h3><p>Clear skies and the busiest months at Angkor. Book island rooms early for Christmas and New Year.</p></div>
         <div><h3>Hot, Mar–May</h3><p>Days often pass 35°C. Khmer New Year falls in mid-April and many businesses close for three days.</p></div>
@@ -285,8 +287,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Before you go</h2>
     <p class="lede">The practical details. Prices and rules change, so check official sources close to your trip.</p>
     <div class="grid">
-      <div><h3>Visa</h3><span class="big">e-visa</span><p>Most nationalities apply online at evisa.gov.kh for a 30-day tourist visa, or buy one on arrival at the main airports and land borders.</p></div>
-      <div><h3>Angkor pass</h3><span class="big">1, 3 or 7 days</span><p>Buy at the official ticket centre in Siem Reap or online. The 3-day pass is valid on any three days within ten days.</p></div>
+      <div><h3>Visa</h3><span class="big">e-visa</span><p>Most nationalities apply online at evisa.gov.kh for a 30-day tourist visa, or buy one on arrival at the international airports and open land borders. The land borders with Thailand have been closed since June 2025.</p></div>
+      <div><h3>Angkor pass</h3><span class="big">1, 3 or 7 days</span><p>Buy at the official ticket centre in Siem Reap or online at the official site, which also says how long each pass is valid.</p></div>
       <div><h3>Money</h3><span class="big">Riel and US$</span><p>US dollars are used everywhere for larger amounts; change under one dollar comes back in Cambodian riel. ATMs are common in towns.</p></div>
       <div><h3>Getting around</h3><span class="big">Tuk-tuk</span><p>Ride-hailing apps work in Phnom Penh, Siem Reap and Sihanoukville. Long distances are covered by bus, minivan or the coastal train.</p></div>
       <div><h3>Temple dress</h3><span class="big">Shoulders and knees</span><p>Cover both at Angkor and active pagodas. Remove shoes and hats before entering a shrine, and never touch a monk.</p></div>

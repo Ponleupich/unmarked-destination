@@ -203,6 +203,9 @@ function select(id, fly) {
   document.getElementById('cMeta').textContent = c.name + (p.gem ? ', hidden gem' : '');
   document.getElementById('cName').textContent = p.name;
   document.getElementById('cDesc').textContent = p.desc;
+  const warn = document.getElementById('cWarn');
+  warn.hidden = !p.advisory;
+  warn.textContent = p.advisory ? 'Travel warning: ' + p.advisory.text + ' (checked ' + new Date(p.advisory.checkedOn + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + ')' : '';
   document.getElementById('cProv').textContent = p.prov;
   document.getElementById('cTime').textContent = p.time;
   document.getElementById('cLink').href = 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon;

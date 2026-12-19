@@ -58,6 +58,9 @@ Build the main feature from `docs/PLAN.md` section 4.2: a trip planner that turn
      - **Off-road:** may use trails from `TRAILS` as stops, timed by distance and surface, once trails exist.
      - **Bicycle:** short days.
    - **Unknown access:** if `access.vehicles` is empty, allow road vehicles and show "Access not yet checked".
+   - **Travel warnings:**
+     - Never add a place with an `advisory` (closures, border areas) by yourself. If the traveller picks it as a must-see, show the warning and its source.
+     - Never route across the Thai land border while those crossings are closed (see `docs/research/content-research-2026-12-18.md`).
 2. **The page (`plan.html`).** A short 4-step form with good defaults:
    1. start and finish
    2. days (1–14, default 4) and start date

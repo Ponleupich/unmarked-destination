@@ -13,7 +13,12 @@ Everything must come from sources you can cite. Nothing is invented.
 
 ## Read first
 
-`AGENTS.md`, `HANDOVER.md`, `SECURITY.md`, `docs/PLAN.md` (section 8), and **`docs/DATA.md` closely**. It defines every field, the 25 province names, the photo rules and the "empty means unknown" rule.
+`AGENTS.md`, `HANDOVER.md`, `SECURITY.md`, `docs/PLAN.md` (section 8), and **`docs/DATA.md` closely**. It defines every field, the 25 province names, the photo rules, the "empty means unknown" rule and the `advisory` field.
+
+Then read `docs/research/content-research-2026-12-18.md`, research from 18 December 2026 that another chat did:
+- **Done on 19 Dec:** from Part 1, Preah Vihear now has an `advisory`, and the Battambang and Kampong Cham descriptions were updated.
+- **Still to do:** check how far Banteay Chhmar, Peam Krasop, Koh Kong Krao and Tatai are from the Thai border, and add an `advisory` where official advice covers them.
+- The land borders with Thailand have been closed since June 2025. Any border checkpoint you add must show its current status as an `advisory`.
 
 ## What exists today
 
@@ -95,6 +100,7 @@ Keep `docs/DATA.md` in step with any field or type you add. It is a shared file,
 - `python3 tools/build_data.py` passes.
 - At least 100 places, all 25 provinces with at least 3, Preah Sihanouk at least 12, and at least one `base-town` per province where one exists.
 - Every place has at least one source, checked coordinates, and `verified: false` unless the owner said otherwise.
+- Every `advisory` has a source and a `checkedOn` date less than a month old.
 - No duplicates. No changed ids.
 - The home map still shows every place. Check under `tools/serve.py` that the pin count equals the number of places, with no console errors.
 - `docs/SOURCES.md` and `docs/PHOTOS.md` are written.

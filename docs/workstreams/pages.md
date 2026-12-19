@@ -10,6 +10,11 @@ Give every place and province its own page, write the practical travel guides an
 
 `AGENTS.md`, `HANDOVER.md`, `SECURITY.md`, `docs/PLAN.md` (sections 4.4, 5 and 7), `docs/DATA.md`, `docs/DESIGN.md`.
 
+Then the research in `docs/research/`:
+- `docs/research/content-research-2026-12-18.md` has ready drafts for the **visa** and **Angkor pass** guides (Parts 2 and 3). It marks every unchecked fact ⚠️ and lists what to research next (Part 4).
+- `docs/research/website-text-2026-12-18.md` is a copy of all the site's text, useful for a consistent voice.
+- The official `.gov.kh` sites could not be opened from Claude's machine. Keep ⚠️ facts out of the pages, or ask the owner to check them in a normal browser and tell you.
+
 ## What exists today
 
 - Info pages in `site/`: about, contact, privacy, terms and 404. They show the shared header and footer.

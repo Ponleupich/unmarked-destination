@@ -82,7 +82,7 @@ You may make small edits to the shared files `site/assets/css/site.css` and `sit
    - **Desktop:** list on the left (380–420 px), map on the right.
    - **Phone:** full-screen map with a bottom sheet that snaps to peek, half and full. Drag it, or use its buttons with the keyboard.
    - The current long home page (route, seasons, tips) can move below the map on desktop, or into short sections. Keep the content, but see the next step.
-8. **Facts on the home page.**
+8. **Facts on the home page.** On 19 December the main chat already applied `docs/research/content-research-2026-12-18.md`, Part 1: the Tonle Sap wording, the visa box (Thai land borders closed) and the Angkor pass wording. The place card also shows a place's `advisory` as a "Travel warning" (`#cWarn`). Keep that warning, make it prominent, and add a small warning mark on pins and list items for places with an advisory.
    - The `RAIN` numbers and the tips need a source (for example official climate normals for Phnom Penh).
    - Use the Pages chat's season page as the source once it exists. Otherwise remove the numbers, or label them "approximate" with a source link.
    - Every id in `ROUTE` must exist in `PLACES`.

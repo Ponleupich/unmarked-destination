@@ -27,7 +27,7 @@ site/            THE WEBSITE. Only this folder is published (Cloudflare Pages ou
   _headers       security headers for Cloudflare (never served as a page)
 data/            source data, edited by people: places, pois (services), trails, categories, styles
 tools/           Python helpers, standard library only: build_data.py, serve.py
-docs/            plan, data guide, design rules, decision log, workstream briefs
+docs/            plan, data guide, design rules, decision log, research notes, workstream briefs
 functions/       (later) Cloudflare Pages Functions for forms. Lives at the repo root, not in site/
 ```
 

@@ -138,6 +138,10 @@ def check_places(c, places, cat_ids, style_ids):
             c.err(where, f'province "{p["province"]}" is not one of the 25 names in docs/DATA.md')
         if not isinstance(p.get('visitHours'), (int, float)) or p['visitHours'] <= 0:
             c.err(where, 'visitHours must be a positive number')
+        adv = p.get('advisory')
+        if adv is not None and not (str(adv.get('text', '')).strip() and str(adv.get('source', '')).startswith('https://')
+                                    and DAY.match(str(adv.get('checkedOn', '')))):
+            c.err(where, 'advisory needs text, an https source and checkedOn (YYYY-MM-DD)')
         if not isinstance(p.get('popular', False), bool):
             c.err(where, 'popular must be true or false')
         acc = p.get('access', {})
