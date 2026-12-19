@@ -10,6 +10,7 @@ import { initPanel, NEARBY_KM } from './panel.js';
 import { renderRoute, renderRain } from './home.js';
 import { initSearch } from './search.js';
 import { typeLabel, typeIcon } from './icons.js';
+import { initSheet } from './sheet.js';
 
 const CATS = window.CATS || [], STYLES = window.STYLES || [], PLACES = window.PLACES || [], POIS = window.POIS || [];
 const catOf = Object.fromEntries(CATS.map(c => [c.id, c]));
@@ -33,7 +34,13 @@ function addToTrip(id) {
 // ---- map: Google when the key works, otherwise the drawn map
 const pinItems = () => PLACES.map(p => ({ id: p.id, name: p.name, lat: p.lat, lon: p.lon, color: catOf[p.category]?.color || '#666', mark: null }));
 const mapEvents = { onSelect: id => select(id, { fly: true }), onSelectService: id => selectService(id), onView: () => updateSvcHint() };
-const sheetCover = () => 0;          // how much of the map the phone sheet covers (step 7)
+// ---- phones: the panel is a bottom sheet over the map
+const header = document.querySelector('body > header');
+const setHead = () => document.documentElement.style.setProperty('--head', header.offsetHeight + 'px');
+new ResizeObserver(setHead).observe(header); setHead();
+const sheet = initSheet({ panel: $('#panel'), explore: $('#explore'), grab: $('#grab') });
+const sheetCover = () => sheet.cover();
+const openSheet = () => { if (sheet.isSheet() && sheet.get() === 'peek') sheet.set('half'); };
 const SERVICE_ZOOM = 11;             // services show from this Google zoom level
 const today = new Date().toISOString().slice(0, 10);
 const isPartner = s => !!s.partner && (!s.partner.until || s.partner.until >= today) && (!s.partner.since || s.partner.since <= today);
@@ -135,6 +142,7 @@ function nearbyServices(p) {
     .filter(x => x.d <= NEARBY_KM).sort((a, b) => a.d - b.d).slice(0, 8);
 }
 function showPanel() {
+  openSheet();
   if (!listView.hidden) listScroll = scroller.scrollTop;
   listView.hidden = true;
   scroller.scrollTop = 0;

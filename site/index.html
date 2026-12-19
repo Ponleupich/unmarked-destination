@@ -28,6 +28,8 @@
 <main id="top">
 <div class="explore" id="explore">
   <aside class="panel" id="panel" aria-label="Places to visit">
+    <button type="button" class="grab" id="grab" aria-label="Show more of the list"><span></span></button>
+    <p class="sr-only" id="sheetStatus" aria-live="polite"></p>
     <div class="pscroll" id="pscroll">
       <div class="listview" id="listview">
       <div class="phead">
@@ -45,6 +47,7 @@
         <div class="filters" id="filters" role="region" aria-label="Filters"></div>
       </div>
       <ul class="list" id="list"></ul>
+      <p class="jump">Plan ahead: <a href="#route">Two-week route</a> <a href="#when">When to go</a> <a href="#tips">Before you go</a></p>
       </div>
       <article class="place" id="place" aria-labelledby="pName" hidden></article>
     </div>

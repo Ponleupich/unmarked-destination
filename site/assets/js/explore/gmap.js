@@ -49,7 +49,10 @@ export async function createGoogleMap(box, { mapId = 'DEMO_MAP_ID', onSelect = (
   const map = new Map(div, {
     mapId, center: { lat: 12.6, lng: 104.9 }, zoom: 7,
     mapTypeControl: true, streetViewControl: false, fullscreenControl: false,
-    gestureHandling: 'greedy', clickableIcons: false
+    gestureHandling: 'greedy', clickableIcons: false,
+    // keep Google's buttons at the top, clear of the bottom sheet on phones
+    zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_TOP },
+    cameraControlOptions: { position: google.maps.ControlPosition.RIGHT_TOP }
   });
   map.fitBounds(KH_BOUNDS);
   const MC = await loadClusterer();

@@ -164,7 +164,8 @@ async function run(mode) {
     await page.keyboard.press('Escape');
   }
 
-  // Add to trip
+  // Add to trip. The real planner reads ud.mustSee and moves it into its trip, so plan.html is replaced by a blank page here.
+  await page.route(/\/plan(\.html)?$/, r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>plan</title>' }));
   await page.evaluate(() => localStorage.setItem('ud.mustSee', '["angkor-wat"]'));
   await page.evaluate(() => { location.hash = 'koh-ker'; }); await page.waitForTimeout(300);
   await Promise.all([page.waitForURL(/plan(\.html)?$/), page.click('#place a[data-add]')]);
@@ -179,8 +180,48 @@ async function run(mode) {
   await browser.close();
 }
 
+async function phone(mode) {
+  console.log(`\n== ${mode} mode, 360 px phone`);
+  const browser = await chromium.launch();
+  const { page, ctx, errors } = await openPage(browser, { mode, viewport: { width: 360, height: 740 } });
+  const noSideways = async () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  ok(await noSideways(), 'no sideways scrolling');
+  const h = () => page.$eval('#panel', p => p.getBoundingClientRect().height);
+  const peek = await h();
+  ok(await page.getAttribute('#panel', 'data-snap') === 'peek' && peek < 200, `sheet starts at peek (${Math.round(peek)} px)`);
+  await page.click('#grab');
+  ok(await page.getAttribute('#panel', 'data-snap') === 'half', 'tapping the handle opens it halfway');
+  await page.focus('#grab'); await page.keyboard.press('ArrowUp'); await page.waitForTimeout(300);
+  ok(await page.getAttribute('#panel', 'data-snap') === 'full', 'ArrowUp opens it fully');
+  await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown'); await page.waitForTimeout(300);
+  ok(await page.getAttribute('#panel', 'data-snap') === 'peek', 'ArrowDown lowers it');
+  const g = await page.locator('#grab').boundingBox();
+  await page.mouse.move(g.x + g.width / 2, g.y + 20); await page.mouse.down();
+  await page.mouse.move(g.x + g.width / 2, g.y - 500, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(300);
+  ok(await page.getAttribute('#panel', 'data-snap') === 'full', 'dragging the handle up snaps to full');
+  // touch targets in the panel and on the map controls
+  const small = await page.evaluate(() => [...document.querySelectorAll('#explore button, #explore a, #explore input, #explore select')]
+    .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('p') && e.closest('.panel, .mapctl, .udmap .tools') && (r.height < 44 || r.width < 44); })
+    .map(e => (e.id || e.className || e.tagName) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height)));
+  ok(small.length === 0, 'touch targets at least 44 px' + (small.length ? ': ' + small.slice(0, 8).join(', ') : ''));
+  await page.click('#list button[data-id="angkor-wat"]');
+  ok((await page.textContent('#pName')) === 'Angkor Wat' && await page.isVisible('#pName'), 'card opens in the sheet');
+  ok(await noSideways(), 'no sideways scrolling with the card open');
+  await page.keyboard.press('Escape');
+  await page.click('#fbtn');
+  ok(await page.isVisible('#filters.open'), 'Filters button opens the filter sheet');
+  await page.click(`#filters [data-f=cats][data-v="${CATS[1].id}"]`);
+  ok(/Show \d+ place/.test(await page.textContent('#fshow')), 'filter sheet shows the live count');
+  await page.keyboard.press('Escape');
+  ok(!(await page.isVisible('#filters.open')) && await page.evaluate(() => document.activeElement?.id) === 'fbtn', 'Escape closes it and returns focus');
+  ok(await count(page) === PLACES.filter(p => p.category === CATS[1].id).length, 'the filter applies');
+  ok(errors.length === 0, 'no console errors or CSP violations' + (errors.length ? ':\n      ' + errors.join('\n      ') : ''));
+  await page.screenshot({ path: path.join(process.env.SHOTS || '/tmp', `explore-${mode}-phone.png`) });
+  await ctx.close(); await browser.close();
+}
+
 (async () => {
-  for (const mode of (process.env.MODES || 'drawn,google').split(',')) await run(mode);
+  for (const mode of (process.env.MODES || 'drawn,google').split(',')) { await run(mode); await phone(mode); }
   console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');
   process.exit(failures ? 1 : 0);
 })();
