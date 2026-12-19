@@ -1,0 +1,84 @@
+/* Off-road section: the trail directory (offroad.html) and trail pages (offroad/<id>.html).
+   Shared pieces (buttons, chips, cards, badges, notices) come from site.css. */
+
+/* The hidden attribute must win over display:grid/block below. */
+.offroad [hidden],.trail [hidden]{display:none!important}
+
+/* ---------- Directory ---------- */
+.offroad{padding:32px 20px 72px}
+.offroad > section{margin:0 0 48px}
+.offroad h2{font-size:28px;line-height:1.15;margin:0 0 12px;font-weight:600}
+.offroad h3{font-size:20px;margin:24px 0 6px;font-weight:600}
+.offroad .lead{max-width:72ch;margin:0 0 12px}
+.text{max-width:72ch}
+.filters{display:grid;gap:4px 16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));align-items:end;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 0;margin:0 0 20px}
+.filters .field{margin-bottom:16px}
+.filters .toggle{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:16px;font-size:15px;font-weight:500;cursor:pointer}
+.filters .toggle input{width:22px;height:22px;accent-color:var(--teal);margin:0}
+.result-count{color:var(--mute);font-size:15px;margin:0 0 12px}
+.trail-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;height:100%}
+.trail-card:hover h3{text-decoration:underline}
+.trail-card .facts-line{margin:4px 0 8px}
+.trail-card .badges{display:flex;flex-wrap:wrap;gap:6px}
+.empty{background:var(--panel);border:1px dashed var(--mute);border-radius:var(--radius);padding:24px;max-width:72ch}
+.empty h3{margin-top:0}
+.empty p{margin:0 0 12px}
+.empty .actions{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:12px 0 6px;max-width:640px;list-style:none;padding:0}
+.months li{text-align:center;font-size:12px;padding:8px 0;border-radius:6px;background:var(--soft);color:var(--ink)}
+.months li.dry{background:#e6a019;color:#2a1a02;font-weight:600}
+.months li.wet{background:#0e4a55;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);margin:0 0 12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+@media(max-width:480px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* ---------- Safety block (both pages) ---------- */
+.safety{background:var(--panel);border:1px solid var(--line);border-left:6px solid #b3261e;border-radius:var(--radius);padding:20px 22px;margin:32px 0;max-width:760px}
+.safety h2{margin-top:0}
+.safety ul{padding-left:1.2em;margin:8px 0}
+.safety li{margin:8px 0}
+.safety .numbers{display:flex;flex-wrap:wrap;gap:8px 20px;margin:8px 0 0;padding:0;list-style:none}
+.safety .numbers li{margin:0;font-size:18px}
+.safety .numbers a{font-weight:600}
+.safety .checked{color:var(--mute);font-size:14px;margin:12px 0 0}
+.sources{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.sources li{margin:4px 0}
+
+/* ---------- Trail page ---------- */
+.hero .crumbs{margin:0 0 8px;font-size:15px;color:#b9d0cf}
+.hero .crumbs a{color:#f3f1e4}
+.hero .badges{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.trail{padding-top:24px;padding-bottom:24px}
+.trail article{padding-top:16px}
+.trail-map-wrap{margin:0 0 16px}
+.trail-map{position:relative;aspect-ratio:3/2;max-height:560px;width:100%;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#cfe3ea}
+.trail-map .gmap{position:absolute;inset:0}
+.trail-map svg.drawn{position:absolute;inset:0;width:100%;height:100%;display:block}
+.trail-map .inset{position:absolute;right:8px;bottom:8px;width:96px;height:auto;background:rgba(255,255,255,.85);border-radius:6px;border:1px solid #9fb3b0}
+.drawn .nb{fill:#eceee3;stroke:#c9cdbd}
+.drawn .prov{fill:#e6ecc8;stroke:#b8c39a}
+.drawn .lake{fill:#a9d0dc}
+.drawn .river{fill:none;stroke:#7fb6c8}
+.drawn .border{fill:none;stroke:#55645c}
+.drawn .casing{fill:none;stroke:#2a1a02;stroke-linejoin:round;stroke-linecap:round}
+.drawn .core{fill:none;stroke:#e6a019;stroke-linejoin:round;stroke-linecap:round}
+.drawn .start{fill:#0e4a55;stroke:#fff}
+.drawn .end{fill:#2a1a02;stroke:#fff}
+.drawn .wp{fill:#fff;stroke:#0e4a55}
+.drawn .wp.hazard{fill:#b3261e;stroke:#fff}
+@media(max-width:600px){.trail-map{aspect-ratio:4/5}}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px;margin:16px 0;padding:0}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 14px}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:2px 0 0;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.waypoints{width:100%;border-collapse:collapse;font-size:15px}
+.waypoints th,.waypoints td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.waypoints th{font-weight:600;color:var(--mute);font-size:13px}
+.nearby-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.nearby-list li{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;margin:0}
+.nearby-list h3{margin:0 0 2px;font-size:17px}
+.nearby-list p{margin:2px 0;font-size:15px;color:var(--mute)}
+.credit{color:var(--mute);font-size:15px}
+@media(max-width:600px){.safety{padding:16px 14px}.safety ul{padding-left:1em}}

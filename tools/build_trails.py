@@ -531,6 +531,8 @@ def trail_page(t, points, safety_html):
 <meta property="og:title" content="{e(name)}, Unmarked Destination">
 <meta property="og:description" content="{e(desc_meta)}">
 <meta property="og:site_name" content="Unmarked Destination">
+<meta property="og:image" content="{SITE_URL}/assets/img/og/default.png">
+<meta property="og:image:alt" content="Unmarked Destination: a map guide to Cambodia">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -583,9 +585,7 @@ def trail_page(t, points, safety_html):
       {waypoints}
       <h2>Rentals and guides nearby</h2>
       <div id="nearby" data-lat="{start.get("lat", "")}" data-lon="{start.get("lon", "")}"><p>Looking for rentals and guides near the start…</p></div>
-      <section class="safety" aria-labelledby="safety-title">
-        {safety_html}
-      </section>
+      {safety_html}
       {sources}
       <div class="box"><p>Rode this trail and found something changed? <a href="../contact.html">Tell us</a>, and we will check it.</p></div>
     </article>
