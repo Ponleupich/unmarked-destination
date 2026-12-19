@@ -29,6 +29,7 @@
 <div class="explore" id="explore">
   <aside class="panel" id="panel" aria-label="Places to visit">
     <div class="pscroll" id="pscroll">
+      <div class="listview" id="listview">
       <div class="phead">
         <h1>Where to go in Cambodia</h1>
         <p class="lede">The famous sights, and the places most travellers miss. Tap a pin on the map or pick a place below.</p>
@@ -44,31 +45,14 @@
         <div class="filters" id="filters" role="region" aria-label="Filters"></div>
       </div>
       <ul class="list" id="list"></ul>
+      </div>
+      <article class="place" id="place" aria-labelledby="pName" hidden></article>
     </div>
   </aside>
 
   <div class="map" id="map">
     <div class="canvas" id="canvas"></div>
     <p class="gnote" id="gnote" hidden></p>
-    <article class="card" id="card" aria-live="polite">
-      <div class="band"></div>
-      <div class="in">
-        <button class="x" id="close" aria-label="Close">&times;</button>
-        <div class="meta"><i></i><span id="cMeta"></span></div>
-        <h2 id="cName"></h2>
-        <p id="cDesc"></p>
-        <p id="cWarn" class="warn" role="note" hidden></p>
-        <div class="facts">
-          <div>Province<b id="cProv"></b></div>
-          <div>Time to allow<b id="cTime"></b></div>
-        </div>
-        <a class="gm" id="cLink" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
-        <div class="nav">
-          <button id="prev">Previous place</button>
-          <button id="next">Next place</button>
-        </div>
-      </div>
-    </article>
   </div>
 </div>
 

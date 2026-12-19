@@ -59,10 +59,15 @@ async function run(mode) {
   const browser = await chromium.launch();
   const { page, ctx, errors, ignored, bytes } = await openPage(browser, { mode, viewport: { width: 1280, height: 860 }, hash: '#angkor-wat' });
 
+  const first = { ...bytes };
+  if (mode === 'drawn') ok(first.own < 250 * 1024, `first load: own files ${(first.own / 1024).toFixed(0)} KB without geo.js (${(first.geo / 1024).toFixed(0)} KB), limit 250 KB`);
+  else ok(first.geo === 0, `Google mode does not load geo.js; own files ${(first.own / 1024).toFixed(0)} KB`);
+  ok(await page.isVisible('#place:not([hidden])') && (await page.textContent('#pName')) === 'Angkor Wat', 'card opens from index.html#angkor-wat');
+  await page.keyboard.press('Escape');
+  ok(await page.isHidden('#place') && await page.isVisible('#list'), 'Escape closes the card');
   ok(await count(page) === PLACES.length, `every place listed (${PLACES.length})`);
   if (mode === 'drawn') ok((await page.$$('.udmap .pin')).length === PLACES.length, 'every place has a pin');
   else ok((await page.$$('gmp-advanced-marker')).length >= 1, 'Google markers created');
-  ok(await page.isVisible('#place, #card.show') , 'card open from #angkor-wat');
 
   // Filters
   const fp = { cats: (ps, v) => ps.filter(p => p.category === v), gem: ps => ps.filter(p => !p.popular), prov: (ps, v) => ps.filter(p => p.province === v) };
@@ -98,16 +103,47 @@ async function run(mode) {
   ok(/sg-opt-0/.test(await page.getAttribute('#q', 'aria-activedescendant') || ''), 'ArrowDown highlights the first suggestion');
   await page.keyboard.press('Enter');
   await page.waitForTimeout(200);
-  ok((await page.textContent('#cName')) === 'Angkor Wat', 'Enter opens the chosen place');
+  ok((await page.textContent('#pName')) === 'Angkor Wat', 'Enter opens the chosen place');
+  await page.keyboard.press('Escape');
   await page.click('#q');
   await page.keyboard.type('siem reap');
   await page.locator('#suggest [role=option]', { hasText: 'Siem Reap' }).filter({ hasText: 'places' }).first().click();
   ok(await count(page) === fp.prov(PLACES, 'Siem Reap').length, 'picking a province filters to it');
   await page.click('#clear');
 
+  // Place panel from the list and from a pin
+  await page.click('#list button[data-id="bayon"]');
+  ok((await page.textContent('#pName')) === 'Bayon, Angkor Thom', 'card opens from the list');
+  ok(await page.evaluate(() => document.activeElement?.id) === 'pName', 'focus moves to the card title');
+  ok(await page.locator('#place .badge.unverified').count() === (PLACES.find(p => p.id === 'bayon').verified ? 0 : 1), '"Not yet verified" badge');
+  ok(await page.getAttribute('#place a[href^="https://www.google.com/maps/dir/"]', 'href') === `https://www.google.com/maps/dir/?api=1&destination=${PLACES.find(p => p.id === 'bayon').lat},${PLACES.find(p => p.id === 'bayon').lon}`, 'Directions link');
+  ok(await page.locator('#place a[href="places/bayon.html"]').count() === 1, '"More about this place" link');
+  await page.click('#place [data-act=back]');
+  ok(await page.evaluate(() => document.activeElement?.dataset.id) === 'bayon', 'Back returns focus to the list item');
+  if (mode === 'drawn') {
+    await page.click('.udmap [data-z=all]'); await page.waitForTimeout(700);
+    const box = await page.locator('.udmap .pin[data-id="koh-ker"]').boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 3);
+    ok((await page.textContent('#pName')) === 'Koh Ker', 'card opens from a pin');
+    await page.locator('.udmap .pin[data-id="sambor-prei-kuk"]').focus();
+    await page.keyboard.press('Enter');
+    ok((await page.textContent('#pName')) === 'Sambor Prei Kuk', 'pins work with the keyboard');
+  }
+  const adv = PLACES.find(p => p.advisory);
+  if (adv) {
+    await page.evaluate(id => { location.hash = id; }, adv.id); await page.waitForTimeout(300);
+    ok(await page.isVisible('#cWarn') && /Travel warning/.test(await page.textContent('#cWarn')), `travel warning shows for ${adv.id}`);
+  }
+  // Add to trip
+  await page.evaluate(() => localStorage.setItem('ud.mustSee', '["angkor-wat"]'));
+  await page.evaluate(() => { location.hash = 'koh-ker'; }); await page.waitForTimeout(300);
+  await Promise.all([page.waitForURL(/plan(\.html)?$/), page.click('#place a[data-add]')]);
+  ok(JSON.stringify(await page.evaluate(() => JSON.parse(localStorage.getItem('ud.mustSee')))) === '["angkor-wat","koh-ker"]', 'Add to trip writes ud.mustSee and opens plan.html');
+  await page.goto(BASE + '/#koh-ker'); await page.waitForTimeout(mode === 'drawn' ? 500 : 3000);
+  ok(/Added/.test(await page.textContent('#place a[data-add]')), '"Added" shows when the place is already in the trip');
+
   ok(errors.length === 0, 'no console errors or CSP violations' + (errors.length ? ':\n      ' + errors.join('\n      ') : ''));
   if (ignored.length) console.log(`  note ${ignored.length} network errors from hosts this machine cannot reach (expected here)`);
-  if (mode === 'drawn') console.log(`  info own files ${(bytes.own / 1024).toFixed(0)} KB, geo.js ${(bytes.geo / 1024).toFixed(0)} KB`);
   await page.screenshot({ path: path.join(process.env.SHOTS || '/tmp', `explore-${mode}-desktop.png`) });
   await ctx.close();
   await browser.close();
