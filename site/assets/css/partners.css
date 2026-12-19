@@ -45,20 +45,17 @@
 .fallback p:last-child,.done p:last-child{margin-bottom:0}
 button[aria-busy=true]{opacity:.7;cursor:progress}
 
-/* Partner pages (site/local/<id>.html) */
-.local-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
-.local-head .badge.partner{color:#fbe3a6;box-shadow:inset 0 0 0 1.5px var(--accent)}
-.local-head .badge.unverified{background:rgba(255,255,255,.14);color:#f3f1e4}
+/* Partner pages (site/local/<id>.html, written by tools/build_local.py). Layout classes come from pages.css. */
+.page-hero .badge.partner{color:#fbe3a6;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.local-main{padding:32px 0 72px;max-width:820px}
+.local-main h2{font-size:24px;margin:32px 0 12px;font-weight:600}
 .local .photos{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin:0 0 24px}
 .local figure{margin:0}
 .local figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-sm);background:var(--soft)}
 .local figcaption{font-size:13px;color:var(--mute);margin-top:4px}
-.local .facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0 0 24px}
-.local .facts dt{font-weight:600}
-.local .facts dd{margin:0}
-.local .actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
-.local .partner-note{margin:0 0 24px}
+.local .partner-note{margin:28px 0 16px}
+.local .partner-note p{font-size:15px}
 .aff-badge{display:inline-flex;align-items:center;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600;line-height:1.6;
-  background:var(--soft);color:var(--mute);margin-left:6px;vertical-align:middle}
-.aff-link{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}
-.aff-note{font-size:13px;color:var(--mute);margin:4px 0 0}
+  background:var(--soft);color:var(--mute);vertical-align:middle}
+.aff-link{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.aff-note{font-size:13px;color:var(--mute);margin:4px 0 0;max-width:72ch}
