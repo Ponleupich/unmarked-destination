@@ -1,21 +1,28 @@
 # Unmarked Destination
 
-An English travel guide to Cambodia for foreign visitors, built around an interactive map of famous sights and hidden gems.
+An English travel guide and trip planner for Cambodia, built around a Google map of famous sights and hidden gems.
 
-## Files
+- **Start here:** [HANDOVER.md](HANDOVER.md): status, accounts, how to run and publish, next steps.
+- **Rules for AI assistants and developers:** [AGENTS.md](AGENTS.md)
+- **Security and privacy:** [SECURITY.md](SECURITY.md)
+- **Product plan:** [docs/PLAN.md](docs/PLAN.md). Also: [data guide](docs/DATA.md), [design rules](docs/DESIGN.md), [decision log](docs/DECISIONS.md), [workstream briefs](docs/workstreams/)
 
-- `index.html`: the website
-- `data/places.js`: every place on the map (name, category, province, location, time needed, description) and which places count as popular
-- `config.js`: Google Maps API key and Map ID
-- `data/geo.js`: the drawn backup map, shown when Google Maps can't load (map data from Natural Earth)
+## Run it locally
 
-## Hosting
+```bash
+python3 tools/serve.py
+```
 
-Static files only, with no build step. Hosted on Cloudflare Pages from the `main` branch.
+Then open http://localhost:8000. After changing anything in `data/`, run:
 
-## Pages
+```bash
+python3 tools/build_data.py
+```
 
-- `index.html`: map and guide
-- `about.html`, `contact.html`, `privacy.html`, `terms.html`: information pages, styled by `site.css`
-- `404.html`: shown by Cloudflare Pages for missing pages
-- `sitemap.xml`, `robots.txt`: for search engines. They use https://unmarkeddestination.com; change it if the domain is different.
+## How it is published
+
+Plain static files with no build step on the server. Cloudflare Pages publishes the `site/` folder from the `main` branch (framework None, no build command, output directory `site`).
+
+## Credits
+
+The backup map is drawn from [Natural Earth](https://www.naturalearthdata.com/) data (public domain). Maps © Google.

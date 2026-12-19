@@ -1,0 +1,103 @@
+# Workstream: Place, province and guide pages, and SEO
+
+**Chat:** "Unmarked Destination: Pages and SEO" (Claude Code, Opus 5.5, high effort, tag `unmarked-destination`)
+
+## Goal
+
+Give every place and province its own page, write the practical travel guides and the season calendar, and set up search-engine basics (sitemap, structured data, social previews). Do this so the site can be found on Google and shared. The pages are static HTML generated from `data/` by a Python tool, and the output is committed.
+
+## Read first
+
+`AGENTS.md`, `HANDOVER.md`, `SECURITY.md`, `docs/PLAN.md` (sections 4.4, 5 and 7), `docs/DATA.md`, `docs/DESIGN.md`.
+
+## What exists today
+
+- Info pages in `site/`: about, contact, privacy, terms and 404. They show the shared header and footer.
+- `site/sitemap.xml` lists the current pages. `site/robots.txt` points to it.
+- Canonical links use `https://unmarkeddestination.com/<path>`.
+- The data has 50 places, growing to 100+ in the Data chat.
+
+## You own
+
+- `tools/build_pages.py`, `tools/templates/`, `tools/check_links.py`
+- `data/provinces.json`
+- `site/places/`, `site/provinces/`, `site/guides/`, `site/seasons.html`
+- `site/sitemap.xml`, `site/robots.txt`
+- `site/assets/css/pages.css`, `site/assets/js/pages/`
+- `site/assets/img/og/`
+
+## Build, in this order
+
+1. **`tools/build_pages.py`** (Python standard library, templates in `tools/templates/`).
+   - Running it twice must give the same files. Use `updatedOn` from the data, never today's date, so commits stay clean.
+2. **Place pages: `site/places/<id>.html` for every place.**
+   - **Content:**
+     - photos with credits, or a calm placeholder when there are none
+     - description
+     - facts: province, category, time to allow, best months and season note, access
+     - photo spots
+     - **A small location map:** draw it at build time as an SVG from the Cambodia outline in `site/data/geo.js` (parse the JSON after `window.GEO =`), with a pin. No Google request.
+     - nearby places (up to 6 within 50 km) and nearby services
+   - **Buttons:**
+     - "See on the map" (`../index.html#<id>`)
+     - "Add to trip" (contract in `AGENTS.md`, in `assets/js/pages/add-to-trip.js`)
+     - "Open in Google Maps"
+     - "Report a change": a `mailto:hello@unmarkeddestination.com` link with the place name in the subject
+   - Show the "Not yet verified" badge when `verified` is false.
+   - **Breadcrumbs:** Home › Province › Place.
+   - **For search engines:** JSON-LD `TouristAttraction` (name, description, geo, `addressRegion`, `addressCountry: KH`, image when there is one) and `BreadcrumbList`, as `<script type="application/ld+json">` (allowed by the security policy). Also Open Graph tags, a canonical link and a unique meta description.
+3. **Province pages: `site/provinces/<slug>.html`.**
+   - **`data/provinces.json`:** the 25 names exactly as in `docs/DATA.md`, plus slug, provincial capital, a short intro written from sources, how to get there (general and checked), and sources.
+   - **Each page:**
+     - top places, split into popular and hidden gems
+     - where to stay (the base towns, with partner stays later)
+     - ready-made trips for that province from `data/trips.json`, once the Trip planner chat adds them
+   - **Preah Sihanouk** is the first and most complete.
+   - **Missing data:** skip a province until it has at least one place, and say which ones you skipped in Status.
+4. **Travel guides: `site/guides/<slug>.html`.**
+   - Topics: visa and entry, money and SIM cards, getting between cities, driving and renting a motorbike, safety, temple etiquette, budget, food, weather and seasons, road-trip checklist.
+   - **Checking facts:**
+     - Check every fact with web search against official sources. Examples: the official e-visa site `evisa.gov.kh` (warn about look-alike scam sites), Angkor Enterprise for Angkor passes, the National Bank of Cambodia, embassies.
+     - List sources at the bottom with "Checked on <date>".
+     - If a fact cannot be confirmed, leave it out and point to the official source.
+   - Add a guides index at `site/guides/index.html`.
+5. **`site/seasons.html`.**
+   - A month-by-month calendar: dry season roughly November to April, hottest March to May, green season May to October.
+   - **Festivals:** Khmer New Year, Pchum Ben and the Water Festival. Give exact dates only from an official public-holiday announcement for that year; otherwise give the usual month.
+   - Collections: green-season waterfalls, dry-season trails, sunrise spots, lotus season.
+6. **SEO basics.**
+   - **Sitemap:** `build_pages.py --sitemap` regenerates `site/sitemap.xml` by scanning every `site/**/*.html` (skip `404.html` and anything marked `noindex`), with `lastmod` from data or git.
+   - **Titles and descriptions:** titles up to about 60 characters and unique meta descriptions.
+   - **Social preview image:** a default Open Graph image, 1200×630, at `site/assets/img/og/default.png`. Render it from an HTML card with Playwright on Claude's machine and commit the PNG.
+   - **Link checker:** `tools/check_links.py` checks that every local `href` and `src` in `site/` points to a real file.
+7. **Navigation.** At the end, you may add "Guides" to the shared header on every page in one small, clearly described commit. Keep the phone rule that hides extra nav items, or make it a menu.
+
+## Acceptance checks
+
+- `python3 tools/build_data.py` then `python3 tools/build_pages.py` run cleanly, and a second run changes nothing.
+- `python3 tools/check_links.py` reports no broken links.
+- On sample pages (one place, one province, one guide, seasons) under `tools/serve.py`:
+  - no console errors and no CSP violations
+  - works at 360 px and by keyboard
+  - JSON-LD is valid JSON
+  - every page has exactly one `h1`, a title, a description and a canonical link
+- Every fact in the guides has a source and a checked date.
+- `site/sitemap.xml` lists every public page.
+
+## Out of scope
+
+- The home map: the Explore chat.
+- Planner logic: the Trip planner chat.
+- Trail pages: the Off-road chat (you only add them to the sitemap).
+- Business pages: the Partners chat (sitemap only).
+
+## Interfaces
+
+- **Place page path:** `places/<id>.html` (Explore links to it).
+- **"Add to trip":** uses `ud.mustSee`.
+- **Sitemap:** other chats ask in your Status section to include their pages. Your scanner picks up any new `.html` file anyway.
+- **Province slugs:** the kebab-case of the 25 names.
+
+## Status
+
+- 19 Dec 2026: Brief written by the main chat. Not started.

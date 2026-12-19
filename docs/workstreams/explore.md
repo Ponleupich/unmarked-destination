@@ -1,0 +1,124 @@
+# Workstream: Explore map 2.0
+
+**Chat:** "Unmarked Destination: Explore map 2.0" (Claude Code, Opus 5.5, high effort, tag `unmarked-destination`)
+
+## Goal
+
+Turn the home page into the Explore map described in `docs/PLAN.md` section 4.1. It should be a clean, fast, professional map where travellers filter places by what they like, see services along the way, and send places to the trip planner.
+
+## Read first
+
+`AGENTS.md`, `HANDOVER.md`, `SECURITY.md`, `docs/PLAN.md` (sections 4.1, 6 and 7), `docs/DATA.md`, `docs/DESIGN.md`.
+
+## What exists today
+
+- **`site/index.html`**
+  - header and nav, inline `<style>`
+  - the map, list and card markup
+  - a "suggested route" section
+  - seasons with rainfall bars
+  - travel tips
+- **`site/assets/js/map.js`** (about 300 lines, not a module yet)
+  - Google Maps with `AdvancedMarkerElement` and `PinElement`, loaded with `callback=initGoogleMap`. `gm_authFailure` switches to the drawn map.
+  - The drawn SVG map from `window.GEO` (`site/data/geo.js`, about 190 KB).
+  - Category chips (saved in `localStorage['kh-cats']`), search, the All / Popular / Hidden gems switch, the list and the place card.
+  - `#<id>` deep links, the `ROUTE` list of ids, and the `RAIN` monthly rainfall numbers.
+- **Data:** `window.CATS`, `window.STYLES`, `window.PLACES` and `window.POPULAR` from `site/data/places.js`. Also `window.POIS` and `window.TRAILS` (empty for now), or the same data as `fetch('data/*.json')`.
+
+## You own
+
+- `site/index.html`
+- `site/assets/js/map.js` (to be replaced)
+- `site/assets/js/explore/`
+- `site/assets/css/explore.css`
+- `site/assets/vendor/` (third-party libraries)
+
+You may make small edits to the shared files `site/assets/css/site.css` and `site/_headers` if a new component or host is needed. Explain each one in the commit message.
+
+## Build, in this order
+
+1. **Restructure without changing behaviour.**
+   - Move the inline `<style>` into `assets/css/explore.css`.
+   - Split `map.js` into ES modules in `assets/js/explore/`, for example `main.js`, `state.js` (filters and URL), `gmap.js`, `drawn.js`, `list.js`, `card.js`, `filters.js`.
+   - The `gm_authFailure` fallback must keep working, and the old `index.html#angkor-wat` links must keep opening the card.
+   - Load `data/geo.js` only when the drawn map is needed.
+   - Move the old storage key `kh-cats` to `ud.cats`: read the old key once, then use the new one.
+2. **Filters** (chips on desktop, a filter sheet on phones), each combinable, with a live result count (`aria-live`) and one "Clear filters" button:
+   - category, from `CATS`. Never hard-code the list: the Data chat may add categories.
+   - travel style, from `STYLES`
+   - Popular / Hidden gems (keep)
+   - **In season now:** `bestMonths` includes this month (empty means any time)
+   - **New:** `addedOn` in the last 60 days
+   - **Photo spots:** places with `photoSpots`
+   - **Reachable by:** bus, car, motorbike, off-road (from `access.vehicles`; empty means unknown, so keep it in the results with an "Access not yet checked" note)
+   - province: quick chips for the big ones, plus a select for all 25
+3. **Search with suggestions** for places, provinces and services.
+   - Use the accessible combobox pattern (ARIA 1.2): arrow keys, Enter, Escape.
+   - Ignore accents and letter case.
+4. **Place panel.**
+   - Show:
+     - photos with credits (when there are any)
+     - what it is
+     - time to allow
+     - best months and the season note
+     - how to get there (surface, vehicles)
+     - photo spots with the best time of day
+     - nearby services within 10 km, sorted by distance
+     - a "Not yet verified" badge when `verified` is false
+   - Buttons:
+     - **Add to trip** (contract in `AGENTS.md`: add the id to `localStorage['ud.mustSee']`, then open `plan.html`; show "Added" when it is already there)
+     - **Open in Google Maps:** `https://www.google.com/maps/search/?api=1&query=<lat>,<lon>`
+     - **Directions:** `https://www.google.com/maps/dir/?api=1&destination=<lat>,<lon>`
+     - **More about this place:** `places/<id>.html`. The Pages chat generates these. Until `site/places/` exists, hide this link with one clearly named constant.
+5. **Services layer.**
+   - Off by default. Shows `POIS` as small grey icons at zoom 11 and closer.
+   - Partners get a thin saffron ring and a "Partner" label.
+   - Build it now so it works when the Data and Partners chats add services, and test it with a few fake services that you never commit.
+6. **Clustering on Google Maps.**
+   - Download `@googlemaps/markerclusterer` (exact version) from registry.npmjs.org.
+   - Copy its browser build and LICENCE into `site/assets/vendor/markerclusterer-<version>/`, and note the version and source in a README there.
+   - No CDN links.
+7. **Layout.**
+   - **Desktop:** list on the left (380–420 px), map on the right.
+   - **Phone:** full-screen map with a bottom sheet that snaps to peek, half and full. Drag it, or use its buttons with the keyboard.
+   - The current long home page (route, seasons, tips) can move below the map on desktop, or into short sections. Keep the content, but see the next step.
+8. **Facts on the home page.**
+   - The `RAIN` numbers and the tips need a source (for example official climate normals for Phnom Penh).
+   - Use the Pages chat's season page as the source once it exists. Otherwise remove the numbers, or label them "approximate" with a source link.
+   - Every id in `ROUTE` must exist in `PLACES`.
+9. **URL state.** The address remembers the open place and the filters, for example `#angkor-wat` or `#place=angkor-wat&cat=temple,beach&style=photo&season=1`, so any view can be shared. The old `#<id>` form must still work.
+
+## Acceptance checks
+
+- Run `python3 tools/build_data.py` and `python3 tools/serve.py`, then check the home page with Playwright in two modes:
+  - Google mode (the key in config.js)
+  - Drawn mode (serve an empty key by intercepting `assets/js/config.js`)
+- Both modes:
+  - no console errors
+  - no `securitypolicyviolation` events
+  - every place shows
+  - filters and counts are correct
+  - the card opens from a pin, from the list and from `index.html#angkor-wat`
+  - Add to trip writes `ud.mustSee` and opens `plan.html`
+- 360 px wide phone: no sideways scrolling, the bottom sheet works, and touch targets are at least 44 px.
+- Keyboard only: you can reach search, chips, the list, pins and every card button. Escape closes the card, and focus is always visible.
+- Without the drawn map, the page loads under 250 KB of our own files, not counting Google.
+
+**Note about Claude's cloud machine:** its network blocks `maps.gstatic.com`, so the Google map cannot fully draw there. Test the Google code paths (markers are created, no errors) and the drawn map, then ask the owner to look at the Google map on their Mac.
+
+## Out of scope
+
+- Planner logic: the Trip planner chat.
+- Place and province pages: the Pages chat.
+- Adding or changing data: the Data chat.
+- Partner forms: the Partners chat.
+
+## Interfaces
+
+- `ud.mustSee` and the link formats in `AGENTS.md`.
+- Category colours come from `CATS`. Badges and buttons come from `site.css`.
+- Planner and Pages may reuse your drawn-map code. Write `assets/js/explore/drawn.js` so it can be imported on its own, and say so in Status.
+
+## Status
+
+- 19 Dec 2026: Brief written by the main chat. Not started.
