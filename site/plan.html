@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/planner.css">
 </head>
 <body>
 <header>
@@ -24,11 +25,85 @@
   </div>
 </header>
 <main>
-  <div class="hero"><div class="wrap"><h1>Plan your Cambodia trip</h1><p>Tell us how many days you have, how you travel and what you love. We plan the route, the stops and the rest breaks.</p></div></div>
-  <div class="wrap"><article>
-    <p>The trip planner is being built. In the meantime, explore every place on the <a href="index.html">map</a>.</p>
-    <p><a class="btn" href="index.html">Explore the map</a></p>
-  </article></div>
+  <div class="hero pl-hero"><div class="wrap"><h1>Plan your Cambodia trip</h1><p>Tell us how many days you have, how you travel and what you love. We plan the route, the stops, the rest breaks and a town for each night.</p></div></div>
+  <div class="wrap pl">
+    <section class="pl-side" aria-labelledby="form-title">
+      <h2 id="form-title" class="sr-only">Your trip</h2>
+      <form id="trip-form" novalidate>
+        <fieldset>
+          <legend><span class="step" aria-hidden="true">1</span>Start and finish</legend>
+          <div class="field"><label for="f-start">Start in</label><select id="f-start" name="start"></select></div>
+          <div class="field"><label for="f-end">Finish in</label><select id="f-end" name="end"><option value="">Same as the start</option></select></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="step" aria-hidden="true">2</span>Days and dates</legend>
+          <div class="pl-row">
+            <div class="field"><label for="f-days">Days</label><select id="f-days" name="days"></select></div>
+            <div class="field"><label for="f-date">First day</label><input id="f-date" name="date" type="date"></div>
+          </div>
+          <p class="hint" id="date-hint">The date lets us check the season for each place.</p>
+        </fieldset>
+        <fieldset>
+          <legend><span class="step" aria-hidden="true">3</span>How you travel</legend>
+          <div class="pl-modes" id="f-modes" role="radiogroup" aria-label="How you travel"></div>
+          <div class="field pl-pace">
+            <span class="label" id="pace-label">Pace</span>
+            <div class="chips" role="radiogroup" aria-labelledby="pace-label" id="f-pace"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="step" aria-hidden="true">4</span>What you like</legend>
+          <div class="chips" id="f-styles" role="group" aria-label="Travel styles"></div>
+          <div class="field pl-pick">
+            <label for="f-must">Places you must see</label>
+            <div class="pl-add"><input id="f-must" list="place-names" autocomplete="off" placeholder="Type a place name"><button type="button" class="btn-secondary" id="add-must">Add</button></div>
+            <ul class="pl-tags" id="must-list" aria-label="Places you must see"></ul>
+          </div>
+          <div class="field pl-pick">
+            <label for="f-avoid">Places to leave out</label>
+            <div class="pl-add"><input id="f-avoid" list="place-names" autocomplete="off" placeholder="Type a place name"><button type="button" class="btn-secondary" id="add-avoid">Add</button></div>
+            <ul class="pl-tags" id="avoid-list" aria-label="Places to leave out"></ul>
+          </div>
+          <div class="field"><label for="f-maxdrive">Longest time on the road in a day</label><select id="f-maxdrive" name="maxDrive"></select></div>
+          <datalist id="place-names"></datalist>
+        </fieldset>
+        <p class="pl-submit"><button class="btn" type="submit">Show my plan</button> <span class="hint">The plan updates as you change anything.</span></p>
+      </form>
+    </section>
+
+    <section class="pl-main" id="results" aria-labelledby="plan-title" tabindex="-1">
+      <div class="pl-head">
+        <h2 id="plan-title">Your plan</h2>
+        <p class="pl-sum" id="plan-sum"></p>
+        <p class="sr-only" role="status" id="plan-status"></p>
+        <div class="pl-tools" id="plan-tools">
+          <button type="button" class="btn-secondary" id="more-relaxed">More relaxed</button>
+          <button type="button" class="btn-secondary" id="fit-more">Fit more in</button>
+          <button type="button" class="btn-secondary" id="share">Copy share link</button>
+          <button type="button" class="btn-secondary" id="gpx">Download GPX</button>
+          <button type="button" class="btn-secondary" id="print">Print</button>
+        </div>
+        <p class="pl-share" id="share-box" hidden><label for="share-url">Share link</label><input id="share-url" readonly></p>
+      </div>
+      <div class="notice pl-disclaimer" id="disclaimer">
+        <strong>All times and distances are estimates.</strong> They come from straight-line distances and average speeds, not from real roads, so allow extra time. Plan to arrive before 17:30: driving after dark in rural Cambodia is unsafe. The land border crossings with Thailand have been closed since June 2025, so every trip stays inside Cambodia (<a href="https://www.gov.uk/foreign-travel-advice/cambodia" rel="noopener">UK travel advice</a>). See our <a href="terms.html">terms of use</a>.
+      </div>
+      <ul class="pl-warn" id="warnings" aria-label="Things to know about this plan"></ul>
+      <div class="pl-mapwrap">
+        <div class="pl-map" id="trip-map" role="img" aria-label="Map of the trip, one colour per day"></div>
+        <p class="pl-mapnote" id="map-note">Routes are drawn as straight lines between stops because they are estimates.</p>
+      </div>
+      <div id="days" class="pl-days"></div>
+      <p class="pl-edit-note hint" id="edit-note">Move or remove stops with the buttons on each stop. Changing the form plans the trip again.</p>
+    </section>
+  </div>
+
+  <section class="wrap pl-ready" aria-labelledby="ready-title">
+    <h2 id="ready-title">Ready-made trips</h2>
+    <p class="hint">Start from one of these and change anything you like.</p>
+    <div class="grid" id="ready"></div>
+  </section>
+  <noscript><div class="wrap"><p class="notice warn">The trip planner needs JavaScript. You can still explore every place on the <a href="index.html">map</a>.</p></div></noscript>
 </main>
 <footer>
   <div class="wrap">
@@ -36,5 +111,7 @@
     <nav aria-label="Footer"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></nav>
   </div>
 </footer>
+<script src="assets/js/config.js"></script>
+<script type="module" src="assets/js/planner/page.js"></script>
 </body>
 </html>
