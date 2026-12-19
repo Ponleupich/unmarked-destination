@@ -1,10 +1,10 @@
 // Explore page (index.html): starts the map, filters, search, list and place panel.
 // Data comes from data/places.js and data/pois.js (window.CATS, STYLES, PLACES, POIS), loaded before this module.
 import { $, km, store } from './util.js';
-import { createState, tidyCats, matches, clearFilters, saveCats } from './state.js';
+import { createState, tidyCats, matches, clearFilters, saveCats, toHash, fromHash } from './state.js';
 import { loadGeo, createDrawnMap } from './drawn.js';
 import { loadGoogle, createGoogleMap } from './gmap.js';
-import { initFilters } from './filters.js';
+import { initFilters, PROVINCES } from './filters.js';
 import { initList } from './list.js';
 import { initPanel, NEARBY_KM } from './panel.js';
 import { renderRoute, renderRain } from './home.js';
@@ -100,6 +100,7 @@ function setSvc(on) {
   svcBtn.setAttribute('aria-pressed', on);
   mapApi?.setServices(on ? svcItems() : null);
   updateSvcHint();
+  writeHash();
 }
 function updateSvcHint() {
   svcHint.hidden = !(state.svc && mapApi && mapApi.zoom() < SERVICE_ZOOM - 0.01);
@@ -120,6 +121,7 @@ function render() {
   filters.sync();
   list.render(visible, current, state);
   mapApi?.setVisible(new Set(visible.map(p => p.id)));
+  writeHash();
 }
 function clearAll() { clearFilters(state); saveCats(state); qEl.value = ''; render(); }
 
@@ -161,7 +163,7 @@ function select(id, { fly = false, focus = false } = {}) {
   list.mark(id);
   if (fly) mapApi?.focus(p, { bottom: sheetCover() });
   if (focus) panel.focusTitle();
-  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  writeHash();
 }
 
 function selectService(id, { focus = false } = {}) {
@@ -174,6 +176,7 @@ function selectService(id, { focus = false } = {}) {
   mapApi?.highlight(id);
   mapApi?.zoomTo(s, 12);
   if (focus) panel.focusTitle();
+  writeHash();
 }
 
 function closePanel(restoreFocus) {
@@ -184,7 +187,7 @@ function closePanel(restoreFocus) {
   scroller.scrollTop = listScroll;
   mapApi?.highlight(null);
   list.mark(null);
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  writeHash();
   if (restoreFocus) (document.querySelector(`#list button[data-id="${CSS.escape(was || '')}"]`) || qEl).focus();
 }
 function shift(d) {
@@ -195,16 +198,37 @@ function shift(d) {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && (current || currentSvc)) closePanel(true); });
 
-function fromHash() {
-  const id = decodeURIComponent(location.hash.slice(1));
-  if (byId.has(id)) { scrollTo({ top: 0 }); select(id, { fly: true }); }
+// ---- the address remembers the open place and the filters (see toHash in state.js)
+let hashReady = false;               // do not overwrite the address before it has been read
+function writeHash() {
+  if (!hashReady) return;
+  const h = toHash(state, { place: current, service: currentSvc });
+  const url = location.pathname + location.search + (h ? '#' + h : '');
+  if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
 }
-window.addEventListener('hashchange', fromHash);
+function applyHash() {
+  const r = fromHash(location.hash, { CATS, STYLES, PROVINCES, placeIds: byId, serviceIds: svcById });
+  if (r.filters) {
+    clearFilters(state);
+    Object.assign(state, r.filters);
+    qEl.value = state.q;
+    filters.expand();
+    render();
+  }
+  if (r.services !== null && r.services !== state.svc) setSvc(r.services);
+  if (r.place || r.service) scrollTo({ top: 0 });
+  if (r.place) select(r.place, { fly: true });
+  else if (r.service) selectService(r.service);
+  else if (r.filters) writeHash();
+}
+window.addEventListener('hashchange', applyHash);
 
 renderRoute($('#steps'), new Set(byId.keys()));
 renderRain($('#bars'));
 render();
-fromHash();
+applyHash();
+hashReady = true;
+writeHash();
 
 const KEY = window.CONFIG?.googleMapsApiKey;
 if (KEY) useGoogle(KEY);

@@ -110,6 +110,8 @@ export function initFilters({ state, CATS, STYLES, PLACES, onChange }) {
   sync();
   return {
     sync,
+    /** Open "More filters" when one of its filters is on (used when a shared link sets them). */
+    expand() { if (state.styles.length || state.by.length || state.prov) { more.setAttribute('aria-expanded', 'true'); extra.hidden = false; } },
     setCount(n) { box.querySelector('#fshow').textContent = n === 1 ? 'Show 1 place' : `Show ${n} places`; }
   };
 }

@@ -172,6 +172,19 @@ async function run(mode) {
     await page.keyboard.press('Escape');
   }
 
+  // The address remembers the view
+  await page.goto(BASE + '/#place=koh-ker&cat=temple&pop=gem&prov=preah-vihear');
+  await page.waitForTimeout(mode === 'drawn' ? 600 : 3000);
+  const want = PLACES.filter(p => p.category === 'temple' && !p.popular && p.province === 'Preah Vihear').length;
+  ok(await count(page) === want && (await page.textContent('#pName')) === 'Koh Ker', `shared link restores filters (${want} places) and the open place`);
+  ok(await page.getAttribute('#filters [data-f=cats][data-v=temple]', 'aria-pressed') === 'true' && await page.inputValue('#provsel') === 'Preah Vihear', 'shared link sets the filter controls');
+  await page.keyboard.press('Escape');
+  await page.click('#filters [data-f=photo]');
+  ok(/photo=1/.test(await page.evaluate(() => location.hash)) && /prov=preah-vihear/.test(await page.evaluate(() => location.hash)), 'changing a filter updates the address');
+  await page.click('#clear');
+  const left = await page.evaluate(() => location.hash);
+  ok(!/(cat|style|pop|season|new|photo|by|prov|q|place)=/.test(left), `clearing the filters removes them from the address ("${left}")`);
+
   // Add to trip. The real planner reads ud.mustSee and moves it into its trip, so plan.html is replaced by a blank page here.
   await page.route(/\/plan(\.html)?$/, r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>plan</title>' }));
   await page.evaluate(() => localStorage.setItem('ud.mustSee', '["angkor-wat"]'));
