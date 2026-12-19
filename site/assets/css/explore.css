@@ -113,7 +113,7 @@ html{scroll-padding-top:16px}
 .advisory{background:#fdeee6;color:#4d1609;border:2px solid var(--warn);border-radius:10px;padding:12px 14px;margin:4px 0 14px}
 .advisory strong{display:flex;align-items:center;gap:8px;font-size:17px}
 .advisory .warnmark{margin:0;width:20px;height:20px;font-size:13px;vertical-align:0}
-.advisory p{margin:6px 0 0;font-size:15px}
+.advisory p{margin:6px 0 0;font-size:15px;color:inherit}
 .advisory .small{font-size:13px}
 .advisory a{color:inherit}
 .desc{margin:0 0 14px}
@@ -178,7 +178,7 @@ main>section .lede{font-size:18px;color:var(--mute);max-width:62ch;margin:14px 0
 .tips{background:var(--band);color:#eef1e4}
 .tips .lede{color:#b9d0cf}
 .tipgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
-.tipgrid h3{font-size:21px;color:var(--saffron)}
+.tipgrid h3{font-size:21px;color:#f2b63c}  /* a lighter saffron: 5.4:1 on the teal band */
 .tipgrid p{margin:8px 0 0;color:#d6e2de}
 .tips a{color:#fff}
 .big{font-size:34px;font-weight:600;color:#fff;display:block;line-height:1.1;margin-top:6px}

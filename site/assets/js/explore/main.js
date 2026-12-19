@@ -2,8 +2,6 @@
 // Data comes from data/places.js and data/pois.js (window.CATS, STYLES, PLACES, POIS), loaded before this module.
 import { $, km, store } from './util.js';
 import { createState, tidyCats, matches, clearFilters, saveCats, toHash, fromHash } from './state.js';
-import { loadGeo, createDrawnMap } from './drawn.js';
-import { loadGoogle, createGoogleMap } from './gmap.js';
 import { initFilters, PROVINCES } from './filters.js';
 import { initList } from './list.js';
 import { initPanel, NEARBY_KM } from './panel.js';
@@ -69,6 +67,7 @@ async function useDrawn(msg) {
   mapBox.classList.remove('google');
   if (msg) { note.textContent = msg; note.hidden = false; }
   try {
+    const { loadGeo, createDrawnMap } = await import('./drawn.js');     // loaded only when needed
     const geo = await loadGeo();
     mapApi = createDrawnMap(canvas, { geo, label: 'Map of Cambodia with pins for places to visit', serviceZoom: SERVICE_ZOOM, ...mapEvents });
     syncMap();
@@ -80,6 +79,7 @@ async function useDrawn(msg) {
 async function useGoogle(key) {
   mapKind = 'google-loading';
   try {
+    const { loadGoogle, createGoogleMap } = await import('./gmap.js');  // loaded only when needed
     await loadGoogle(key, { onAuthFail: () => useDrawn('Google Maps did not accept the API key, so the drawn map is shown instead. Check the key and its allowed websites in assets/js/config.js.') });
     if (mapKind !== 'google-loading') return;
     const api = await createGoogleMap(canvas, { mapId: window.CONFIG?.googleMapId || 'DEMO_MAP_ID', serviceZoom: SERVICE_ZOOM, ...mapEvents });

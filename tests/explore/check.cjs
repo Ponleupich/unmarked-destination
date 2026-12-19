@@ -41,7 +41,10 @@ async function openPage(browser, { mode, viewport, hash = '', init } = {}) {
   page.on('response', async r => {
     const u = r.url();
     if (!u.startsWith(BASE)) return;
-    try { const b = await r.body(); if (u.includes('/data/geo.js')) bytes.geo += b.length; else bytes.own += b.length; } catch { /* redirects */ }
+    try {
+      const b = await r.body(), z = require('zlib').gzipSync(b).length;
+      if (u.includes('/data/geo.js')) bytes.geo += b.length; else { bytes.own += b.length; bytes.gz = (bytes.gz || 0) + z; }
+    } catch { /* redirects */ }
   });
   await page.goto(BASE + '/' + hash);
   await page.waitForSelector(mode === 'drawn' ? '.udmap .pin' : '.gmap', { timeout: 20000 });
@@ -60,8 +63,10 @@ async function run(mode) {
   const { page, ctx, errors, ignored, bytes } = await openPage(browser, { mode, viewport: { width: 1280, height: 860 }, hash: '#angkor-wat' });
 
   const first = { ...bytes };
-  if (mode === 'drawn') ok(first.own < 250 * 1024, `first load: own files ${(first.own / 1024).toFixed(0)} KB without geo.js (${(first.geo / 1024).toFixed(0)} KB), limit 250 KB`);
-  else ok(first.geo === 0, `Google mode does not load geo.js; own files ${(first.own / 1024).toFixed(0)} KB`);
+  const kb = n => (n / 1024).toFixed(0) + ' KB';
+  ok(first.own < 250 * 1024, `first load, own files without geo.js: ${kb(first.own)} (${kb(first.gz)} compressed), limit 250 KB`);
+  if (mode === 'google') ok(first.geo === 0, 'Google mode does not load geo.js');
+  else console.log(`  info geo.js for the drawn map: ${kb(first.geo)}`);
   ok(await page.isVisible('#place:not([hidden])') && (await page.textContent('#pName')) === 'Angkor Wat', 'card opens from index.html#angkor-wat');
   await page.keyboard.press('Escape');
   ok(await page.isHidden('#place') && await page.isVisible('#list'), 'Escape closes the card');

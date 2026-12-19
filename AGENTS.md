@@ -21,7 +21,7 @@ The owner is not a developer and has about 10 hours a week. **Explain everything
 site/            THE WEBSITE. Only this folder is published (Cloudflare Pages output directory = site)
   *.html         pages; short URLs: /plan serves plan.html
   assets/css/    site.css (shared) + one file per feature
-  assets/js/     config.js (Google Maps browser key), map.js, contact.js, one folder per feature
+  assets/js/     config.js (Google Maps browser key), contact.js, one folder per feature (explore/ is the map page)
   assets/img/    photos, assets/img/places/<id>/...
   data/          GENERATED public data (places.js, pois.js, trails.js, *.json) and geo.js (drawn map)
   _headers       security headers for Cloudflare (never served as a page)

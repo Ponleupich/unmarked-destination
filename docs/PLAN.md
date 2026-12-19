@@ -329,7 +329,7 @@ Each workstream has its own chat (Claude Code, Opus 5.5, high effort, tagged `un
 
 | Workstream | Brief | Owns |
 |---|---|---|
-| Explore map 2.0 | `docs/workstreams/explore.md` | `site/index.html`, `site/assets/js/map.js`, `site/assets/js/explore/`, `site/assets/css/explore.css`, `site/assets/vendor/` |
+| Explore map 2.0 | `docs/workstreams/explore.md` | `site/index.html`, `site/assets/js/explore/`, `site/assets/css/explore.css`, `site/assets/vendor/` |
 | Trip planner | `docs/workstreams/planner.md` | `site/plan.html`, `site/trips/`, `site/assets/js/planner/`, `site/assets/css/planner.css`, `data/trips.json`, `tests/planner/` |
 | Off-road and trails | `docs/workstreams/offroad.md` | `site/offroad.html`, `site/offroad/`, `site/assets/js/offroad/`, `site/assets/css/offroad.css`, `data/trails.json`, `data/trails/`, `site/data/trails/`, `tools/build_trails.py` |
 | Places and services data | `docs/workstreams/data.md` | `data/places.json`, `data/pois.json`, `data/categories.json`, `data/styles.json`, `site/assets/img/places/`, `docs/SOURCES.md`, `docs/PHOTOS.md`, `tools/build_data.py` |
