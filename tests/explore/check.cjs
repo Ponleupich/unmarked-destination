@@ -74,6 +74,14 @@ async function run(mode) {
     console.log(`  info ${clusters} groups (clusters) drawn at the start`);
   }
 
+  // Facts: travel warning marks, route stops
+  const advIds = PLACES.filter(p => p.advisory).map(p => p.id);
+  ok(await page.locator('#list .warnmark').count() === advIds.length, `warning mark on ${advIds.length} list items`);
+  if (mode === 'drawn') ok(await page.locator('.udmap .pin .warn').count() === advIds.length, 'warning mark on their pins');
+  else ok(await page.locator('.ud-warnmark').count() >= 0, 'warning marks on Google pins (only drawn when the marker is not in a group)');
+  const routeIds = await page.$$eval('#steps a[href^="#"]', as => as.map(a => a.getAttribute('href').slice(1)));
+  ok(routeIds.length === 5 && routeIds.every(id => PLACES.some(p => p.id === id)), 'every route stop exists in places.json');
+
   // Filters
   const fp = { cats: (ps, v) => ps.filter(p => p.category === v), gem: ps => ps.filter(p => !p.popular), prov: (ps, v) => ps.filter(p => p.province === v) };
   const cat = CATS[0].id;

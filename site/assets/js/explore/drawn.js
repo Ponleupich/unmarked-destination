@@ -5,7 +5,7 @@
 //   import { loadGeo, createDrawnMap } from '../explore/drawn.js';
 //   const geo = await loadGeo();                       // loads site/data/geo.js once
 //   const map = createDrawnMap(document.getElementById('box'), { geo, onSelect: id => ... });
-//   map.setPins([{ id, name, lat, lon, color, mark: 'gem' | 'warn' | null }]);
+//   map.setPins([{ id, name, lat, lon, color, gem: true, warn: false }]);   // gem: star, warn: red "!" badge
 //
 // The box needs a size (for example height: 400px). The map brings its own styles (injected once),
 // so no extra CSS file is needed. Everything it draws is escaped or set as attributes.
@@ -241,8 +241,9 @@ export function createDrawnMap(box, { geo: G, label = 'Map of Cambodia', onSelec
       g.style.setProperty('--c', p.color);
       const s = el('g');
       s.appendChild(el('path', { class: 'head', d: PIN }));
-      s.appendChild(p.mark === 'gem' ? el('path', { class: 'core', d: STAR }) : el('circle', { class: 'core', cy: '-18', r: '3.4' }));
-      if (p.mark === 'warn') {
+      const gem = p.gem || p.mark === 'gem', warn = p.warn || p.mark === 'warn';
+      s.appendChild(gem ? el('path', { class: 'core', d: STAR }) : el('circle', { class: 'core', cy: '-18', r: '3.4' }));
+      if (warn) {
         const w = el('g', { class: 'warn' });
         w.appendChild(el('circle', { cx: '8', cy: '-25', r: '5.2' }));
         const t = el('text', { x: '8', y: '-22.2' }); t.textContent = '!';

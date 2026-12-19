@@ -16,7 +16,7 @@ export function initList({ catOf, onPick, onClear }) {
         return;
       }
       const showAccess = state.by.length > 0;
-      box.innerHTML = places.map(p => `<li><button type="button" data-id="${esc(p.id)}" aria-current="${p.id === current}" style="--c:${esc(catOf[p.category]?.color || '#666')}"><i></i><div><strong>${esc(p.name)}</strong><span class="sub">${esc(p.province)}` +
+      box.innerHTML = places.map(p => `<li><button type="button" data-id="${esc(p.id)}" aria-current="${p.id === current}" style="--c:${esc(catOf[p.category]?.color || '#666')}"><i></i><div><strong>${esc(p.name)}${p.advisory ? '<span class="warnmark" title="Travel warning">!</span><span class="sr-only"> (travel warning)</span>' : ''}</strong><span class="sub">${esc(p.province)}` +
         (p.popular ? '' : '<span class="badge gem">Hidden gem</span>') +
         (showAccess && accessUnknown(p) ? '<span class="badge unverified">Access not yet checked</span>' : '') +
         `</span></div><em>${esc(p.visit)}</em></button></li>`).join('');

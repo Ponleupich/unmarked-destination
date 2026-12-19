@@ -17,9 +17,13 @@ export function renderRoute(box, placeIds) {
   if (missing.length) console.warn('Route stops missing from places.json:', missing.join(', '));
 }
 
-const RAIN = [12, 7, 40, 77, 134, 155, 171, 160, 224, 257, 127, 45];
+// Average monthly rainfall at Phnom Penh in mm, 1982–2024, from the World Meteorological Organization,
+// the same figures as the Pages chat's guide (site/guides/weather.html). Dry season November to April.
+export const RAIN_SOURCE = 'https://worldweather.wmo.int/en/city.html?cityId=348';
+const RAIN = [20, 3, 63, 54, 117, 138, 149, 153, 253, 242, 94, 29];
 const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DRY = new Set([0, 1, 2, 3, 10, 11]);
 export function renderRain(box) {
-  box.innerHTML = RAIN.map((v, i) => `<div class="${DRY.has(i) ? 'dry' : ''}" title="${M[i]}: about ${v} mm"><small>${v}</small><span style="height:${(v / 257 * 78).toFixed(1)}%"></span>${M[i]}</div>`).join('');
+  const max = Math.max(...RAIN);
+  box.innerHTML = RAIN.map((v, i) => `<div class="${DRY.has(i) ? 'dry' : ''}"><small>${v}</small><span style="height:${(v / max * 78).toFixed(1)}%"></span>${M[i]}</div>`).join('');
 }

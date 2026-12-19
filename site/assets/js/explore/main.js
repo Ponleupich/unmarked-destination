@@ -32,7 +32,11 @@ function addToTrip(id) {
 }
 
 // ---- map: Google when the key works, otherwise the drawn map
-const pinItems = () => PLACES.map(p => ({ id: p.id, name: p.name, lat: p.lat, lon: p.lon, color: catOf[p.category]?.color || '#666', mark: null }));
+const pinItems = () => PLACES.map(p => ({
+  id: p.id, name: p.name, lat: p.lat, lon: p.lon, color: catOf[p.category]?.color || '#666',
+  gem: !p.popular, warn: !!p.advisory,
+  label: p.name + (p.advisory ? ', travel warning' : '') + (p.popular ? '' : ', hidden gem')
+}));
 const mapEvents = { onSelect: id => select(id, { fly: true }), onSelectService: id => selectService(id), onView: () => updateSvcHint() };
 // ---- phones: the panel is a bottom sheet over the map
 const header = document.querySelector('body > header');

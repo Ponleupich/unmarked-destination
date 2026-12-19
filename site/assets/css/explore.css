@@ -168,6 +168,9 @@ main>section .lede{font-size:18px;color:var(--mute);max-width:62ch;margin:14px 0
 .bars .dry span{background:var(--saffron)}
 .key{display:flex;gap:18px;font-size:14px;color:var(--mute);margin-top:14px;flex-wrap:wrap}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.key .kdry{background:var(--saffron)}.key .kwet{background:var(--water)}
+.tipgrid .more{margin-top:10px;font-weight:500}
+.seasons p a{color:var(--ink);font-weight:500}
 .note{font-size:13px;color:var(--mute);margin-top:8px}
 .seasons{display:grid;gap:22px}
 .seasons h3{font-size:22px}

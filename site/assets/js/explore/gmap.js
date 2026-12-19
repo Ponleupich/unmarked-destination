@@ -80,10 +80,10 @@ export async function createGoogleMap(box, { mapId = 'DEMO_MAP_ID', onSelect = (
     markers = {}; shownKey = '';
     for (const p of items) {
       const opts = { background: p.color, borderColor: '#ffffff', glyphColor: '#ffffff' };
-      if (p.mark === 'gem') opts[glyphKey] = '★';
+      if (p.gem) opts[glyphKey] = '★';
       const pin = new PinElement(opts);
       let content = nodeOf(pin);
-      if (p.mark === 'warn') {
+      if (p.warn) {
         const wrap = document.createElement('div');
         wrap.className = 'ud-gpin';
         const badge = document.createElement('span');
