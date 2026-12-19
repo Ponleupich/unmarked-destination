@@ -66,11 +66,12 @@ The site is built and tested but **not online yet**: it goes live when Cloudflar
 | 5. Place, province and guide pages | All steps done |
 | 6. Partners and money | All steps done. Waiting for the owner's setup in `docs/PARTNERS.md` |
 
-**Things only the owner can check** (Claude's machine cannot open the Cambodian government sites):
+**Things only the owner can check** (Claude's machine cannot open the Cambodian government sites, or the Australian, US and Canadian travel advice):
 
 - the list at the end of the Status section in `docs/workstreams/pages.md` (e-Visa price, e-Arrival card, Angkor pass, 2027 holidays, motorbike licence)
 - "What the owner should check on the ground" in `docs/SOURCES.md`
 - items marked ⚠️ in `docs/research/content-research-2026-12-18.md`
+- the Australian, US and Canadian advice for the Thai border area (links under "How to check it again" in `docs/research/thai-border-advice-2026-12-19.md`). Check again after 27 December 2026, when the ceasefire is one year old. Canada's Cambodia page may move from 50 km to 20 km, as its Thailand page did.
 
 ## 4. Run it on any computer
 
