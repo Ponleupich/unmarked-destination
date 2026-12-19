@@ -1,0 +1,9 @@
+# Riders' original GPS recordings stay on the owner's computer and are never committed:
+# they hold ride times, device names and often the start of a ride from someone's home.
+# tools/build_trails.py turns them into clean public copies in site/data/trails/. See docs/TRAILS-INTAKE.md.
+*.gpx
+*.GPX
+*.fit
+*.FIT
+*.kml
+*.kmz
