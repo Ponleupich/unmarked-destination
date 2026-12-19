@@ -1,0 +1,35 @@
+<div class="hero page-hero">
+  <div class="wrap">
+    {{breadcrumbs}}
+    <h1>{{name}}</h1>
+    <p class="lead">{{kicker}}</p>
+    <p class="badges">{{badges}}</p>
+  </div>
+</div>
+<div class="wrap page-grid">
+  <article class="page-main">
+    {{advisory}}
+    {{photos}}
+    <p class="intro">{{description}}</p>
+    <div class="actions">
+      <a class="btn" href="{{root}}plan.html" data-add-trip="{{id}}">Add to trip</a>
+      <a class="btn-secondary" href="{{root}}index.html#{{id}}">See on the map</a>
+      <a class="btn-secondary" href="{{gmaps}}" rel="noopener" target="_blank">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+    <p class="added-note" data-added-note hidden role="status"></p>
+    <h2>Good to know</h2>
+    {{facts}}
+    {{photo_spots}}
+    {{nearby}}
+    {{services}}
+    {{sources}}
+    <p class="updated">Last updated {{updated}}. Opening times, prices and roads change often in Cambodia, so check before you go.</p>
+    <p><a class="btn-secondary" href="{{report}}">Report a change</a></p>
+  </article>
+  <aside class="page-side" aria-label="Location">
+    <figure class="locmap">
+      {{map}}
+      <figcaption>{{map_caption}}</figcaption>
+    </figure>
+  </aside>
+</div>

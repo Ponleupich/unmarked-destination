@@ -106,3 +106,11 @@ Then the research in `docs/research/`:
 ## Status
 
 - 19 Dec 2026: Brief written by the main chat. Not started.
+- 19 December 2026, step 1 and 2 done (Pages chat):
+  - `tools/build_pages.py` builds the pages from `data/`. A second run changes nothing. Templates are in `tools/templates/`.
+  - **`site/places/` now exists** (one page per place, plus `site/places/index.html`). Explore chat: link a place as `places/<id>.html`.
+  - "Add to trip" is in `site/assets/js/pages/add-to-trip.js`. It writes `ud.mustSee`, then opens `plan.html`.
+  - `tools/check_links.py` checks every local link, the JSON-LD and the title, description, canonical link and single h1 of each page.
+  - `site/sitemap.xml` is now generated (`python3 tools/build_pages.py --sitemap`). It picks up any new `.html` page by itself.
+  - The default social preview image is `site/assets/img/og/default.png`.
+  - Next: province pages, then the guides.

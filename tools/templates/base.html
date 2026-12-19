@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="{{og_type}}">
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{og_image}}">
+<meta property="og:image:alt" content="{{og_image_alt}}">
+<meta property="og:site_name" content="Unmarked Destination">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{root}}assets/css/site.css">
+<link rel="stylesheet" href="{{root}}assets/css/pages.css">
+{{jsonld}}{{head_extra}}</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="logo" href="{{root}}index.html"><img src="{{root}}favicon.svg" alt="">Unmarked Destination</a>
+    <nav aria-label="Main">{{nav}}</nav>
+  </div>
+</header>
+<main id="main">
+{{body}}
+</main>
+<footer>
+  <div class="wrap">
+    <span>Unmarked Destination, a travel guide to Cambodia.</span>
+    <nav aria-label="Footer"><a href="{{root}}about.html">About</a><a href="{{root}}contact.html">Contact</a><a href="{{root}}privacy.html">Privacy policy</a><a href="{{root}}terms.html">Terms of use</a></nav>
+  </div>
+</footer>
+{{scripts}}</body>
+</html>

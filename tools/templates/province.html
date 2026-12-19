@@ -1,0 +1,27 @@
+<div class="hero page-hero">
+  <div class="wrap">
+    {{breadcrumbs}}
+    <h1>{{name}}</h1>
+    <p class="lead">{{kicker}}</p>
+  </div>
+</div>
+<div class="wrap page-grid">
+  <article class="page-main">
+    {{advisory}}
+    {{intro}}
+    {{places}}
+    {{stay}}
+    {{getting_there}}
+    {{trips}}
+    {{sources}}
+    <p class="updated">Last updated {{updated}}.</p>
+    <p><a class="btn-secondary" href="{{report}}">Report a change</a></p>
+  </article>
+  <aside class="page-side" aria-label="Map of {{name}}">
+    <figure class="locmap">
+      {{map}}
+      <figcaption>{{map_caption}}</figcaption>
+    </figure>
+    <p><a class="btn-secondary" href="{{root}}index.html">Open the full map</a></p>
+  </aside>
+</div>
