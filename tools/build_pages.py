@@ -26,7 +26,7 @@ Standard library only.
 import argparse, html, json, math, re, subprocess, sys
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
@@ -380,6 +380,8 @@ def sources_block(sources, checked=None, heading='Sources'):
         url = s.get('url', '')
         host = re.sub(r'^https?://(www\.)?', '', url).split('/')[0]
         name = s.get('name') or SOURCE_NAMES.get(host, host)
+        if not s.get('name') and host.endswith('wikipedia.org') and '/wiki/' in url:
+            name = 'Wikipedia: ' + unquote(url.split('/wiki/', 1)[1]).replace('_', ' ')
         note = f' {esc(s["note"])}' if s.get('note') else ''
         if url:
             items.append(f'<li><a href="{esc(url)}" rel="noopener">{esc(name)}</a>{note}</li>')

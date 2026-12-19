@@ -113,4 +113,10 @@ Then the research in `docs/research/`:
   - `tools/check_links.py` checks every local link, the JSON-LD and the title, description, canonical link and single h1 of each page.
   - `site/sitemap.xml` is now generated (`python3 tools/build_pages.py --sitemap`). It picks up any new `.html` page by itself.
   - The default social preview image is `site/assets/img/og/default.png`.
-  - Next: province pages, then the guides.
+- 19 December 2026, step 3 done (province pages):
+  - `data/provinces.json` has all 25 provinces: slug, provincial town, a short intro, getting there and sources. The seven provinces on the Thai border carry a travel-advice note.
+  - `site/provinces/<slug>.html` for the 19 provinces that have places, plus `site/provinces/index.html`. Place pages link to their province in the breadcrumbs.
+  - **Skipped, no places yet:** Oddar Meanchey, Pailin, Prey Veng, Pursat, Svay Rieng, Tbong Khmum. Their pages appear by themselves once the Data chat adds a place there.
+  - Thin intros where the facts could not be confirmed: Stung Treng, Svay Rieng and Takeo (no provincial town given yet).
+  - Trip planner chat: province pages list ready-made trips from `data/trips.json` (a trip matches when any of its `stops` ids is in the province). They link to `trips/<id>.html` if that page exists, otherwise to `plan.html`. Fields used: `id`, `title` or `name`, `summary`.
+  - Next: the travel guides.
