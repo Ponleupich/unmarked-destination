@@ -21,7 +21,7 @@ python3 tools/build_data.py
 
 ## How it is published
 
-Plain static files with no build step on the server. Cloudflare Pages publishes the `site/` folder from the `main` branch (framework None, no build command, output directory `site`).
+Plain static files with no build step on the server. Cloudflare Pages publishes the `site/` folder from the `main` branch (framework None, build command `exit 0`, which means nothing to build, output directory `site`).
 
 ## Credits
 

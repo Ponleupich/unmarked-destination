@@ -239,7 +239,7 @@ The look is clean and professional, built on the existing brand: river teal `#0e
   - Styles are `site/assets/css/site.css` plus one file per feature in `site/assets/css/`.
 - **Data** is JSON in `data/` (see `docs/DATA.md`).
   - Python scripts in `tools/` (standard library only) check it, write the public copies to `site/data/`, and generate the static place, province and trail pages.
-  - Their output is committed, so Cloudflare Pages needs no build command.
+  - Their output is committed, so Cloudflare Pages has nothing to build. Its build command is `exit 0`, which Cloudflare recommends so the Pages Functions in `functions/` are deployed.
 - **Maps** use the Google Maps JavaScript API (Maps, Advanced Markers, and Directions only on request).
   - Marker clustering uses `@googlemaps/markerclusterer`, copied into `site/assets/vendor/` at an exact version with its licence. No script CDNs.
   - Cost control: clustering, lazy loading, cached directions, and a daily quota cap plus budget alert in Google Cloud.

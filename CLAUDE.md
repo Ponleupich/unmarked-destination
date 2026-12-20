@@ -24,7 +24,7 @@ The shared rules for every AI and developer are in AGENTS.md, included here:
 
 - Cloudflare Pages connected to this repo, with these settings:
   - framework preset: None
-  - build command: none
+  - build command: `exit 0` (nothing to build; Cloudflare recommends it so `functions/` is deployed too)
   - build output directory: `site`
 
   Every push to `main` goes live.

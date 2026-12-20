@@ -62,7 +62,7 @@ The site is built and tested but **not online yet**: it goes live when Cloudflar
 | 1. Explore map | All 9 steps done |
 | 2. Trip planner | Done except exact road routing, which needs a Google routing API switched on later |
 | 3. Off-road and trails | All steps done. Waiting for the first real GPS track |
-| 4. Places and services data | Session 1 is finishing its last round (108 places, 13 services). Session 2 started on 20 December 2026 on the "unmarked-destination" cloud environment, which can open Wikipedia, Wikidata, Commons and gov.uk: photos first, then the remaining places and services |
+| 4. Places and services data | Session 1 finished on 20 December 2026 (108 places, 13 services) and has stopped. Session 2 started on 20 December 2026 on the "unmarked-destination" cloud environment, which can open Wikipedia, Wikidata, Commons and gov.uk: photos first, then the remaining places and services |
 | 5. Place, province and guide pages | All steps done |
 | 6. Partners and money | All steps done. Waiting for the owner's setup in `docs/PARTNERS.md` |
 
@@ -163,15 +163,24 @@ unmarked-destination/
 
 **Do step 3 first.** On 20 December 2026 the Google Maps key also worked from an unrelated website. Anyone can read the key in the public repository and on the site. Until it is locked, someone else could use it and Google would bill you.
 
-1. **Put the site online with Cloudflare Pages** (about 10 minutes):
-   1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git.
-   2. Choose `Ponleupich/unmarked-destination`.
-   3. Enter these settings:
+1. **Put the site online with Cloudflare Pages** (about 10 minutes, free). Checked against Cloudflare's documentation on 20 December 2026. Button names can differ a little on your screen.
+   1. Sign in at `dash.cloudflare.com`, or create an account at `dash.cloudflare.com/sign-up`.
+   2. Click "Workers & Pages" in the left menu, then "Create application".
+   3. Skip the big options at the top, because they make a Worker, not a Pages site. Scroll to the very bottom and click the Pages link ("Get started" or "Continue to Pages"). Older screens have a "Pages" tab instead.
+   4. Click "Import an existing Git repository", then "GitHub". On GitHub:
+      - Approve "Cloudflare Workers and Pages".
+      - If GitHub asks where to install it, choose "Only select repositories", then `unmarked-destination`.
+   5. Back in Cloudflare, pick `Ponleupich` and `unmarked-destination`, then click "Begin setup".
+   6. Enter these settings:
+      - Project name: `unmarked-destination`. It becomes the address `unmarked-destination.pages.dev`, which can never be renamed. If someone already has that name, Cloudflare adds a few characters.
       - Production branch: `main`
       - Framework preset: None
-      - Build command: leave empty
+      - Build command: `exit 0`. It means "nothing to build", and Cloudflare recommends it so the business form's code in `functions/` is included.
       - Build output directory: `site`
-   4. Save and Deploy. You get an address like `unmarked-destination.pages.dev`.
+      - Root directory: leave empty
+   7. Click "Save and Deploy", wait until it says the deployment succeeded, then click "Continue to project". **Write down the live address exactly** as it shows there.
+   8. Add that address to the Google Maps key (step 3), wait about 5 minutes, then open the site. The home page map should be a Google map, with the Google logo in a corner. If you see the drawn map with a note saying Google did not accept the key, the address is not in the key's list yet.
+   9. Open the live address with `/api/apply` added at the end. Seeing `{"ok":false,"error":"method"}` means the form code is running.
 2. **Buy the domain** in Cloudflare (Domain Registration → Register), then Pages project → Custom domains → add `unmarkeddestination.com` and `www.unmarkeddestination.com`.
 3. **Protect the Google Maps key** (Google Cloud → APIs & Services → Credentials → your key):
    1. Websites: your domain, the `pages.dev` address, `http://localhost:8000/*` and `http://localhost:8001/*`.
