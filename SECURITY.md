@@ -18,8 +18,14 @@ Plain rules for the owner and for any AI or developer working on this project. R
    - `https://www.unmarkeddestination.com/*`
    - `https://unmarked-destination.pages.dev/*` and `https://*.unmarked-destination.pages.dev/*` (use your real Pages project name)
    - `http://localhost:8000/*` and `http://localhost:8001/*` (testing on your computer)
+
+   Add each address only once it is yours: the domain after you buy it, the `pages.dev` name once Cloudflare shows it. Whoever owns an address on the list can use the key. Never add `*`, `*.pages.dev/*`, `*.dev/*`, `*.workers.dev/*` or a claude.ai address. `*.example.com/*` does not cover `example.com` itself, so the bare domain needs its own line. Step-by-step clicks are in HANDOVER.md, section 7, step 3.
 2. **API restriction:** only the Maps JavaScript API, plus any other Maps API the site actually uses later (for example the Routes API for road directions).
-3. **Spending guard:** a budget alert (Billing → Budgets & alerts, for example US$10 a month) and a daily quota cap on the Maps JavaScript API (for example 1,000 map loads a day; raise it when traffic grows).
+3. **Spending guard:**
+   - A budget alert (Billing → Budgets & alerts, "Alerts only", for example US$10 a month). It only sends emails, sometimes a day late. It never stops charges.
+   - A daily quota cap on the Maps JavaScript API ("Map loads per day"), which is the only hard stop. 300 a day (about 9,300 a month) stays inside Google's 10,000 free map loads a month (in place since 1 March 2025). After that a load costs US$7 per 1,000, so 1,000 a day could cost about US$140 a month. Raise the cap, and the budget with it, only when visits grow.
+
+Website restrictions only stop other websites in normal browsers, because a script can fake the address it reports. That is why the API restriction and the daily cap also matter. Requests that fail the key check do not count against the quota.
 
 **Everything else is a secret and never goes in the repo:** Cloudflare API tokens, Turnstile secret keys, database passwords, affiliate API keys, email passwords, service-account files.
 

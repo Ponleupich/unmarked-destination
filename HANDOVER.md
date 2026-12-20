@@ -179,13 +179,37 @@ unmarked-destination/
       - Build output directory: `site`
       - Root directory: leave empty
    7. Click "Save and Deploy", wait until it says the deployment succeeded, then click "Continue to project". **Write down the live address exactly** as it shows there.
-   8. Add that address to the Google Maps key (step 3), wait about 5 minutes, then open the site. The home page map should be a Google map, with the Google logo in a corner. If you see the drawn map with a note saying Google did not accept the key, the address is not in the key's list yet.
+   8. Add that address to the Google Maps key (step 3, sub-step 10), wait about 5 minutes, then open the site. The home page map should be a Google map, with the Google logo in a corner. If you see the drawn map with a note saying Google did not accept the key, the address is not in the key's list yet.
    9. Open the live address with `/api/apply` added at the end. Seeing `{"ok":false,"error":"method"}` means the form code is running.
-2. **Buy the domain** in Cloudflare (Domain Registration → Register), then Pages project → Custom domains → add `unmarkeddestination.com` and `www.unmarkeddestination.com`.
-3. **Protect the Google Maps key** (Google Cloud → APIs & Services → Credentials → your key):
-   1. Websites: your domain, the `pages.dev` address, `http://localhost:8000/*` and `http://localhost:8001/*`.
-   2. API: Maps JavaScript API only.
-   3. Add a budget alert in Billing.
+2. **Buy the domain** in Cloudflare (Domain Registration → Register), then Pages project → Custom domains → add `unmarkeddestination.com` and `www.unmarkeddestination.com`. Then add the domain to the Google Maps key (step 3, sub-step 10).
+3. **Lock the Google Maps key** (about 15 minutes, free). Checked against Google's documentation on 20 December 2026. Some button names come from guides rather than Google's own pages, so they can differ a little on your screen.
+   1. Go to `console.cloud.google.com` and check that your Maps project's name shows at the top.
+   2. Open the menu (three lines, top left), then "Google Maps Platform", then "Keys & Credentials". If you can't find it, type "Keys & Credentials" in the search bar at the top. The same keys are also under "APIs & Services", then "Credentials".
+   3. Click the name of the key the site uses. It starts with `AIzaSyCi9v` and ends with `6vI`. If you have more than one key, click "Show key" on each one to compare. This opens the "Edit API key" page.
+   4. Under "Application restrictions" (newer screens: "Key restrictions", then "Set an application restriction"), choose "Websites".
+   5. Under "Website restrictions", click "Add", type one line exactly as written, then click "Done". For now, add only these two:
+      - `http://localhost:8000/*`
+      - `http://localhost:8001/*`
+
+      Add the other addresses later, once they are yours (sub-step 10). Never type `*`, `*.pages.dev/*`, `*.dev/*` or `*.workers.dev/*`, and never add a claude.ai address. Those would let other people's websites use your key.
+   6. Under "API restrictions", choose "Restrict key". In the "Select APIs" list, tick only "Maps JavaScript API", untick anything else, and click "OK". If "Maps JavaScript API" is not in the list, you are probably in the wrong project.
+   7. Click "Save" at the bottom of the page. Wait about 5 minutes, then ask Claude: "Check my locked key". Claude tests the key from an unrelated website, where it should now fail, and from the local preview addresses, where it should still work.
+   8. **Budget email.** Open the menu, then "Billing", then "Budgets & alerts" (under "Cost management"), then "Create budget":
+      - Define: keep "Alerts only". Do not choose "Spend cap enforcement", because it does not cover Google Maps. Name it "Maps monthly", then click "Next".
+      - Scope: keep "Monthly", choose your Maps project, then click "Next".
+      - Amount: choose "Specified amount", type 10, then click "Next". The amount is in your billing account's currency.
+      - Actions: keep the alerts at 50%, 90% and 100% with "Trigger on" set to "Actual". Tick "Email alerts to billing admins and users", then click "Finish".
+
+      A budget only sends emails, sometimes a day late. It does not stop charges.
+   9. **Daily cap, the only real stop** (recommended). Open the menu, then "APIs & Services", then "Enabled APIs & services", click "Maps JavaScript API", and open the "Quotas & System Limits" tab. If a Google Maps Platform page opens instead, use "Google Maps Platform", then "Quotas", and choose "Maps JavaScript API".
+      - Find "Map loads per day", tick its box and click "Edit".
+      - Type 300, click "Done", then "Submit request".
+      - 300 a day (9,300 a month) stays inside Google's 10,000 free map loads a month. When the cap is reached, Google Maps stops until the daily reset at 3 pm Cambodia time (2 pm from mid-March to early November). Raise it only when visits grow.
+      - If there is no per-day line, tell Claude. Then the budget email is your only alarm.
+   10. **Later, add the real addresses**, exactly as written. Click "Save" each time, and ask Claude to check again.
+       - After step 1, your `pages.dev` address, twice. Copy the name exactly as Cloudflare shows it: `https://unmarked-destination.pages.dev/*` and `https://*.unmarked-destination.pages.dev/*` (the second covers Cloudflare's preview copies).
+       - After step 2, your domain: `https://unmarkeddestination.com/*` and `https://www.unmarkeddestination.com/*`. Only add it once you own it, because whoever owns an address on the list can use the key.
+   11. **Optional: check for past misuse.** The key was open and public until now. "Google Maps Platform", then "Metrics", can group the last 30 days of use by "Domain". A website you don't recognise means someone else used the key. If so, ask Claude about making a new key.
 4. **Turn on two-factor sign-in** for GitHub, Cloudflare and Google.
 5. **Decide whether to make the GitHub repository private.** Recommended.
 6. **After the domain works:**

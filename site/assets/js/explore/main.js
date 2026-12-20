@@ -80,7 +80,11 @@ async function useGoogle(key) {
   mapKind = 'google-loading';
   try {
     const { loadGoogle, createGoogleMap } = await import('./gmap.js');  // loaded only when needed
-    await loadGoogle(key, { onAuthFail: () => useDrawn('Google Maps did not accept the API key, so the drawn map is shown instead. Check the key and its allowed websites in assets/js/config.js.') });
+    await loadGoogle(key, { onAuthFail: () => {
+      // For the owner: the allowed websites are set on the key in Google Cloud, not in config.js.
+      console.warn(`Google Maps refused the key at ${location.origin}. If Google's error above says RefererNotAllowedMapError, add this address to the key's website list in Google Cloud (HANDOVER.md, section 7, step 3).`);
+      useDrawn('Google Maps did not accept the API key, so the drawn map is shown instead.');
+    } });
     if (mapKind !== 'google-loading') return;
     const api = await createGoogleMap(canvas, { mapId: window.CONFIG?.googleMapId || 'DEMO_MAP_ID', serviceZoom: SERVICE_ZOOM, ...mapEvents });
     if (mapKind !== 'google-loading') { api.destroy(); return; }
