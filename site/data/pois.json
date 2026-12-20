@@ -116,5 +116,136 @@
    "https://en.wikipedia.org/wiki/Cambodia%E2%80%93Laos_border",
    "https://recberlin.mfaic.gov.kh/en-us/border-crossings"
   ]
+ },
+ {
+  "id": "hospital-calmette",
+  "name": "Calmette Hospital",
+  "type": "hospital",
+  "province": "Phnom Penh",
+  "lat": 11.58132,
+  "lon": 104.91582,
+  "description": "A large public teaching hospital on Monivong Boulevard, run by the Ministry of Health with support from France. One of the main hospitals foreigners are referred to in Phnom Penh.",
+  "verified": false,
+  "addedOn": "2026-12-20",
+  "updatedOn": "2026-12-20",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Calmette_Hospital",
+   "https://www.gov.uk/government/publications/cambodia-list-of-medical-and-dental-services--2/medical-and-dental-services-and-psychiatric-care-in-cambodia"
+  ]
+ },
+ {
+  "id": "hospital-khmer-soviet",
+  "name": "Khmer-Soviet Friendship Hospital",
+  "type": "hospital",
+  "province": "Phnom Penh",
+  "lat": 11.54484,
+  "lon": 104.90402,
+  "description": "A public hospital run by the Ministry of Health, opened in 1960 on Street 271 in the south of Phnom Penh.",
+  "verified": false,
+  "addedOn": "2026-12-20",
+  "updatedOn": "2026-12-20",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Khmer%E2%80%93Soviet_Friendship_Hospital"
+  ]
+ },
+ {
+  "id": "hospital-angkor-children",
+  "name": "Angkor Hospital for Children",
+  "type": "hospital",
+  "province": "Siem Reap",
+  "lat": 13.3581,
+  "lon": 103.8562,
+  "description": "A non-profit children’s hospital in central Siem Reap, at the corner of Tep Vong and Um Chhay streets. It treats children only.",
+  "contact": {
+   "website": "https://angkorhospital.org/"
+  },
+  "verified": false,
+  "addedOn": "2026-12-20",
+  "updatedOn": "2026-12-20",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Angkor_Hospital_for_Children",
+   "https://angkorhospital.org/?p=357"
+  ]
+ },
+ {
+  "id": "border-poipet",
+  "name": "Poipet–Aranyaprathet border crossing (Thailand)",
+  "type": "border",
+  "province": "Banteay Meanchey",
+  "lat": 13.6598,
+  "lon": 102.5526,
+  "description": "Formerly the busiest land crossing to Thailand, on the road to Bangkok. Thai land crossings have been closed since June 2025 and remained shut in December 2026.",
+  "advisory": {
+   "text": "Closed. All land crossings between Cambodia and Thailand have been closed since June 2025, and in December 2026 there was still no date to reopen. The crossing is inside the zone where the UK government advises against all but essential travel (within 20 km of the border), and the UK also warns of landmines and other unexploded ordnance there. Check current travel advice before you go.",
+   "source": "https://www.gov.uk/foreign-travel-advice/cambodia",
+   "checkedOn": "2026-12-20"
+  },
+  "verified": false,
+  "addedOn": "2026-12-20",
+  "updatedOn": "2026-12-20",
+  "sources": [
+   "https://dlca.logcluster.org/print-preview-current-section/1848",
+   "https://d10.dlca.logcluster.org/node/2414",
+   "https://www.waymarking.com/waymarks/wm9ZDC_Poipet_Cambodia_Aranyaprathet_Thailand_on_National_Highway_5Thailand",
+   "https://en.wikipedia.org/wiki/Poipet",
+   "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/"
+  ]
+ },
+ {
+  "id": "border-osmach",
+  "name": "O'Smach–Chong Chom border crossing (Thailand)",
+  "type": "border",
+  "province": "Oddar Meanchey",
+  "lat": 14.41,
+  "lon": 103.69417,
+  "description": "A northern crossing to Surin province in Thailand. Closed, like all Thai land crossings, since June 2025.",
+  "advisory": {
+   "text": "Closed. All land crossings between Cambodia and Thailand have been closed since June 2025, and in December 2026 there was still no date to reopen. The crossing is inside the zone where the UK government advises against all but essential travel (within 20 km of the border), and the UK also warns of landmines and other unexploded ordnance there. Check current travel advice before you go.",
+   "source": "https://www.gov.uk/foreign-travel-advice/cambodia",
+   "checkedOn": "2026-12-20"
+  },
+  "verified": false,
+  "addedOn": "2026-12-20",
+  "updatedOn": "2026-12-20",
+  "sources": [
+   "https://www.khaosodenglish.com/politics/2026/12/12/anutin-rules-out-border-reopening-as-thailand-and-cambodia-pursue-bilateral-talks/",
+   "https://en.wikipedia.org/wiki/O_Smach"
+  ]
+ },
+ {
+  "id": "pier-phnom-penh-passenger",
+  "name": "Phnom Penh Passenger and Tourist Terminal (Sisowath Quay)",
+  "type": "boat-pier",
+  "province": "Phnom Penh",
+  "lat": 11.5751,
+  "lon": 104.9272,
+  "description": "The public riverside passenger terminal on Sisowath Quay. Fast boats to Chau Doc in Vietnam arrive on the quay; the boat to Siem Reap (arriving at Chong Kneas) is not reliably available, so check before planning on it.",
+  "verified": false,
+  "addedOn": "2026-12-20",
+  "updatedOn": "2026-12-20",
+  "sources": [
+   "https://www.waymarking.com/waymarks/WMCREY_Passenger_and_Tourist_TerminalPhnom_Penh_Cambodia",
+   "https://dlca.logcluster.org/node/1943",
+   "https://www.phnompenhpost.com/business/capitals-port-build-new-passenger-hub",
+   "https://asocialnomad.com/cambodia/phnom-penh-to-chau-doc/"
+  ]
+ },
+ {
+  "id": "pier-sihanoukville-port",
+  "name": "Sihanoukville Autonomous Port (tourist pier / ferry terminal)",
+  "type": "boat-pier",
+  "province": "Preah Sihanouk",
+  "lat": 10.6455,
+  "lon": 103.497,
+  "description": "The main seaport of Sihanoukville, northwest of the old Serendipity pier. Since 2023 the island speed ferries to Koh Rong and Koh Rong Sanloem leave from its tourist gate; check your ticket for the exact gate.",
+  "verified": false,
+  "addedOn": "2026-12-20",
+  "updatedOn": "2026-12-20",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sihanoukville_Autonomous_Port",
+   "https://latitude.to/articles-by-country/kh/cambodia/76288/sihanoukville-autonomous-port",
+   "https://movetocambodia.com/?p=841107",
+   "https://www.ferryscanner.com/en/ferry-routes/ferry-sihanoukville-autonomous-port-koh-rong-all-ports"
+  ]
  }
 ]
