@@ -1,12 +1,12 @@
 # Sources for places and services
 
-Kept by the Data chat. Last updated 19 December 2026.
+Kept by the Data chat. Last updated 20 December 2026.
 
 This page lists where the facts in `data/places.json` and `data/pois.json` come from, how far each kind of source can be trusted, and what still needs checking on the ground. Every record lists its own links in `sources`. The private `notes` field (never published) says where each map point came from.
 
 ## How the research was done (December 2026)
 
-- Claude's cloud machine **cannot open** Wikipedia, Wikidata, Wikimedia Commons or the `.gov.kh` sites. All research on 19 December 2026 used **web search results** instead: the search shows a summary of each page, and the facts and coordinates were taken from those summaries.
+- Claude's cloud machine **cannot open** Wikipedia, Wikidata, Wikimedia Commons or the `.gov.kh` sites. All research on 19 and 20 December 2026 used **web search results** instead: the search shows a summary of each page, and the facts and coordinates were taken from those summaries.
 - Coordinates were only used when a search result stated them for that exact place. Nothing was measured or guessed from a map, and nothing was taken from Google Maps.
 - When two sources disagreed, both are in `notes` and the choice is explained.
 - A place with no sourced coordinates was **not added** yet. It waits in the list at the end of `docs/workstreams/data.md`.
@@ -46,7 +46,13 @@ Most important first.
    - Preah Khan of Kompong Svay (two points about 6 km apart)
    - Phnom Da (the pin is near Angkor Borei town, the hill is a few km south)
    - Phnom Santuk (two sources about 6 km apart)
+   - Banteay Prei Nokor (the only point found is an unsourced comment on a Wikipedia talk page)
+   - Ba Phnom (the pin is the ancient city of Vyadhapura, not the hill or pagoda)
+   - Longvek (gazetteer point for the village named Longveaek)
+   - Memot earthworks (pinned on Memot town; the earthworks are around it)
 3. **Islands and parks** are pinned on their centre, not the pier: Koh Rong, Koh Rong Sanloem, Koh Russei, Koh Thmei, Koh Tonsay, Koh Kong Krao, Ream, Virachey. A pier or visitor-centre point would help the planner.
-4. **Base towns** whose hotels were not confirmed by a source: Samraong, Pailin, Pursat, Sisophon, Prey Veng, Svay Rieng, Kampong Chhnang, Stung Treng, Preah Vihear town.
+4. **Base towns** whose hotels were not confirmed by a source: Samraong, Pailin, Pursat, Sisophon, Prey Veng, Svay Rieng, Kampong Chhnang, Stung Treng, Preah Vihear town, Suong, Ta Khmao, Takeo, Sre Ambel (one listed guesthouse).
 5. **Things that change:** Otres Beach and Sihanoukville (heavy building since 2018), the Mekong Discovery Trail (details from about 2010), Virachey treks (about 2009), Sokha Beach (mostly a private resort), Kbal Chhay road.
-6. **Prices and opening hours** are not stored. The Angkor pass, Koh Ker and Kulen fees appear in research notes only and must be checked on the official sites before they go on a page.
+6. **Services:** the Sihanoukville ferries now leave from the Autonomous Port's tourist gate (Move to Cambodia, 2023), but some booking sites still name the old Serendipity pier. The O'Smach crossing is pinned on the town. Check both.
+7. **Pailin and Svay Rieng** still have only 2 places each: no third sight with published coordinates was found. A place you know there, with a location you have checked, would fill the gap.
+8. **Prices and opening hours** are not stored. The Angkor pass, Koh Ker and Kulen fees appear in research notes only and must be checked on the official sites before they go on a page.
