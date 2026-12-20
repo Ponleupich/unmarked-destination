@@ -18,8 +18,13 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "bus",
+    "car",
+    "motorbike",
+    "bicycle"
+   ]
   },
   "photos": [],
   "photoSpots": [],
@@ -30,11 +35,12 @@
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-19",
+  "updatedOn": "2026-12-20",
   "sources": [
    "https://en.wikipedia.org/wiki/Angkor_Wat",
    "https://www.latlong.net/place/angkor-wat-cambodia-33902.html",
-   "https://helloangkor.com/angkor-ticket-prices/"
+   "https://helloangkor.com/angkor-ticket-prices/",
+   "https://renown-travel.com/cambodia/angkor/gettingaround.html"
   ]
  },
  {
@@ -56,8 +62,13 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "bus",
+    "car",
+    "motorbike",
+    "bicycle"
+   ]
   },
   "photos": [],
   "photoSpots": [],
@@ -67,10 +78,11 @@
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-19",
+  "updatedOn": "2026-12-20",
   "sources": [
    "https://en.wikipedia.org/wiki/Bayon",
-   "https://seaarts.sac.or.th/artwork/558?lang=en"
+   "https://seaarts.sac.or.th/artwork/558?lang=en",
+   "https://renown-travel.com/cambodia/angkor/gettingaround.html"
   ]
  },
  {
@@ -92,8 +104,13 @@
   "bestMonths": [],
   "seasonNote": "",
   "access": {
-   "surface": "",
-   "vehicles": []
+   "surface": "paved",
+   "vehicles": [
+    "bus",
+    "car",
+    "motorbike",
+    "bicycle"
+   ]
   },
   "photos": [],
   "photoSpots": [],
@@ -103,10 +120,11 @@
   ],
   "verified": false,
   "addedOn": "2026-12-15",
-  "updatedOn": "2026-12-19",
+  "updatedOn": "2026-12-20",
   "sources": [
    "https://en.wikipedia.org/wiki/Ta_Prohm",
-   "https://www.latlong.net/place/ta-prohm-siem-riap-cambodia-27263.html"
+   "https://www.latlong.net/place/ta-prohm-siem-riap-cambodia-27263.html",
+   "https://renown-travel.com/cambodia/angkor/gettingaround.html"
   ]
  },
  {
@@ -3233,6 +3251,7 @@
   "access": {
    "surface": "paved",
    "vehicles": [
+    "bus",
     "car",
     "motorbike",
     "bicycle"
@@ -3245,10 +3264,11 @@
   ],
   "verified": false,
   "addedOn": "2026-12-19",
-  "updatedOn": "2026-12-19",
+  "updatedOn": "2026-12-20",
   "sources": [
    "https://en.wikipedia.org/wiki/Preah_Khan",
-   "https://www.lonelyplanet.com/points-of-interest/preah-khan/500590"
+   "https://www.lonelyplanet.com/points-of-interest/preah-khan/500590",
+   "https://renown-travel.com/cambodia/angkor/gettingaround.html"
   ]
  },
  {
