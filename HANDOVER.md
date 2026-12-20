@@ -1,6 +1,6 @@
 # Handover: start here
 
-Last updated 19 December 2026. Use this file when you move the project to another computer or another AI, or when a new person joins. Never write passwords or secret keys in this file. It is in the repository.
+Last updated 20 December 2026. Use this file when you move the project to another computer or another AI, or when a new person joins. Never write passwords or secret keys in this file. It is in the repository.
 
 ## 1. What this is
 
@@ -20,28 +20,28 @@ Last updated 19 December 2026. Use this file when you move the project to anothe
 | Hosting | Cloudflare Pages, connected to the GitHub repo | **To do** (step 1 below) |
 | Domain | `unmarkeddestination.com`, buy it at Cloudflare Registrar | **To do** |
 | Email | `hello@unmarkeddestination.com` through Cloudflare Email Routing, forwarding to the owner's own inbox | **To do** |
-| Google Maps | Google Cloud project with the Maps JavaScript API. Browser key and Map ID are in `site/assets/js/config.js` | Key works. **Restrictions and budget alert to do** |
+| Google Maps | Google Cloud project with the Maps JavaScript API. Browser key and Map ID are in `site/assets/js/config.js` | Key works. **Not locked yet:** on 20 December 2026 it also worked from an unrelated website. Lock it first (section 7, step 3) |
 | Visitor statistics | Cloudflare Web Analytics | **To do** |
 | Search | Google Search Console (add the domain, submit `sitemap.xml`) | **To do** |
-| Preview | Claude artifact "Unmarked Destination" (private to the owner) | Done |
-| AI work | One main planning chat plus 6 workstream chats in Claude Code, tagged `unmarked-destination` | Running |
+| Preview | Claude artifact "Unmarked Destination" (private to the owner) | Done. It always shows the drawn map, because claude.ai previews block Google Maps |
+| AI work | One main planning chat plus one chat per workstream in Claude Code, tagged `unmarked-destination` (Data is on its second session) | Running |
 
 Passwords and 2FA recovery codes belong in your password manager, not here.
 
-## 3. Status on 19 December 2026
+## 3. Status on 20 December 2026
 
 The site is built and tested but **not online yet**: it goes live when Cloudflare Pages is connected (section 7, step 1).
 
 **Built so far:**
 
-- **Explore map** (home page): 88 places in 24 provinces (none yet in Tbong Khmum), on Google Maps or the drawn backup map.
+- **Explore map** (home page): 108 places in all 25 provinces, on Google Maps or the drawn backup map.
   - Filters: category, travel style, popular or hidden gems, in season, new, photo spots, reachable by, and province.
   - Search with suggestions.
   - A place panel with a travel warning where one applies.
-  - A services layer (3 airports and 3 border crossings so far), off by default.
+  - A services layer (13 so far: 5 border crossings, 3 airports, 3 hospitals and 2 boat piers), off by default.
   - Pins group together when zoomed out. On phones the map is full screen with a sheet you can drag up.
   - The address remembers the open place and filters, so any view can be shared as a link.
-- **Pages:** one page per place (88), one per province (24), 11 travel guides, a season calendar (`seasons.html`) and a generated `sitemap.xml`.
+- **Pages:** one page per place (108), one per province (25), 11 travel guides, a season calendar (`seasons.html`) and a generated `sitemap.xml`.
 - **Trip planner** (`plan.html`):
   - A 4-step form, then day-by-day plans with a timeline (drive, rest breaks, visits, lunch, photo stops, where to sleep).
   - A map, editing, share links, a GPX file, printing, and "Open in Google Maps" for each day.
@@ -50,7 +50,7 @@ The site is built and tested but **not online yet**: it goes live when Cloudflar
 - **Off-road:** the trails directory, the trail page generator with a safety block, and the GPS-track intake process (`docs/TRAILS-INTAKE.md`). There are no trails yet: each one needs a real GPS recording.
 - **For businesses:** the partner page and application form. Until Cloudflare D1 and Turnstile are set up, the form offers "Email my application" instead. Partner pages are built once a partner exists. Booking links are built but all switched off.
 - **Travel warnings:**
-  - 8 places and 7 border provinces carry a warning about the Thai border area.
+  - 9 places and 7 border provinces carry a warning about the Thai border area.
   - The UK advice (against all but essential travel within 20 km of the Thai land border) was checked on gov.uk itself on 19 December 2026. See `docs/research/thai-border-advice-2026-12-19.md`.
 - **Safety and quality:** security headers, a local test server, data and link checkers, and unit and browser tests for every part.
 - **Research notes** are in `docs/research/`, and the sources for the places are in `docs/SOURCES.md`.
@@ -62,7 +62,7 @@ The site is built and tested but **not online yet**: it goes live when Cloudflar
 | 1. Explore map | All 9 steps done |
 | 2. Trip planner | Done except exact road routing, which needs a Google routing API switched on later |
 | 3. Off-road and trails | All steps done. Waiting for the first real GPS track |
-| 4. Places and services data | Session 1 done (88 places). Start session 2 on the "unmarked-destination" cloud environment, which can open Wikipedia, Wikidata, Commons and gov.uk |
+| 4. Places and services data | Session 1 is finishing its last round (108 places, 13 services). Session 2 started on 20 December 2026 on the "unmarked-destination" cloud environment, which can open Wikipedia, Wikidata, Commons and gov.uk: photos first, then the remaining places and services |
 | 5. Place, province and guide pages | All steps done |
 | 6. Partners and money | All steps done. Waiting for the owner's setup in `docs/PARTNERS.md` |
 
@@ -160,6 +160,8 @@ unmarked-destination/
 ```
 
 ## 7. Your next steps (owner)
+
+**Do step 3 first.** On 20 December 2026 the Google Maps key also worked from an unrelated website. Anyone can read the key in the public repository and on the site. Until it is locked, someone else could use it and Google would bill you.
 
 1. **Put the site online with Cloudflare Pages** (about 10 minutes):
    1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git.
